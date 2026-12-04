@@ -88,6 +88,15 @@ svg.s{width:17px;height:17px}
 .tph{position:relative;display:block;width:100%;aspect-ratio:4/3;max-height:min(40vh,420px);background:#1c1c1e center/cover no-repeat;color:#fff;text-align:left}
 .tph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.2),transparent 22%,transparent 60%,rgba(0,0,0,.55))}
 .chip{position:absolute;z-index:1;top:14px;left:14px;padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.2);border:.5px solid rgba(255,255,255,.3);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);font-size:14px;font-weight:600}
+.tph.tcol{aspect-ratio:1/1;max-height:min(52vh,460px);background:#000}
+.tph.tcol::after{background:linear-gradient(180deg,transparent 70%,rgba(0,0,0,.4))}
+.tbg{position:absolute;inset:0;display:grid;gap:3px;grid-template:1fr 1fr/1fr 1fr}
+.tbg.k1{grid-template:1fr/1fr}.tbg.k2{grid-template:1fr/1fr 1fr}.tbg.k3 i:first-child{grid-row:span 2}
+.tbg i{background:#1c1c1e center/cover no-repeat}
+.tfav{position:absolute;z-index:2;left:50%;top:50%;height:54%;aspect-ratio:1/1;transform:translate(-50%,-50%);border:4px solid #fff;border-radius:18px;background:#1c1c1e center/cover no-repeat;box-shadow:0 16px 44px rgba(0,0,0,.55),0 3px 10px rgba(0,0,0,.3)}
+.tfav em{position:absolute;right:7px;top:7px;width:28px;height:28px;border-radius:50%;background:#ff375f;display:grid;place-items:center}
+.tfav em svg{width:15px;height:15px;fill:#fff;stroke:#fff}
+.tph.tcol .tnote{z-index:3}
 .tnote{position:absolute;z-index:1;left:18px;right:18px;bottom:16px;font-size:17px;font-weight:500}
 .tempty{display:grid;justify-items:center;align-content:center;text-align:center;gap:10px;padding:28px 22px 26px;min-height:236px}
 .tempty .ci{width:66px;height:66px;border-radius:50%;background:color-mix(in srgb,var(--tint) 14%,transparent);color:var(--tint);display:grid;place-items:center}
@@ -821,7 +830,7 @@ svg.rg{width:clamp(112px,30vw,132px);height:auto;flex:none}
 {
 const BD = new Date(2026, 11, 2);
 const BIRTH_UTC = Date.UTC(2026, 11, 2, 19, 54);
-const VERSION = 'Versión 7.4 · 4 dic 2026';
+const VERSION = 'Versión 7.5 · 4 dic 2026';
 const MAXDAY = 5;
 const MES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const DIA = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
@@ -985,7 +994,10 @@ function homeCard() {
   if (!homeDay || !inRange(homeDay)) homeDay = tk;
   const k = homeDay, d = pk(k), ps = dayPh(k), isT = k === tk, ds = allDays(), i = ds.indexOf(k), prev = i > 0 ? ds[i - 1] : '', next = i >= 0 && i < ds.length - 1 ? ds[i + 1] : '';
   let h = `<div class="hnav"><button type="button" class="dnb" data-hgo="${prev}"${prev ? '' : ' disabled'} aria-label="Día anterior">${ico('l')}</button><div class="hcal"><b>${isT ? 'Hoy · ' : ''}Día ${num(dayNum(d))}</b><small>${cap(DIA[d.getDay()])}, ${d.getDate()} de ${MES[d.getMonth()]} ${ico('cal')}</small>${calIn(k, 'home')}</div><button type="button" class="dnb" data-hgo="${next}"${next ? '' : ' disabled'} aria-label="Día siguiente">${ico('r')}</button></div>`;
-  if (ps.length) { const note = noteOf(k); h += `<button class="tph" data-k="${k}" style="background-image:url('${blob(phOf(k))}')" aria-label="Ver la foto de este día">${note ? `<span class="tnote">${esc(note)}</span>` : ''}</button>`; }
+  if (ps.length > 1) {
+    const note = noteOf(k), c = chosen(k), others = ps.filter(x => x.id !== c.id).slice(0, 4);
+    h += `<button class="tph tcol" data-k="${k}" aria-label="Ver las ${ps.length} fotos de este día"><span class="tbg k${others.length}">${others.map(x => `<i style="background-image:url('${blob(x.photo)}'),url('${thumbP(x)}')"></i>`).join('')}</span><span class="tfav" style="background-image:url('${blob(c.photo)}'),url('${thumbP(c)}')"><em>${ico('heart', 's')}</em></span>${note ? `<span class="tnote">${esc(note)}</span>` : ''}</button>`;
+  } else if (ps.length) { const note = noteOf(k); h += `<button class="tph" data-k="${k}" style="background-image:url('${blob(phOf(k))}')" aria-label="Ver la foto de este día">${note ? `<span class="tnote">${esc(note)}</span>` : ''}</button>`; }
   else h += `<div class="tempty"><span class="ci">${ico('cam')}</span><h3>${edit ? (isT ? 'Añade la foto de hoy' : 'Añade fotos de este día') : (isT ? 'Aún no hay foto de hoy' : 'No hay fotos de este día')}</h3>${edit ? `<button type="button" class="btn" data-add="${k}">${ico('plus', 's')}Hacer o elegir fotos</button>` : ''}</div>`;
   if (edit) {
     const c = ps.length ? chosen(k) : null;

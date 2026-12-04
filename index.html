@@ -6,6 +6,14 @@
 <meta name="theme-color" content="#04071a">
 <title>Los días de Gustavo</title>
 <link rel="manifest" href="manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Los días de Gustavo">
+<meta property="og:description" content="Sus fotos, día a día. Ábrelo e instálalo en tu móvil.">
+<meta property="og:image" content="https://gustavogonbar.github.io/gustavo/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Sus fotos, día a día. Ábrelo e instálalo en tu móvil.">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1810,6 +1818,28 @@ function refreshUsage() {
 }
 }
 </script>
+<div id="inst" hidden style="position:fixed;left:12px;right:12px;bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:60;max-width:560px;margin:0 auto;background:var(--mat);-webkit-backdrop-filter:blur(24px) saturate(1.8);backdrop-filter:blur(24px) saturate(1.8);border:.5px solid var(--glassb);border-radius:22px;box-shadow:0 12px 40px rgba(0,0,0,.25);padding:14px;display:flex;gap:12px;align-items:center">
+<img src="icons/icon-192.png" alt="" style="width:52px;height:52px;border-radius:12px;flex:none">
+<div style="flex:1;min-width:0"><b style="display:block;font-size:16px">Instala la app de Gustavo</b><span id="instT" style="display:block;font-size:13.5px;color:var(--sec);line-height:1.35;margin-top:2px"></span></div>
+<button id="instB" type="button" style="flex:none;background:var(--tint);color:#fff;font-weight:600;font-size:15px;border-radius:999px;padding:9px 16px">Instalar</button>
+<button id="instX" type="button" aria-label="Cerrar" style="flex:none;width:30px;height:30px;border-radius:50%;background:var(--fill);color:var(--sec);font-size:17px;line-height:1">×</button>
+</div>
+<script>(function(){
+var box=document.getElementById('inst'),T=document.getElementById('instT'),B=document.getElementById('instB'),dp=null;
+var standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+var ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),android=/Android/.test(ua);
+function quiet(){try{return Date.now()-Number(localStorage.getItem('gustavo-inst-x')||0)<2*864e5}catch(e){return false}}
+function show(mode){if(standalone||quiet())return;var ov=document.getElementById('ov');if(ov&&!ov.hidden){setTimeout(function(){show(mode)},1500);return}
+ if(mode==='prompt'){T.textContent='Un toque y la tendrás en tu pantalla de inicio, como cualquier app.';B.hidden=false}
+ else if(mode==='ios'){T.innerHTML='Pulsa <b>Compartir</b> <span style="display:inline-block;border:1.5px solid currentColor;border-radius:4px;width:11px;height:13px;vertical-align:-2px"></span> abajo y luego <b>«Añadir a pantalla de inicio»</b>.';B.hidden=true}
+ else{T.innerHTML='Abre el menú <b>⋮</b> de arriba y pulsa <b>«Instalar app»</b> o <b>«Añadir a pantalla de inicio»</b>.';B.hidden=true}
+ box.hidden=false}
+addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;setTimeout(function(){show('prompt')},5600)});
+B.onclick=function(){if(!dp)return;dp.prompt();dp.userChoice.then(function(){box.hidden=true;dp=null})};
+document.getElementById('instX').onclick=function(){box.hidden=true;try{localStorage.setItem('gustavo-inst-x',String(Date.now()))}catch(e){}};
+addEventListener('appinstalled',function(){box.hidden=true});
+setTimeout(function(){if(!dp&&box.hidden){if(ios)show('ios');else if(android)show('menu')}},8000);
+})();</script>
 <script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
 </body>
 </html>

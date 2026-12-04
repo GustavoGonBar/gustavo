@@ -819,7 +819,7 @@ svg.rg{width:clamp(112px,30vw,132px);height:auto;flex:none}
 {
 const BD = new Date(2026, 11, 2);
 const BIRTH_UTC = Date.UTC(2026, 11, 2, 19, 54);
-const VERSION = 'Versión 7.1 · 4 dic 2026';
+const VERSION = 'Versión 7.2 · 4 dic 2026';
 const MAXDAY = 5;
 const MES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const DIA = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
@@ -985,10 +985,10 @@ function homeCard() {
   let h = `<div class="hnav"><button type="button" class="dnb" data-hgo="${prev}"${prev ? '' : ' disabled'} aria-label="Día anterior">${ico('l')}</button><div class="hcal"><b>${isT ? 'Hoy · ' : ''}Día ${num(dayNum(d))}</b><small>${cap(DIA[d.getDay()])}, ${d.getDate()} de ${MES[d.getMonth()]} ${ico('cal')}</small>${calIn(k, 'home')}</div><button type="button" class="dnb" data-hgo="${next}"${next ? '' : ' disabled'} aria-label="Día siguiente">${ico('r')}</button></div>`;
   if (ps.length) { const note = noteOf(k); h += `<button class="tph" data-k="${k}" style="background-image:url('${blob(phOf(k))}')" aria-label="Ver la foto de este día">${note ? `<span class="tnote">${esc(note)}</span>` : ''}</button>`; }
   else h += `<div class="tempty"><span class="ci">${ico('cam')}</span><h3>${edit ? (isT ? 'Añade la foto de hoy' : 'Añade fotos de este día') : (isT ? 'Aún no hay foto de hoy' : 'No hay fotos de este día')}</h3>${edit ? `<button type="button" class="btn" data-add="${k}">${ico('plus', 's')}Hacer o elegir fotos</button>` : ''}</div>`;
-  if (edit && ps.length) {
-    const c = chosen(k);
+  if (edit) {
+    const c = ps.length ? chosen(k) : null;
     h += `<div class="slots">${ps.slice(0, MAXDAY).map((p, j) => `<button type="button" class="slot${ps.length > 1 && c && c.id === p.id ? ' win' : ''}" data-lbk="${k}" data-lbid="${esc(p.id)}" style="background-image:url('${thumbP(p)}')" aria-label="Ver foto ${j + 1}"></button>`).join('')}${Array.from({length: Math.max(0, MAXDAY - ps.length)}, () => `<button type="button" class="slot add" data-add="${k}" aria-label="Añadir una foto a este día">${ico('plus')}</button>`).join('')}</div>`;
-    h += `<p class="dcount">${ps.length >= MAXDAY ? `Día completo · ${MAXDAY} de ${MAXDAY} fotos` : `${ps.length} de ${MAXDAY} fotos · toca un hueco para añadir`}</p>`;
+    h += `<p class="dcount">${ps.length >= MAXDAY ? `Día completo · ${MAXDAY} de ${MAXDAY} fotos` : ps.length ? `${ps.length} de ${MAXDAY} fotos · toca un hueco para añadir` : `0 de ${MAXDAY} fotos · toca un hueco para añadir`}</p>`;
   }
   return h + tbar(k);
 }

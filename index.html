@@ -429,6 +429,10 @@ svg.rg{width:clamp(112px,30vw,132px);height:auto;flex:none}
 .vpick{min-height:38px;padding:6px 15px;border-radius:999px;color:var(--tint);font-size:15px;font-weight:600;flex:none}
 .vpick[aria-pressed=true]{background:var(--tint);color:#fff}
 .vrm{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:var(--red);flex:none}
+.vmv{min-height:38px;padding:6px 12px;border-radius:999px;display:inline-flex;align-items:center;gap:5px;color:var(--tint);background:var(--fill);font-size:14px;font-weight:600;flex:none}
+.vmv svg{width:17px;height:17px}
+.mvp{display:flex;gap:14px;align-items:center;padding:14px;margin-bottom:14px}
+.mvp img{width:76px;height:96px;object-fit:cover;border-radius:12px;flex:none}
 .vfoot{display:grid;gap:12px;margin-top:18px}
 .vfoot .row{background:var(--card);border-radius:14px}
 .who{background:var(--card);border-radius:16px;padding:14px;margin-bottom:14px}
@@ -745,7 +749,7 @@ svg.rg{width:clamp(112px,30vw,132px);height:auto;flex:none}
 {
 const BD = new Date(2026, 11, 2);
 const BIRTH_UTC = Date.UTC(2026, 11, 2, 19, 54);
-const VERSION = 'Versión 6.5 · 4 dic 2026';
+const VERSION = 'Versión 6.6 · 4 dic 2026';
 const MAXDAY = 5;
 const MES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const DIA = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
@@ -1429,6 +1433,7 @@ function addRender() {
     const dd = pk(d), have = dayPh(d).length, one = fs.length === 1;
     s = `${cap(DIA[dd.getDay()])}, ${esc(dm(d))} · día ${num(dayNum(dd))} · ${have ? `ya tiene ${plural(have, 'foto', 'fotos')}` : 'aún sin fotos'}`;
     if (p.own) s += '<br>Aquí irán las fotos que no tienen fecha.';
+    else if (p.ready && fs.length && p.undated === fs.length && !A.explicit) s += `<br><span class="err">${one ? 'Esta foto no trae' : 'Estas fotos no traen'} la fecha en que se ${one ? 'hizo' : 'hicieron'} (pasa con las de WhatsApp o las capturas). Comprobad que el día es el correcto.</span>`;
     else if (A.auto && p.set.length === 1 && p.set[0] === d) s += `<br><span class="ok">${ico('cam', 's')}Es el día en que se ${one ? 'hizo la foto' : 'hicieron las fotos'}.</span>`;
     else if (p.ready && p.set.length === 1 && p.set[0] !== d) s += `<br>${p.undated ? 'Alguna foto es' : one ? 'La foto es' : 'Las fotos son'} del ${esc(dm(p.set[0]))}. <button type="button" class="lnk" data-dset="${p.set[0]}">${one ? 'Ponerla' : 'Ponerlas'} en ese día</button>`;
   }
@@ -1532,7 +1537,7 @@ function voteCard(k, p, c, t, mine, n) {
   const names = vs.map(labelOf), who = names.every(Boolean) && names.length ? names.join(', ') : vs.length ? plural(vs.length, 'voto', 'votos') : n > 1 ? 'Sin votos todavía' : 'La única foto de este día';
   const canRm = edit && (isOwner || (p.u && p.u === me));
   return `<article class="vc${win ? ' win' : ''}"><div class="vimg" style="background-image:url('${okThumb(p.thumb) ? p.thumb : ''}')"><img loading="lazy" src="${blob(p.photo)}" alt="">${win ? `<span class="vwin">${ico('star', 's')}Foto del día</span>` : ''}</div>
-    <div class="vrow">${n > 1 ? (canVote ? `<button type="button" class="heart${my ? ' on' : ''}" data-vote="${esc(p.id)}" aria-pressed="${my}" aria-label="${my ? 'Quitar mi voto' : 'Votar esta foto'}">${ico('heart')}<b>${vs.length}</b></button>` : `<span class="heart ro">${ico('heart')}<b>${vs.length}</b></span>`) : ''}<span class="vwho">${esc(who)}</span>${edit && n > 1 ? `<button type="button" class="vpick" data-pick="${esc(p.id)}" aria-pressed="${picked}">${picked ? 'Elegida' : 'Elegir'}</button>` : ''}${canRm ? `<button type="button" class="vrm" data-rm="${esc(p.id)}" aria-label="Quitar esta foto">${ico('trash')}</button>` : ''}</div></article>`;
+    <div class="vrow">${n > 1 ? (canVote ? `<button type="button" class="heart${my ? ' on' : ''}" data-vote="${esc(p.id)}" aria-pressed="${my}" aria-label="${my ? 'Quitar mi voto' : 'Votar esta foto'}">${ico('heart')}<b>${vs.length}</b></button>` : `<span class="heart ro">${ico('heart')}<b>${vs.length}</b></span>`) : ''}<span class="vwho">${esc(who)}</span>${edit && n > 1 ? `<button type="button" class="vpick" data-pick="${esc(p.id)}" aria-pressed="${picked}">${picked ? 'Elegida' : 'Elegir'}</button>` : ''}${canRm ? `<button type="button" class="vmv" data-mv="${esc(p.id)}" aria-label="Cambiar de día">${ico('cal')}<span>Día</span></button><button type="button" class="vrm" data-rm="${esc(p.id)}" aria-label="Quitar esta foto">${ico('trash')}</button>` : ''}</div></article>`;
 }
 async function vote(k, pid) {
   if (!canVote || !me || !okDay(k)) return;
@@ -1566,6 +1571,35 @@ async function pickPh(k, pid) {
   renderDaySheet(); renderToday(); renderDays();
   try { await qw(() => saveDay(k, {pick: val, pu: me})); }
   catch { toast('No se pudo guardar. Inténtalo otra vez.'); }
+}
+function mvSheet(k, pid) {
+  const p = P.get(pid); if (!p) return;
+  const chips = [['Hoy', 0], ['Ayer', 1], ['Anteayer', 2]].map(([l, n]) => { const d = today(); d.setDate(d.getDate() - n); return [l, key(d)]; }).filter(([, d]) => d >= '2026-12-02');
+  const info = () => {
+    const t = $('#mvD')?.value || '', o = $('#mvI'); if (!o) return;
+    $$('#mvC [data-mvd]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mvd === t)));
+    if (!inRange(t)) { o.innerHTML = '<span class="err">Elige un día entre el 2 de diciembre de 2026 y hoy.</span>'; return; }
+    if (t === k) { o.textContent = 'Es el día en el que está ahora.'; return; }
+    const have = dayPh(t).length, dd = pk(t);
+    o.innerHTML = `${cap(DIA[dd.getDay()])}, ${esc(dm(t))} · día ${num(dayNum(dd))} · ` + (have >= MAXDAY ? `<span class="err">ya tiene ${MAXDAY} fotos, el máximo</span>` : have ? `ya tiene ${plural(have, 'foto', 'fotos')}` : 'aún sin fotos');
+  };
+  sheet('Cambiar de día', `<div class="card mvp"><img src="${blob(p.photo)}" alt=""><div><b>¿De qué día es esta foto?</b><p class="sec" style="font-size:14px;margin-top:4px">Ahora está en el ${esc(dm(k))}. Elige el día correcto y se moverá allí.</p></div></div>
+    <div class="fg dcard" id="mvC">${chips.length > 1 ? `<div class="seg dseg" role="group" aria-label="Día">${chips.map(([l, d]) => `<button type="button" data-mvd="${d}" aria-pressed="false">${l}<small>${dShort(d)}</small></button>`).join('')}</div>` : ''}<div class="drow"><label for="mvD">${chips.length > 1 ? 'Otro día' : 'Día'}</label><input type="date" id="mvD" min="2026-12-02" max="${key(today())}" value="${k}"></div></div>
+    <p class="dsum" id="mvI" aria-live="polite"></p>`, async st => {
+    const t = $('#mvD').value;
+    if (!inRange(t)) throw new Error('Elige un día entre el 2 de diciembre de 2026 y hoy.');
+    if (t === k) return;
+    if (dayPh(t).length >= MAXDAY) throw new Error(`El ${dm(t)} ya tiene ${MAXDAY} fotos. Quitad una de ese día antes.`);
+    st('Moviendo la foto…');
+    await qw(() => db.doc('photos/' + pid).update({day: t}));
+    if (days[k]?.pick === pid) { try { await qw(() => saveDay(k, {pick: ''})); } catch {} }
+    toast(`Foto movida al ${dm(t)}`);
+    setTimeout(() => daySheet(t), 420);
+  }, 'Mover');
+  $('#mvC').addEventListener('click', e => { const b = e.target.closest('[data-mvd]'); if (!b) return; e.stopPropagation(); $('#mvD').value = b.dataset.mvd; info(); });
+  $('#mvD').addEventListener('input', info);
+  $('#mvD').addEventListener('change', info);
+  info();
 }
 function rmSheet(k, pid) {
   const p = P.get(pid); if (!p) return;
@@ -1750,6 +1784,7 @@ document.addEventListener('click', e => {
   if (t.dataset.vote) { vote(curDay, t.dataset.vote); return; }
   if (t.dataset.pick) { pickPh(curDay, t.dataset.pick); return; }
   if (t.dataset.rm) { rmSheet(curDay, t.dataset.rm); return; }
+  if (t.dataset.mv) { mvSheet(curDay, t.dataset.mv); return; }
   if (t.dataset.note) { noteSheet(t.dataset.note); return; }
   if (t.dataset.who) { whoEdit = true; renderDaySheet(); return; }
   if (t.dataset.label !== undefined) { if (t.dataset.label) setLabel(t.dataset.label); else { const w = $('#whoOther'); if (w) { w.hidden = false; $('#sLabel')?.focus(); } } return; }

@@ -8,3 +8,6 @@ window.FIREBASE_CONFIG = {
   messagingSenderId: '253074685866',
   appId: '1:253074685866:web:43bfe626ea2ae2b8c8f5d3'
 };
+
+// Clave pública para los avisos (no es secreta).
+window.FIREBASE_VAPID = 'BBPtHZK1EtXfE_m1c8q2kakyk4mh1B3jh59Jbik_7aDVnDF00dSNj1fFA_VpoeF83oSc7SUTMmk2eeJoTKUbeQI';

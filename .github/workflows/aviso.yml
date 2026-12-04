@@ -1,0 +1,26 @@
+name: Aviso diario
+on:
+  schedule:
+    - cron: '7 * * * *'
+  workflow_dispatch:
+    inputs:
+      forzar:
+        description: 'Mandar un aviso de prueba ahora a todos los móviles'
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  aviso:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node tools/aviso.mjs
+        env:
+          FIREBASE_SA: ${{ secrets.FIREBASE_SA }}
+          ALBUM: ${{ secrets.ALBUM }}
+          FORCE: ${{ inputs.forzar && '1' || '0' }}

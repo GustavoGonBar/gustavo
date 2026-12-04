@@ -1760,7 +1760,7 @@ document.addEventListener('click', e => {
   if (t.dataset.act === 'new') { whatsNew(); return; }
   if (t.dataset.act === 'login') { window.app.signIn().catch(() => toast('No se pudo entrar. Inténtalo otra vez.')); return; }
   if (t.dataset.act === 'logout') { window.app.signOut(); return; }
-  if (t.dataset.act === 'share') { const u = location.origin + location.pathname + '?a=' + window.app.album(); if (navigator.share) navigator.share({title: 'Los días de Gustavo', text: 'Las fotos de Gustavo, día a día', url: u}).catch(() => {}); else navigator.clipboard?.writeText(u).then(() => toast('Enlace copiado')); return; }
+  if (t.dataset.act === 'share') { const u = location.origin + location.pathname + '?a=' + window.app.album(); const msg = '👶✨ *Los días de Gustavo*\nSus fotos, día a día. Ábrelo aquí:\n' + u + '\n\n📲 *Para tenerla como app:*\n\n*Android:* abre el enlace en Chrome y pulsa «Instalar» en el aviso de abajo (o menú ⋮ → «Instalar app»).\n\n*iPhone:* abre el enlace en Safari, pulsa Compartir (el cuadrado con la flecha ↑) y luego «Añadir a pantalla de inicio».\n\nSolo se puede mirar, no hace falta registrarse. 💙'; if (navigator.share) navigator.share({title: 'Los días de Gustavo', text: msg}).catch(() => {}); else navigator.clipboard?.writeText(msg).then(() => toast('Mensaje copiado')); return; }
   if (t.dataset.act === 'all') { mode = 'todas'; if (location.hash === '#dias') renderDays(); else location.hash = 'dias'; renderDays(); return; }
   if (t.dataset.first) { if (edit) firstSheet(t.dataset.first); return; }
   if (t.classList.contains('upT')) { upToday(); return; }

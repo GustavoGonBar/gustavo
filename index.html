@@ -498,6 +498,8 @@ svg.rg{width:clamp(112px,30vw,132px);height:auto;flex:none}
 .vmvc button b{font-size:16px}
 .vmvc button small{font-size:12px;color:var(--sec)}
 .vmvc button:disabled{opacity:.4}
+.vcal{position:relative;flex:none;min-width:86px;padding:8px 10px;border-radius:14px;background:color-mix(in srgb,var(--tint) 14%,transparent);color:var(--tint);display:grid;gap:2px;justify-items:center;text-align:center}
+.vcal b{display:grid;height:20px;place-items:center}.vcal svg{width:19px;height:19px}.vcal small{font-size:12px;font-weight:600}
 .vmvp .vno{margin-top:4px;min-height:40px;padding:6px 14px;border-radius:999px;color:var(--tint);font-weight:600;font-size:15px}
 .dswipe{text-align:center;color:var(--sec);font-size:13px;margin:18px 0 0}
 .dstrip{position:sticky;bottom:calc(-28px - env(safe-area-inset-bottom,0px));margin:16px -16px calc(-28px - env(safe-area-inset-bottom,0px));padding:10px 12px calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;overflow-x:auto;background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-top:1px solid var(--sep);z-index:2;scrollbar-width:none}
@@ -830,7 +832,7 @@ svg.rg{width:clamp(112px,30vw,132px);height:auto;flex:none}
 {
 const BD = new Date(2026, 11, 2);
 const BIRTH_UTC = Date.UTC(2026, 11, 2, 19, 54);
-const VERSION = 'Versión 7.5 · 4 dic 2026';
+const VERSION = 'Versión 7.6 · 4 dic 2026';
 const MAXDAY = 5;
 const MES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const DIA = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
@@ -1027,7 +1029,7 @@ function tact(k, n) {
   return `<div class="tact"><button type="button" data-day="${k}">${ico('cal', 's')}Mover o borrar fotos</button></div>`;
 }
 function renderInfo() {
-  const rows = [`<button class="row" data-act="new"><span class="ic" style="background:var(--tint)">${ico('spark')}</span><span class="tx">Novedades<small>Lo nuevo de esta versión</small></span><span class="tr">${ico('r')}</span></button>`];
+  const rows = [edit ? `<button class="row" data-act="remind"><span class="ic" style="background:var(--red)">${ico('cal')}</span><span class="tx">Aviso diario<small>Que el móvil os recuerde la foto de cada día</small></span><span class="tr">${ico('r')}</span></button>` : '', `<button class="row" data-act="new"><span class="ic" style="background:var(--tint)">${ico('spark')}</span><span class="tx">Novedades<small>Lo nuevo de esta versión</small></span><span class="tr">${ico('r')}</span></button>`];
   if (usage) { const pct = Math.max(0, Math.round(Math.max(usage.bytes / usage.maxBytes, usage.maxFiles ? (usage.files || 0) / usage.maxFiles : 0) * 100)), warn = pct >= 70; rows.push(`<div class="row"><span class="ic" style="background:${warn ? 'var(--orange)' : '#8e8e93'}">${ico('disk')}</span><span class="tx">Espacio usado<small>${num(Math.round(usage.bytes / 1048576))} MB de ${(usage.maxBytes / 1073741824).toLocaleString('es-ES', {maximumFractionDigits: 1})} GB · ${plural(usage.files || 0, 'archivo', 'archivos')}</small>${warn ? '<small style="color:var(--orange)">Se está llenando. Avisad a Claude para preparar más sitio.</small>' : ''}</span><span class="tr">${pct} %</span></div>`); }
   const au = window.app?.user?.();
   if (au && au.editor) rows.push(`<button class="row" data-act="share"><span class="ic" style="background:var(--green)">${ico('env')}</span><span class="tx">Compartir con la familia<small>Quien tenga el enlace podrá verla, pero no tocar nada</small></span><span class="tr">${ico('r')}</span></button>`);
@@ -1625,6 +1627,7 @@ function noteSheet(k) {
 const WHO = ['Papá', 'Mamá'];
 const calIn = (k, w) => `<input type="date" class="calin" data-calfor="${w}" value="${k}" min="2026-12-02" max="${key(today())}" aria-label="Ir a un día del calendario">`;
 let rmAsk = '', mvAsk = '', busyPh = '', homeDay = null;
+const nearDays = k => { const ds = allDays(), i = ds.indexOf(k); return ds.filter((d, j) => d !== k && Math.abs(j - i) <= 3); };
 const allDays = () => { const o = [], e = today(); for (let d = new Date(BD); d <= e; d.setDate(d.getDate() + 1)) o.push(key(d)); return o; };
 const dTitle = k => k === key(today()) ? 'Fotos de hoy' : (d => `${d.getDate()} de ${MES[d.getMonth()]}`)(pk(k));
 function daySheet(k, dir) {
@@ -1697,7 +1700,7 @@ function voteCard(k, p, c, t, mine, n) {
   const names = vs.map(labelOf), who = names.every(Boolean) && names.length ? names.join(', ') : vs.length ? plural(vs.length, 'voto', 'votos') : n > 1 ? 'Sin votos' : 'La única foto de este día';
   const canRm = edit && (isOwner || (p.u && p.u === me)), id = esc(p.id);
   if (canRm && rmAsk === p.id) return `<article class="vc" id="vc-${id}"><div class="vimg" style="background-image:url('${thumbP(p)}')"><img loading="lazy" src="${blob(p.photo)}" alt=""></div><div class="vask"><span><b>¿Borrar esta foto?</b><br><small class="sec">Se quita para todos.</small></span><button type="button" data-ask="">Cancelar</button><button type="button" class="vyes" data-rmok="${id}">Borrar</button></div></article>`;
-  const mvp = canRm && mvAsk === p.id ? `<div class="vmvp"><p>¿A qué día la pasamos?</p><div class="vmvc">${allDays().filter(d => d !== k).map(d => { const x = pk(d), full = dayPh(d).length >= MAXDAY; return `<button type="button" data-mvto="${d}" data-pid="${id}"${full ? ' disabled' : ''}><b>${x.getDate()} ${MES[x.getMonth()].slice(0, 3)}</b><small>${full ? 'Completo' : d === key(today()) ? 'Hoy' : 'Día ' + num(dayNum(x))}</small></button>`; }).join('') || '<small class="sec">Aún no hay otros días.</small>'}</div><button type="button" class="vno" data-ask="">Cancelar</button></div>` : '';
+  const mvp = canRm && mvAsk === p.id ? `<div class="vmvp"><p>¿A qué día la pasamos?</p><div class="vmvc">${nearDays(k).map(d => { const x = pk(d), full = dayPh(d).length >= MAXDAY; return `<button type="button" data-mvto="${d}" data-pid="${id}"${full ? ' disabled' : ''}><b>${x.getDate()} ${MES[x.getMonth()].slice(0, 3)}</b><small>${full ? 'Completo' : d === key(today()) ? 'Hoy' : 'Día ' + num(dayNum(x))}</small></button>`; }).join('') }<span class="vcal"><b>${ico('cal')}</b><small>Calendario</small><input type="date" class="calin" data-calfor="mv" data-pid="${id}" value="${k}" min="2026-12-02" max="${key(today())}" aria-label="Elegir otro día en el calendario"></span></div><button type="button" class="vno" data-ask="">Cancelar</button></div>` : '';
   return `<article class="vc${win ? ' win' : ''}${busyPh === p.id ? ' busy' : ''}" id="vc-${id}"><div class="vimg" style="background-image:url('${okThumb(p.thumb) ? p.thumb : ''}')"><img loading="lazy" src="${blob(p.photo)}" alt="">${win ? `<span class="vwin">${ico('star', 's')}Foto del día</span>` : ''}</div>
     <div class="vrow">${n > 1 ? (canVote ? `<button type="button" class="heart${my ? ' on' : ''}" data-vote="${esc(p.id)}" aria-pressed="${my}" aria-label="${my ? 'Quitar mi voto' : 'Votar esta foto'}">${ico('heart')}<b>${vs.length}</b></button>` : `<span class="heart ro">${ico('heart')}<b>${vs.length}</b></span>`) : ''}<span class="vwho">${esc(who)}</span>${edit && n > 1 ? `<button type="button" class="vpick" data-pick="${esc(p.id)}" aria-pressed="${picked}">${picked ? 'Elegida' : 'Elegir'}</button>` : ''}${canRm ? `<button type="button" class="vmv" data-mv="${esc(p.id)}" aria-pressed="${mvAsk === p.id}" aria-label="Cambiar de día">${ico('cal')}<span>Día</span></button><button type="button" class="vrm" data-rm="${esc(p.id)}" aria-label="Borrar esta foto">${ico('trash')}</button>` : ''}</div>${mvp}</article>`;
 }
@@ -1792,6 +1795,7 @@ function confirmDel(path) {
 }
 
 const NEWS = [
+  ['cal', 'var(--red)', 'Aviso diario', 'Abajo en Hoy, «Aviso diario»: el calendario del móvil os recuerda cada día la foto, a la hora que elijáis. Y al mover una foto, ahora podéis elegir el día en un calendario.'],
   ['cal', 'var(--tint)', 'La portada, día a día', 'Deslizad la foto de la portada a los lados para pasar de un día a otro, o tocad la fecha para abrir el calendario. Debajo, sus 5 huecos: tocad uno libre para añadir.'],
   ['grid', 'var(--tint)', 'Cada día, más fácil', 'Al abrir un día veis sus 5 huecos: tocad uno libre para añadir. Mover de día o borrar se hace ahí mismo, sin salir. Deslizad a los lados para pasar de un día a otro.'],
   ['moon', 'var(--indigo)', 'La luna y el cielo', 'Tocad la luna de la portada: la imagen real de la NASA de la luna y el cielo de estrellas de esa noche.'],
@@ -1804,6 +1808,24 @@ const NEWS = [
   ['play', 'var(--orange)', 'La película de su vida', 'Todas sus fotos seguidas, con fundidos, música y tres velocidades. También una por cada año.'],
   ['grid', 'var(--tint)', 'Su vida por años', 'Un mosaico con los 365 días, cómo ha cambiado del primer al último día y una foto por mes.']
 ];
+const appUrl = () => { try { const a = window.app?.album?.(); if (a) return location.origin + location.pathname + '?a=' + a; } catch {} return location.href.split('#')[0]; };
+function remindSheet() {
+  let hh = '20:30'; try { hh = localStorage.getItem('gustavo-aviso') || hh; } catch {}
+  sheet('Aviso diario', `<div class="wn" style="padding-top:4px"><h1 style="font-size:26px">La foto de cada día</h1><p class="sec">El calendario del móvil os avisará todos los días a la hora que elijáis, con el enlace para abrir la app.</p></div>
+    <div class="fg" style="margin-top:16px"><div class="drow"><label for="remT">Hora del aviso</label><input type="time" id="remT" value="${hh}"></div></div>
+    <div class="vfoot"><button type="button" class="btn full" data-rem="g">${ico('cal', 's')}Añadir a Google Calendar</button><button type="button" class="btn full" data-rem="ics" style="background:var(--fill);color:var(--ink)">${ico('cal', 's')}iPhone u otro calendario</button></div>
+    <p class="fhint" style="margin-top:14px">Cada uno lo añade en su móvil. Para quitarlo o cambiar la hora, borrad el evento «Foto de hoy de Gustavo» en vuestro calendario y elegid «todos los eventos».</p>`, null, 'Listo');
+}
+function remindGo(kind) {
+  const m = /^(\d{2}):(\d{2})$/.exec($('#remT')?.value || ''); if (!m) { toast('Elige una hora'); return; }
+  try { localStorage.setItem('gustavo-aviso', m[0]); } catch {}
+  const t = today(), d0 = `${t.getFullYear()}${pad(t.getMonth() + 1)}${pad(t.getDate())}`, a = `${d0}T${m[1]}${m[2]}00`, e = new Date(t.getFullYear(), t.getMonth(), t.getDate(), +m[1], +m[2] + 10), b = `${d0}T${pad(e.getHours())}${pad(e.getMinutes())}00`;
+  const title = '📸 Foto de hoy de Gustavo', url = appUrl();
+  if (kind === 'g') { window.open('https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(title) + '&dates=' + a + '/' + b + '&recur=' + encodeURIComponent('RRULE:FREQ=DAILY') + '&details=' + encodeURIComponent('Añadid la foto de hoy:\n' + url), '_blank', 'noopener'); return; }
+  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Los dias de Gustavo//ES', 'BEGIN:VEVENT', 'UID:foto-diaria-' + Date.now() + '@gustavo', 'DTSTAMP:' + d0 + 'T000000Z', 'DTSTART:' + a, 'DTEND:' + b, 'RRULE:FREQ=DAILY', 'SUMMARY:' + title, 'DESCRIPTION:Añadid la foto de hoy: ' + url, 'URL:' + url, 'BEGIN:VALARM', 'TRIGGER:PT0M', 'ACTION:DISPLAY', 'DESCRIPTION:' + title, 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+  const l = document.createElement('a'); l.href = URL.createObjectURL(new Blob([ics], {type: 'text/calendar'})); l.download = 'foto-de-gustavo.ics'; document.body.appendChild(l); l.click(); l.remove();
+  toast('Abre el archivo descargado para añadirlo al calendario');
+}
 function whatsNew() {
   sheet('Novedades', `<div class="wn"><svg aria-hidden="true"><use href="#appicon"/></svg><h1>Novedades</h1><p class="sec">${VERSION}</p><div class="wnl">${NEWS.map(([i, c, t, d]) => `<div class="wnr"><span style="color:${c}">${ico(i)}</span><span><b>${t}</b><small>${d}</small></span></div>`).join('')}</div><button type="button" class="btn full" data-close>Continuar</button></div>`, null, '', {bare: true});
 }
@@ -1950,7 +1972,8 @@ document.addEventListener('change', e => {
   const c = e.target.closest?.('.calin'); if (!c) return;
   const k = c.value; if (!k) return;
   if (!inRange(k)) { toast('Elige un día entre el 2 de diciembre de 2026 y hoy.'); return; }
-  if (c.dataset.calfor === 'home') homeGo(k); else goDay(k);
+  if (c.dataset.calfor === 'mv') { if (k === curDay) toast('La foto ya está en ese día'); else mvTo(curDay, c.dataset.pid, k); }
+  else if (c.dataset.calfor === 'home') homeGo(k); else goDay(k);
 });
 document.addEventListener('click', e => { const c = e.target.closest?.('.calin'); if (c) { try { c.showPicker(); } catch {} } });
 
@@ -2015,6 +2038,8 @@ document.addEventListener('click', e => {
   if (t.dataset.act === 'login') { window.app.signIn().catch(() => toast('No se pudo entrar. Inténtalo otra vez.')); return; }
   if (t.dataset.act === 'logout') { window.app.signOut(); return; }
   if (t.dataset.act === 'share') { const u = location.origin + location.pathname + '?a=' + window.app.album(); const msg = '👶✨ *Los días de Gustavo*\nSus fotos, día a día. Ábrelo aquí:\n' + u + '\n\n📲 *Para tenerla como app:*\n\n*Android:* abre el enlace en Chrome y pulsa «Instalar» en el aviso de abajo (o menú ⋮ → «Instalar app»).\n\n*iPhone:* abre el enlace en Safari, pulsa Compartir (el cuadrado con la flecha ↑) y luego «Añadir a pantalla de inicio».\n\nSolo se puede mirar, no hace falta registrarse. 💙'; if (navigator.share) navigator.share({title: 'Los días de Gustavo', text: msg}).catch(() => {}); else navigator.clipboard?.writeText(msg).then(() => toast('Mensaje copiado')); return; }
+  if (t.dataset.act === 'remind') { remindSheet(); return; }
+  if (t.dataset.rem) { remindGo(t.dataset.rem); return; }
   if (t.dataset.act === 'all') { mode = 'todas'; if (location.hash === '#dias') renderDays(); else goView('dias'); renderDays(); return; }
   if (t.dataset.first) { if (edit) firstSheet(t.dataset.first); return; }
   if (t.classList.contains('upT')) { upToday(); return; }
@@ -2032,7 +2057,7 @@ $('#hConst').innerHTML = constSVG(true);
 $('#wheel').innerHTML = wheelSVG();
 fPlBtn();
 show(); renderAll();
-try { if (localStorage.getItem('gustavo-novedades-v69') !== '1') { localStorage.setItem('gustavo-novedades-v69', '1'); setTimeout(() => { if ($('#ov').hidden && $('#lb').hidden && $('#film').hidden) whatsNew(); }, 1400); } } catch {}
+try { if (localStorage.getItem('gustavo-novedades-v76') !== '1') { localStorage.setItem('gustavo-novedades-v76', '1'); setTimeout(() => { if ($('#ov').hidden && $('#lb').hidden && $('#film').hidden) whatsNew(); }, 1400); } } catch {}
 
 /* ---------- datos ---------- */
 const setStatus = t => { $('#status').textContent = t; };

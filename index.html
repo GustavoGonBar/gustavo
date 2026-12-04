@@ -85,7 +85,7 @@ svg.s{width:17px;height:17px}
 @keyframes tw{0%,100%{opacity:.95}50%{opacity:.15}}
 /* today */
 .tcard{grid-area:2/1;position:relative;z-index:3;margin:-34px max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));background:var(--card);border-radius:26px;overflow:hidden;box-shadow:0 16px 40px rgba(4,8,30,.22),0 1px 3px rgba(0,0,0,.08)}
-.tph{position:relative;display:block;width:100%;aspect-ratio:4/5;background:#1c1c1e center/cover no-repeat;color:#fff;text-align:left}
+.tph{position:relative;display:block;width:100%;aspect-ratio:4/3;max-height:min(40vh,420px);background:#1c1c1e center/cover no-repeat;color:#fff;text-align:left}
 .tph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.2),transparent 22%,transparent 60%,rgba(0,0,0,.55))}
 .chip{position:absolute;z-index:1;top:14px;left:14px;padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.2);border:.5px solid rgba(255,255,255,.3);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);font-size:14px;font-weight:600}
 .tnote{position:absolute;z-index:1;left:18px;right:18px;bottom:16px;font-size:17px;font-weight:500}
@@ -398,6 +398,10 @@ svg.rg{width:clamp(112px,30vw,132px);height:auto;flex:none}
 /* several photos a day */
 .tbar{container-type:inline-size;display:flex;align-items:center;gap:12px;padding:12px 14px 12px 16px}
 .tbt{flex:1;display:grid;gap:1px;line-height:1.25}
+.tact{display:flex;gap:8px;padding:0 14px 14px;flex-wrap:wrap}
+.tact button{flex:1 1 auto;min-height:42px;border-radius:999px;font-size:15px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 14px;background:var(--fill);color:var(--ink)}
+.tact button.add{background:var(--tint);color:#fff}
+.tact svg{width:17px;height:17px}
 .tbt b{font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tbt small{font-size:14px;color:var(--sec)}
 .mini{display:flex;flex:none}
@@ -749,7 +753,7 @@ svg.rg{width:clamp(112px,30vw,132px);height:auto;flex:none}
 {
 const BD = new Date(2026, 11, 2);
 const BIRTH_UTC = Date.UTC(2026, 11, 2, 19, 54);
-const VERSION = 'Versión 6.6 · 4 dic 2026';
+const VERSION = 'Versión 6.7 · 4 dic 2026';
 const MAXDAY = 5;
 const MES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const DIA = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
@@ -915,10 +919,14 @@ function tbar(k) {
     const c = chosen(k), t = tally(k), cn = (t[c.id] || []).length, st = winState(k);
     const people = Object.keys(votes).filter(labelOf), voted = people.filter(u => ps.some(p => p.id === votes[u]?.d?.[k])), missing = people.filter(u => !voted.includes(u));
     const sub = st === 'pick' ? 'Ya está elegida' : st === 'tie' ? (edit ? 'Habéis votado distinto: elegid una' : 'Hay empate') : voted.length && missing.length === 1 ? `Falta el voto de ${esc(labelOf(missing[0]))}` : voted.length > 1 && cn === voted.length ? (voted.length === 2 ? 'Los dos habéis votado la misma' : 'Todos habéis votado la misma') : cn ? `Una va ganando con ${plural(cn, 'voto', 'votos')}` : canVote ? 'Votad la foto del día' : 'Aún sin votos';
-    return `<div class="tbar"><span class="mini">${ps.slice(0, 3).map(p => `<i style="background-image:url('${thumbP(p)}')"></i>`).join('')}</span><span class="tbt"><b>${n} fotos de hoy</b><small>${sub}</small></span><button class="pill" data-day="${k}">${canVote ? ico('heart', 's') + 'Votar' : 'Ver'}</button></div>`;
+    return `<div class="tbar"><span class="mini">${ps.slice(0, 3).map(p => `<i style="background-image:url('${thumbP(p)}')"></i>`).join('')}</span><span class="tbt"><b>${n} fotos de hoy</b><small>${sub}</small></span><button class="pill" data-day="${k}">${canVote ? ico('heart', 's') + 'Votar' : 'Ver'}</button></div>${tact(k, n)}`;
   }
-  if (edit) return `<div class="tbar"><span class="tbt"><b>¿Hay más fotos de hoy?</b><small>Subidlas y votad la mejor</small></span><button class="pill" data-add="${k}">${ico('plus', 's')}Añadir</button></div>`;
+  if (edit) return `<div class="tbar"><span class="tbt"><b>Una foto de hoy</b><small>Podéis subir hasta ${MAXDAY} y votar la mejor</small></span></div>${tact(k, n)}`;
   return '';
+}
+function tact(k, n) {
+  if (!edit) return '';
+  return `<div class="tact">${n < MAXDAY ? `<button type="button" class="add" data-add="${k}">${ico('plus', 's')}Añadir fotos</button>` : ''}<button type="button" data-day="${k}">${ico('cal', 's')}Cambiar día o borrar</button></div>`;
 }
 function renderInfo() {
   const rows = [`<button class="row" data-act="new"><span class="ic" style="background:var(--tint)">${ico('spark')}</span><span class="tx">Novedades<small>Lo nuevo de esta versión</small></span><span class="tr">${ico('r')}</span></button>`];

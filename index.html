@@ -236,6 +236,55 @@ svg.rg{width:clamp(112px,30vw,132px);height:auto;flex:none}
 .fact small svg{width:17px;height:17px}
 .fact b{font:700 22px/1.15 var(--rnd)}
 .doc{padding:22px;white-space:pre-wrap;font-size:17px;line-height:1.6}
+/* carta explicada */
+.cj{display:grid;gap:14px}
+.cjh{position:relative;overflow:hidden;border-radius:24px;padding:26px 22px 22px;color:#fff;background:radial-gradient(120% 120% at 15% 0%,#2a3d80 0%,#101a48 55%,#060b20 100%);box-shadow:0 14px 34px rgba(4,8,30,.28)}
+.cjh svg.cjc{position:absolute;right:18px;top:18px;width:58px;border-radius:14px;box-shadow:0 0 0 .5px rgba(255,255,255,.18),0 6px 18px rgba(0,0,0,.3)}
+.cjh small{display:block;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#d8bf85}
+.cjh h2{font:700 30px/1.1 var(--rnd);letter-spacing:-.02em;margin:8px 0 6px;max-width:calc(100% - 70px)}
+.cjh p{font-size:15px;color:rgba(255,255,255,.72);margin:0}
+.cjq{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
+.cjq div{background:rgba(255,255,255,.09);border:.5px solid rgba(255,255,255,.14);border-radius:16px;padding:10px 12px}
+.cjq i{font-style:normal;font-size:12px;color:rgba(255,255,255,.62);display:block}
+.cjq b{font-size:17px;display:block;margin-top:2px}
+.cjq em{font-style:normal;font-size:12px;color:#d8bf85}
+.cjt{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 4px;margin:0 -2px;scrollbar-width:none}
+.cjt::-webkit-scrollbar{display:none}
+.cjt button{flex:none;font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px;background:var(--card);box-shadow:var(--sh);color:var(--ink)}
+.cjt button i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:1px}
+.cjs{scroll-margin-top:12px}
+.cjs>header{padding:10px 6px 8px;display:flex;align-items:center;gap:10px}
+.cjs>header .n{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:#fff;font:700 14px/1 var(--rnd);flex:none}
+.cjs>header h3{font:700 22px/1.15 var(--rnd);letter-spacing:-.015em;margin:0}
+.cjs .lead{font-size:15px;color:var(--sec);line-height:1.5;margin:0 6px 10px}
+.cjk{background:var(--card);border-radius:20px;box-shadow:var(--sh);padding:18px 18px 6px;margin-bottom:10px}
+.cjk h4{font:700 18px/1.2 var(--rnd);margin:0}
+.cjk .m{font-size:12.5px;font-weight:600;letter-spacing:.04em;margin:5px 0 10px;line-height:1.4}
+.cjk p,.cjs>p{font-size:16px;line-height:1.6;margin:0 0 12px;color:var(--ink)}
+.cjs>p{margin:0 6px 12px}
+.cjk p b,.cjs>p b{font-weight:650}
+.cjl{background:var(--card);border-radius:20px;box-shadow:var(--sh);margin-bottom:10px;overflow:hidden}
+.cjl>div{padding:13px 16px 13px 44px;position:relative;font-size:15.5px;line-height:1.5}
+.cjl>div+div{border-top:.5px solid var(--sep)}
+.cjl>div:before{content:"";position:absolute;left:19px;top:21px;width:8px;height:8px;border-radius:50%;background:var(--c)}
+.cjl b{display:block;font-size:16px;font-weight:650;margin-bottom:1px}
+.cjl span{color:var(--sec)}
+.cjl.tl>div:before{border-radius:3px;transform:rotate(45deg)}
+.cjp{background:var(--card);border-radius:20px;box-shadow:var(--sh);overflow:hidden;margin-bottom:10px}
+.cjp>div{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;padding:11px 16px;font-size:15.5px}
+.cjp>div+div{border-top:.5px solid var(--sep)}
+.cjp b{font-weight:600}
+.cjp span{color:var(--sec);text-align:right;font-variant-numeric:tabular-nums}
+.cjp u{text-decoration:none;font-size:11px;font-weight:700;color:var(--orange);background:color-mix(in srgb,var(--orange) 14%,transparent);border-radius:6px;padding:2px 6px;margin-left:6px}
+.cje{background:var(--card);border-radius:20px;box-shadow:var(--sh);padding:14px 16px;margin-bottom:10px;display:grid;gap:12px}
+.cje div{display:grid;grid-template-columns:86px 1fr;gap:4px 12px;align-items:center}
+.cje b{font-size:15px;font-weight:600}
+.cje .bar{height:8px;border-radius:99px;background:var(--fill);overflow:hidden}
+.cje .bar i{display:block;height:100%;border-radius:99px;background:var(--c)}
+.cje small{grid-column:2;color:var(--sec);font-size:13px}
+.cjn{border-radius:16px;padding:12px 14px;margin:2px 0 14px;font-size:14.5px;line-height:1.5;background:color-mix(in srgb,var(--c) 10%,transparent);border:.5px solid color-mix(in srgb,var(--c) 28%,transparent)}
+.cjf{text-align:center;color:var(--ter);font-size:13px;padding:8px 0 4px}
+
 /* tab bar, compact bar, sidebar */
 .tabs{position:fixed;z-index:20;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:5px;border-radius:34px;background:var(--glass);border:.5px solid var(--glassb);-webkit-backdrop-filter:blur(22px) saturate(1.8);backdrop-filter:blur(22px) saturate(1.8);box-shadow:0 10px 34px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.45)}
 .tabs a{display:grid;justify-items:center;gap:1px;padding:6px 0 5px;border-radius:28px;color:var(--ink);text-decoration:none;font-size:12px;font-weight:600}
@@ -1073,8 +1122,80 @@ const SG_HIST = [
 const ini = n => n.replace(/^(Papa|Henri de) /, '').split(/\s+/).filter(w => /^[A-ZÁÉÍÓÚ]/.test(w)).slice(0, 2).map(w => w[0]).join('');
 const famRow = ([n, d, t], c) => `<div class="row"><span class="av" style="background:${c}">${esc(ini(n))}</span><span class="tx">${esc(n)}<small>${esc(t)} · ${esc(d)}</small></span></div>`;
 const traitList = a => `<div class="card txtc">${a.map(([e, b, t]) => `<div class="trait"><span>${e}</span><span><b>${b}</b><small>${t}</small></span></div>`).join('')}</div>`;
+/* ---------- la carta, maquetada ---------- */
+const CJC = ['var(--indigo)', 'var(--orange)', 'var(--teal)', 'var(--pink)', 'var(--green)', 'var(--tint)'];
+function cartaDoc(text) {
+  const all = String(text || '').replace(/\r/g, '');
+  const caseOf = t => { const low = t.toLowerCase(); return low.charAt(0).toUpperCase() + low.slice(1).replace(/\b([a-záéíóúñ]+)\b/g, w => { const W = w[0].toUpperCase() + w.slice(1); return new RegExp('\\b' + W + '\\b').test(all.replace(t, '')) && !new RegExp('\\b' + w + '\\b').test(all.replace(t, '')) ? W : w; }); };
+  const isCaps = l => l.length < 48 && /[A-ZÁÉÍÓÚÑ]/.test(l) && l === l.toUpperCase();
+  const blocks = all.split(/\n\s*\n/).map(b => b.split('\n').map(x => x.trim()).filter(Boolean)).filter(b => b.length);
+  if (!blocks.length) return '';
+  const lead = t => { const m = t.match(/^(.{2,48}?[.:])\s+(.+)$/); return m ? [m[1].replace(/[.:]$/, ''), m[2]] : ['', t]; };
+  const para = t => { const m = t.match(/^([^.]{2,34}\.)\s+(.{20,})$/); return m ? `<b>${esc(m[1])}</b> ${esc(m[2])}` : esc(t); };
+  let hero = '', toc = [], out = '', sec = null, card = null, n = 0, i = 0;
+  const closeCard = () => { if (card) { out += card + '</div>'; card = null; } };
+  const closeSec = () => { closeCard(); if (sec) { out += '</section>'; sec = null; } };
+  // portada: título, fecha y la línea de posiciones
+  if (blocks[0].length <= 3 && isCaps(blocks[0][0])) {
+    const [t, sub] = blocks[0]; i = 1;
+    let q = '';
+    if (blocks[1] && blocks[1].length === 1 && blocks[1][0].includes('·') && /°/.test(blocks[1][0])) {
+      const G = {Sol: '☉', Luna: '☽', Ascendente: 'Asc', 'Medio Cielo': 'MC'};
+      q = '<div class="cjq">' + blocks[1][0].split('·').map(x => x.trim()).map(x => { const m = x.match(/^(.+?)\s+(\d+°\d+′)\s+(\S+)(?:\s+\((.+)\))?$/); if (!m) return `<div><b>${esc(x)}</b></div>`; return `<div><i>${esc(m[1])}</i><b>${esc(m[3])}</b><em>${esc(m[2])}${m[4] ? ' · ' + esc(m[4]) : ''}</em></div>`; }).join('') + '</div>';
+      i = 2;
+    }
+    hero = `<div class="cjh"><svg class="cjc" viewBox="0 0 100 100"><use href="#appicon"/></svg><small>Carta astral</small><h2>${esc(caseOf(t))}</h2>${sub ? `<p>${esc(sub)}</p>` : ''}${q}</div>`;
+  }
+  for (; i < blocks.length; i++) {
+    const b = blocks[i], one = b.length === 1 ? b[0] : '';
+    if (one && isCaps(one)) {
+      closeSec(); const c = CJC[n % CJC.length], id = 'cjs' + n; n++;
+      toc.push([id, caseOf(one), c]);
+      out += `<section class="cjs" id="${id}" style="--c:${c}"><header><span class="n" style="background:${c}">${n}</span><h3>${esc(caseOf(one))}</h3></header>`;
+      sec = {first: true}; continue;
+    }
+    if (!sec) { closeCard(); sec = {first: false}; out += '<section class="cjs" style="--c:var(--indigo)">'; }
+    // listas con viñeta
+    if (b.every(l => /^[·•\-–]\s/.test(l))) {
+      closeCard();
+      const items = b.map(l => l.replace(/^[·•\-–]\s+/, ''));
+      const el = items.map(x => x.match(/^(.+?)\s\((\d+)\):\s*(.+)$/));
+      if (el.every(Boolean)) {
+        const mx = Math.max(...el.map(m => +m[2]));
+        out += '<div class="cje">' + el.map((m, k) => `<div style="--c:${['#ff6b3d', '#a2845e', '#64d2ff', '#0a84ff', 'var(--indigo)', 'var(--teal)', 'var(--pink)'][k % 7]}"><b>${esc(m[1])}</b><span class="bar"><i style="width:${Math.round(+m[2] / mx * 100)}%"></i></span><small>${esc(m[2])} · ${esc(m[3])}</small></div>`).join('') + '</div>';
+      } else {
+        const tl = items.every(x => /^\d/.test(x));
+        out += `<div class="cjl${tl ? ' tl' : ''}">` + items.map(x => { const [h, r] = lead(x); return `<div>${h ? `<b>${esc(h)}</b><span>${esc(r)}</span>` : esc(r)}</div>`; }).join('') + '</div>';
+      }
+      sec.first = false; continue;
+    }
+    // tabla de posiciones
+    if (b.length > 2 && b.every(l => /^[^:]{2,22}:\s.+/.test(l) && /°/.test(l))) {
+      closeCard();
+      out += '<div class="cjp">' + b.map(l => { const [k, v] = l.split(/:\s(.+)/); const r = /retr[oó]grad/i.test(v); return `<div><b>${esc(k)}</b><span>${esc(v.replace(/\s*\(retr[oó]grado\)/i, ''))}${r ? '<u>℞</u>' : ''}</span></div>`; }).join('') + '</div>';
+      sec.first = false; continue;
+    }
+    // subapartado: título corto + línea de datos + texto
+    if (b.length >= 2 && b[0].length <= 46 && !/[.:]$/.test(b[0]) && (b[1].length <= 90 && !/\.$/.test(b[1]) || b.length >= 3)) {
+      closeCard();
+      const meta = b[1].length <= 90 && !/\.$/.test(b[1]) ? b[1] : '', rest = b.slice(meta ? 2 : 1);
+      card = `<div class="cjk"><h4>${esc(b[0])}</h4>${meta ? `<div class="m" style="color:var(--c)">${esc(meta)}</div>` : ''}` + rest.map(x => `<p>${para(x)}</p>`).join('');
+      sec.first = false; continue;
+    }
+    // subtítulo suelto (p. ej. «Fortalezas y retos»)
+    if (one && one.length <= 46 && !/[.:]$/.test(one)) { closeCard(); out += `<header style="padding:6px 6px 8px"><h4 style="font:700 18px/1.2 var(--rnd);margin:0">${esc(one)}</h4></header>`; continue; }
+    // párrafos
+    const txt = b.join(' ');
+    if (card) { card += `<p>${para(txt)}</p>`; continue; }
+    if (sec.first) { out += `<p class="lead">${esc(txt)}</p>`; sec.first = false; continue; }
+    out += /^(los eclipses|la hora es|las posiciones son)/i.test(txt) ? `<div class="cjn">${para(txt)}</div>` : `<p>${para(txt)}</p>`;
+  }
+  closeSec();
+  const tocH = toc.length > 2 ? `<div class="cjt">${toc.map(([id, t, c]) => `<button type="button" data-cj="${id}"><i style="background:${c}"></i>${esc(t)}</button>`).join('')}</div>` : '';
+  return `<div class="cj">${hero}${tocH}${out}<div class="cjf">✦ ✦ ✦</div></div>`;
+}
 const SG_INFO = {
-  interp: ['Su carta, explicada', () => `<div class="doc" style="padding:2px 4px">${esc(cfg.cartaText || '')}</div>`],
+  interp: ['Su carta, explicada', () => cartaDoc(cfg.cartaText)],
   signo: ['Cómo es Sagitario', () => `<div class="sgrh"><h2>Sagitario</h2><p>Del 22 de noviembre al 21 de diciembre</p><div class="tags"><span>🔥 Fuego</span><span>🪐 Júpiter</span><span>🏹 El arquero</span><span>🔄 Mutable</span></div></div><p class="fgh">Cómo dicen que es</p>${traitList(SG_TRAITS)}<p class="fhint" style="margin-top:12px">Su constelación tiene forma de tetera: es la que sale en la portada. Su signo opuesto es Géminis y se le asocian el morado y la turquesa.</p>`],
   hombres: ['Hombres Sagitario', () => `<div class="sgrh"><h2>Hombres Sagitario</h2><p>Lo que dice la astrología, y Gustavo ya irá diciendo lo suyo.</p></div>${traitList(SG_MEN)}`],
   famosos: ['Famosos Sagitario', () => `<div class="sgrh"><h2>Famosos Sagitario</h2><p>Gustavo comparte signo con toda esta gente.</p></div>${SG_FAM.map(([g, c, l]) => `<p class="fgh">${g}</p><div class="list fam">${l.map(x => famRow(x, c)).join('')}</div>`).join('')}`],
@@ -1617,6 +1738,7 @@ document.addEventListener('click', e => {
   if (t.dataset.dset) { addDate(t.dataset.dset, 'user'); return; }
   if (t.dataset.sg) { if (t.dataset.sg === 'luna') moonSheet(); else { const [ti, f] = SG_INFO[t.dataset.sg]; sheet(ti, f(), null, 'Listo'); } return; }
   if (t.dataset.mm) { moonMode = t.dataset.mm; moonSheet(); return; }
+  if (t.dataset.cj) { document.getElementById(t.dataset.cj)?.scrollIntoView({behavior: 'smooth', block: 'start'}); return; }
   if (t.dataset.vote) { vote(curDay, t.dataset.vote); return; }
   if (t.dataset.pick) { pickPh(curDay, t.dataset.pick); return; }
   if (t.dataset.rm) { rmSheet(curDay, t.dataset.rm); return; }

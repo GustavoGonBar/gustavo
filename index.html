@@ -819,7 +819,7 @@ svg.rg{width:clamp(112px,30vw,132px);height:auto;flex:none}
 {
 const BD = new Date(2026, 11, 2);
 const BIRTH_UTC = Date.UTC(2026, 11, 2, 19, 54);
-const VERSION = 'Versión 7.2 · 4 dic 2026';
+const VERSION = 'Versión 7.3 · 4 dic 2026';
 const MAXDAY = 5;
 const MES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const DIA = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
@@ -1317,9 +1317,11 @@ function renderAll() { renderToday(); renderDays(); renderMsgs(); renderFirsts()
 /* ---------- vistas ---------- */
 const VIEWS = ['hoy','dias','mensajes','primeras','carta'];
 const TITLES = {hoy: 'Hoy', dias: 'Días', mensajes: 'Mensajes', primeras: 'Momentos', carta: 'Carta astral'};
-let inT = null;
+let inT = null, curV = '';
+const goView = v => { history.replaceState(history.state, '', '#' + v); show(); };
 function show() {
   const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'hoy';
+  if (v === curV) return; curV = v;
   VIEWS.forEach(x => $('#v-' + x).hidden = x !== v);
   $$('.tabs a,.snav a').forEach(a => { if (a.dataset.v === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   const sec = $('#v-' + v); sec.classList.remove('in'); void sec.offsetWidth; sec.classList.add('in');
@@ -1374,7 +1376,8 @@ function sheet(title, html, save, ok = 'Guardar', opts = {}) {
 }
 let retDay = null;
 const fromDay = () => { retDay = curDay && $('#dayBody') ? curDay : null; curDay = null; };
-const closeSheet = () => { $('#ov').hidden = true; onSave = null; curDay = null; document.body.style.overflow = ''; $$('#ovb video,#ovb audio').forEach(m => m.pause()); const r = retDay; retDay = null; if (r) setTimeout(() => daySheet(r), 60); };
+let exitAsk = false, guardFn = () => {};
+const closeSheet = () => { if (exitAsk) { exitAsk = false; setTimeout(guardFn, 0); } $('#ov').hidden = true; onSave = null; curDay = null; document.body.style.overflow = ''; $$('#ovb video,#ovb audio').forEach(m => m.pause()); const r = retDay; retDay = null; if (r) setTimeout(() => daySheet(r), 60); };
 $('#ov').addEventListener('click', e => { if (e.target.id === 'ov' || e.target.closest('[data-close]')) closeSheet(); });
 $('#sf').addEventListener('submit', async e => {
   e.preventDefault(); if (!onSave) return;
@@ -1937,6 +1940,30 @@ document.addEventListener('change', e => {
 });
 document.addEventListener('click', e => { const c = e.target.closest?.('.calin'); if (c) { try { c.showPicker(); } catch {} } });
 
+/* ---------- botón atrás: cierra lo abierto, vuelve a Hoy y pregunta antes de salir ---------- */
+document.addEventListener('click', e => {
+  const a = e.target.closest?.('a[href^="#"]'); if (!a) return;
+  const v = a.getAttribute('href').slice(1); if (!VIEWS.includes(v)) return;
+  e.preventDefault(); goView(v);
+}, true);
+if (window.top === window) {
+  guardFn = () => { if (!history.state?.g) history.pushState({g: 1}, '', location.href); };
+  addEventListener('pointerdown', () => { if (!exitAsk) guardFn(); }, true);
+  addEventListener('popstate', e => {
+    if (e.state?.g) return;
+    history.replaceState(null, '', '#' + (curV || 'hoy'));
+    if (!$('#film').hidden) closeFilm();
+    else if (!$('#lb').hidden) closeLb();
+    else if (!$('#ov').hidden) { if (exitAsk) { exitAsk = false; closeSheet(); return; } closeSheet(); }
+    else if (curV !== 'hoy') goView('hoy');
+    else {
+      sheet('Salir', `<div class="wn" style="padding-top:8px"><svg aria-hidden="true"><use href="#appicon"/></svg><h1 style="font-size:26px">¿Quieres salir?</h1><p class="sec">Pulsa otra vez «atrás» para salir de la app.</p><button type="button" class="btn full" data-close style="margin-top:18px">Quedarme</button></div>`, null, '', {bare: true});
+      exitAsk = true; return;
+    }
+    guardFn();
+  });
+}
+
 /* ---------- toques ---------- */
 const upToday = () => addSheet(key(today()));
 const playAll = () => film(allKeys(), 'Su vida');
@@ -1974,10 +2001,10 @@ document.addEventListener('click', e => {
   if (t.dataset.act === 'login') { window.app.signIn().catch(() => toast('No se pudo entrar. Inténtalo otra vez.')); return; }
   if (t.dataset.act === 'logout') { window.app.signOut(); return; }
   if (t.dataset.act === 'share') { const u = location.origin + location.pathname + '?a=' + window.app.album(); const msg = '👶✨ *Los días de Gustavo*\nSus fotos, día a día. Ábrelo aquí:\n' + u + '\n\n📲 *Para tenerla como app:*\n\n*Android:* abre el enlace en Chrome y pulsa «Instalar» en el aviso de abajo (o menú ⋮ → «Instalar app»).\n\n*iPhone:* abre el enlace en Safari, pulsa Compartir (el cuadrado con la flecha ↑) y luego «Añadir a pantalla de inicio».\n\nSolo se puede mirar, no hace falta registrarse. 💙'; if (navigator.share) navigator.share({title: 'Los días de Gustavo', text: msg}).catch(() => {}); else navigator.clipboard?.writeText(msg).then(() => toast('Mensaje copiado')); return; }
-  if (t.dataset.act === 'all') { mode = 'todas'; if (location.hash === '#dias') renderDays(); else location.hash = 'dias'; renderDays(); return; }
+  if (t.dataset.act === 'all') { mode = 'todas'; if (location.hash === '#dias') renderDays(); else goView('dias'); renderDays(); return; }
   if (t.dataset.first) { if (edit) firstSheet(t.dataset.first); return; }
   if (t.classList.contains('upT')) { upToday(); return; }
-  if (t.id === 'wFilm') { if (allKeys().length) playAll(); else if (edit && loaded) upToday(); else location.hash = 'dias'; return; }
+  if (t.id === 'wFilm') { if (allKeys().length) playAll(); else if (edit && loaded) upToday(); else goView('dias'); return; }
   if (t.dataset.k) { const k = t.dataset.k; if (hasPh(k)) lbShow(k); else if (edit && k <= key(today())) daySheet(k); }
 });
 $('#play2').onclick = playAll;

@@ -1,0 +1,1676 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#04071a">
+<title>Los días de Gustavo</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Gustavo">
+<script src="config.js"></script>
+<script src="fb.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE  an iOS app for one child, finished like Apple's own: calm, precise, a little magical
+   IDEA   a lock screen of the night he was born, then home-screen widgets, Wallet passes and a Photos library
+   PICTURE the sky of 2 Dec 2026: stars, the waning moon and Sagittarius, with his day number as a giant clock
+   COLOUR night navy hero, grouped grey ground, white cards, system blue tint, Activity-ring colours on black
+   TYPE   the system font (SF Pro on Apple devices, Inter elsewhere), SF Rounded for every figure
+   LAYOUT phone: full-bleed sky, today card overlapping it, 2-column widgets, floating glass tab bar; laptop: glass sidebar, sky card holding today's photo */
+:root{color-scheme:light dark;--bg:light-dark(#f2f2f7,#000000);--card:light-dark(#ffffff,#1c1c1e);--fill:light-dark(rgba(118,118,128,.12),rgba(118,118,128,.24));--ink:light-dark(#000000,#ffffff);--sec:light-dark(rgba(60,60,67,.62),rgba(235,235,245,.62));--ter:light-dark(rgba(60,60,67,.3),rgba(235,235,245,.3));--sep:light-dark(rgba(60,60,67,.16),rgba(84,84,88,.55));--tint:light-dark(#007aff,#0a84ff);--red:light-dark(#ff3b30,#ff453a);--green:light-dark(#34c759,#30d158);--orange:light-dark(#ff9500,#ff9f0a);--indigo:light-dark(#5856d6,#5e5ce6);--teal:light-dark(#30b0c7,#40c8e0);--pink:light-dark(#ff2d55,#ff375f);--glass:light-dark(rgba(255,255,255,.7),rgba(44,44,48,.62));--glassb:light-dark(rgba(255,255,255,.85),rgba(255,255,255,.1));--mat:light-dark(rgba(250,250,252,.82),rgba(22,22,24,.8));--sh:light-dark(0 1px 3px rgba(0,0,0,.05),0 0 0 .5px rgba(255,255,255,.07));--rnd:ui-rounded,"SF Pro Rounded",-apple-system,Inter,system-ui,sans-serif;--night:#04071a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{height:100%}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:17px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;letter-spacing:-.01em}
+h1,h2,h3,p{margin:0}
+h1{font-size:34px;line-height:1.2;font-weight:700;letter-spacing:-.02em}
+h2{font-size:22px;line-height:1.25;font-weight:700;letter-spacing:-.015em}
+h3{font-size:17px;font-weight:600}
+img,video{max-width:100%}
+[hidden]{display:none!important}
+button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+a{color:inherit}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--tint) 55%,transparent);outline-offset:2px;border-radius:10px}
+svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+svg.s{width:17px;height:17px}
+.sec{color:var(--sec)}
+/* shell */
+.side{display:none}
+.main{padding:calc(14px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(118px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));max-width:1100px;margin:0 auto}
+.lt{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin:8px 0 20px}
+.lt p{color:var(--sec);font-size:15px;margin-top:2px}
+.cbtn{width:42px;height:42px;border-radius:50%;background:var(--glass);border:.5px solid var(--glassb);box-shadow:0 4px 14px rgba(0,0,0,.08);color:var(--tint);display:grid;place-items:center;flex:none;-webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6)}
+.pill{min-height:38px;border-radius:999px;background:var(--glass);border:.5px solid var(--glassb);color:var(--tint);font-size:15px;font-weight:600;padding:8px 15px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.btn{min-height:50px;border-radius:999px;background:var(--tint);color:#fff;font-weight:600;font-size:17px;padding:12px 22px;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;text-decoration:none}
+.btn.full{width:100%}
+.btn:hover{filter:brightness(1.06)}
+.btn:active,.pill:active,.cbtn:active,.row:active,.gbtn:active{transform:scale(.97)}
+.card{background:var(--card);border-radius:22px;box-shadow:var(--sh)}
+.gh{font-size:22px;font-weight:700;margin:32px 4px 12px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.gh button{font-size:17px;font-weight:400;color:var(--tint)}
+.foot{font-size:14px;color:var(--sec);margin:12px 16px 0}
+/* the sky */
+.top{display:grid;grid-template-columns:minmax(0,1fr);margin:calc(-14px - env(safe-area-inset-top,0px)) calc(-1 * max(16px,env(safe-area-inset-right,0px))) 0 calc(-1 * max(16px,env(safe-area-inset-left,0px)))}
+.sky{grid-area:1/1;position:relative;overflow:hidden;color:#fff;min-height:calc(440px + env(safe-area-inset-top,0px));padding:calc(8px + env(safe-area-inset-top,0px)) max(18px,env(safe-area-inset-right,0px)) 0 max(18px,env(safe-area-inset-left,0px));background:radial-gradient(90% 60% at 100% 0%,rgba(64,112,255,.42),transparent 64%),radial-gradient(70% 45% at 0% 100%,rgba(48,176,199,.2),transparent 62%),linear-gradient(180deg,#03061a 0%,#09143a 55%,#163070 100%)}
+.stars{position:absolute;inset:0;width:100%;height:100%}
+.bar1{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;min-height:50px}
+.brand{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:600}
+.brand svg{width:30px;height:30px;border-radius:7px;box-shadow:0 0 0 .5px rgba(255,255,255,.2)}
+.gbtn{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;background:rgba(255,255,255,.16);border:.5px solid rgba(255,255,255,.3);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.moon{position:absolute;z-index:1;top:calc(env(safe-area-inset-top,0px) + 60px);right:max(10px,env(safe-area-inset-right,0px));width:108px}
+.moon svg,.const svg,.lm svg,.cm svg{display:block;width:100%;height:auto}
+.const{position:absolute;z-index:1;top:calc(env(safe-area-inset-top,0px) + 78px);right:132px;width:112px;opacity:.9}
+.sky .txt{position:absolute;z-index:2;left:max(20px,env(safe-area-inset-left,0px));right:20px;bottom:58px}
+.d1{font-size:17px;font-weight:600;color:rgba(255,255,255,.78)}
+.lbl{font:600 26px/1 var(--rnd);color:rgba(255,255,255,.92);margin-top:14px}
+.num{font:700 clamp(96px,30vw,150px)/.92 var(--rnd);letter-spacing:-.045em;margin-left:-.04em;background:linear-gradient(180deg,#ffffff 40%,#bccaff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+.d2{font-size:19px;font-weight:500;color:rgba(255,255,255,.92);margin-top:2px}
+.tw{animation:tw 4.5s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.95}50%{opacity:.15}}
+/* today */
+.tcard{grid-area:2/1;position:relative;z-index:3;margin:-34px max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));background:var(--card);border-radius:26px;overflow:hidden;box-shadow:0 16px 40px rgba(4,8,30,.22),0 1px 3px rgba(0,0,0,.08)}
+.tph{position:relative;display:block;width:100%;aspect-ratio:4/5;background:#1c1c1e center/cover no-repeat;color:#fff;text-align:left}
+.tph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.2),transparent 22%,transparent 60%,rgba(0,0,0,.55))}
+.chip{position:absolute;z-index:1;top:14px;left:14px;padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.2);border:.5px solid rgba(255,255,255,.3);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);font-size:14px;font-weight:600}
+.tnote{position:absolute;z-index:1;left:18px;right:18px;bottom:16px;font-size:17px;font-weight:500}
+.tempty{display:grid;justify-items:center;align-content:center;text-align:center;gap:10px;padding:28px 22px 26px;min-height:236px}
+.tempty .ci{width:66px;height:66px;border-radius:50%;background:color-mix(in srgb,var(--tint) 14%,transparent);color:var(--tint);display:grid;place-items:center}
+.tempty .ci svg{width:30px;height:30px}
+.tempty h3{font-size:22px;font-weight:700;letter-spacing:-.02em}
+.tempty p{color:var(--sec);font-size:15px}
+.tempty .btn{margin-top:6px}
+.sk{background:linear-gradient(100deg,var(--fill) 30%,transparent 50%,var(--fill) 70%);background-size:300% 100%;animation:sk 1.3s linear infinite}
+@keyframes sk{from{background-position:100% 0}to{background-position:0 0}}
+/* widgets */
+.wg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+.wd{position:relative;isolation:isolate;border-radius:24px;padding:15px 16px 16px;aspect-ratio:1;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;color:#fff;text-decoration:none;text-align:left;width:100%;box-shadow:0 2px 12px rgba(0,0,0,.07);transition:transform .35s cubic-bezier(.32,.72,0,1)}
+.wd:hover{transform:translateY(-2px)}
+.wd:active{transform:scale(.97)}
+.wd.light{background:var(--card);color:var(--ink);box-shadow:var(--sh)}
+.wd.wide{grid-column:span 2;aspect-ratio:auto;flex-direction:row;align-items:center;justify-content:flex-start;gap:22px;background:light-dark(#000,#1c1c1e)}
+.wl{display:flex;align-items:center;gap:6px;font-size:15px;font-weight:600}
+.wl svg{width:18px;height:18px}
+.wb{display:block;font:700 28px/1.06 var(--rnd);letter-spacing:-.02em}
+.wb.sm{font-size:22px;line-height:1.12}
+.ws{display:block;font-size:14px;opacity:.88;margin-top:3px;line-height:1.3}
+.wd.light .ws{color:var(--sec);opacity:1}
+.bar{display:block;height:6px;border-radius:3px;background:var(--fill);overflow:hidden;margin-top:9px}
+.bar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#ff9500,#ffcc00)}
+svg.rg{width:clamp(112px,30vw,132px);height:auto;flex:none}
+.leg{display:grid;gap:9px}
+.leg span{display:grid}
+.leg small{font-size:14px;color:rgba(235,235,245,.62);font-weight:600}
+.leg b{font:700 22px/1.05 var(--rnd)}
+.fw{background:linear-gradient(150deg,#ff375f,#ff6b3d)}
+.fw .coll{position:absolute;inset:0;z-index:-1;display:grid;grid-template-columns:1fr 1fr}
+.fw .coll.one{grid-template-columns:1fr}
+.fw .coll i{background:center/cover}
+.fw.has::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.1),rgba(0,0,0,.62))}
+.pg{position:absolute;top:13px;right:13px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.24);border:.5px solid rgba(255,255,255,.35);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);display:grid;place-items:center}
+.pg svg{width:17px;height:17px;margin-left:2px}
+.mw{background:linear-gradient(150deg,#0040dd,#0a84ff)}
+.ow{background:linear-gradient(150deg,#ff7a00,#ffad0a)}
+.lw,.cw{background:radial-gradient(120% 110% at 30% 10%,#203472,#050a20)}
+.lw .lm{display:block;width:70px;margin:-9px 0 0 -9px}
+.cw .cm{display:block;width:min(100%,104px);margin-top:4px;opacity:.95}
+/* strips and lists */
+.strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}
+.strip button{flex:none;scroll-snap-align:start;width:132px;text-align:left}
+.strip span{position:relative;display:block;aspect-ratio:1;border-radius:18px;overflow:hidden;background:var(--fill) center/cover;margin-bottom:7px}
+.strip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.strip b{display:block;font-size:15px;font-weight:600}
+.strip small{font-size:14px;color:var(--sec)}
+.list{background:var(--card);border-radius:14px;overflow:hidden}
+.row{display:flex;align-items:center;gap:14px;width:100%;min-height:56px;padding:10px 16px;text-align:left;position:relative;color:inherit;text-decoration:none}
+.row+.row::before{content:"";position:absolute;top:0;right:0;left:62px;border-top:.5px solid var(--sep)}
+.row.ni+.row::before,.row+.row.ni::before{left:16px}
+.row:hover{background:color-mix(in srgb,var(--fill) 45%,transparent)}
+.ic{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;color:#fff;flex:none}
+.ic svg{width:19px;height:19px;stroke-width:2}
+.row .tx{flex:1;display:grid;gap:1px}
+.row .tx small{font-size:15px;color:var(--sec)}
+.row .tr{color:var(--ter);display:flex;align-items:center;gap:6px;font-size:15px;white-space:nowrap}
+.row .tr svg{width:16px;height:16px;stroke-width:2.2}
+/* segmented */
+.segw{overflow-x:auto;margin:0 0 18px}
+.seg{display:inline-flex;background:var(--fill);border-radius:12px;padding:3px;gap:2px}
+.seg button{min-height:34px;padding:5px 18px;border-radius:9px;font-size:15px;font-weight:500;white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--card);box-shadow:0 3px 8px rgba(0,0,0,.12),0 0 0 .5px rgba(0,0,0,.04);font-weight:600}
+/* calendar */
+.months{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.mo{padding:16px}
+.mo header{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.mo header small{font-size:15px;color:var(--sec)}
+.wk,.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.wk span{font-size:13px;color:var(--sec);text-align:center;font-weight:500}
+.c{aspect-ratio:1;border-radius:9px;background:var(--fill) center/cover no-repeat;font-size:14px;color:var(--sec);display:grid;place-items:center;position:relative;font-weight:500}
+.c.has{color:transparent}
+.c.fut{background:transparent;color:var(--ter);cursor:default}
+.c.out{visibility:hidden}
+.c.today{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--tint)}
+.c.today:not(.has){color:var(--tint);font-weight:700}
+.c.bday::after{content:"";position:absolute;top:4px;right:4px;width:6px;height:6px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 1.5px var(--card)}
+/* years */
+.yc{overflow:hidden;margin-bottom:20px}
+.ycov{position:relative;aspect-ratio:16/9;max-height:440px;width:100%;color:#fff;cursor:pointer;background:radial-gradient(1.5px 1.5px at 12% 22%,#fff 50%,transparent 100%),radial-gradient(1px 1px at 28% 64%,#fff 50%,transparent 100%),radial-gradient(1.5px 1.5px at 44% 18%,#fff 50%,transparent 100%),radial-gradient(1px 1px at 61% 41%,#fff 50%,transparent 100%),radial-gradient(2px 2px at 77% 16%,#fff 50%,transparent 100%),radial-gradient(1px 1px at 86% 58%,#fff 50%,transparent 100%),radial-gradient(1px 1px at 52% 78%,#fff 50%,transparent 100%),radial-gradient(1.5px 1.5px at 8% 82%,#fff 50%,transparent 100%),radial-gradient(90% 70% at 90% 0%,rgba(64,112,255,.4),transparent 60%),linear-gradient(170deg,#03061a,#163070);background-size:cover;background-position:center}
+.ycov::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.62))}
+.ycov .ov2{position:absolute;left:20px;right:20px;bottom:18px;z-index:1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px}
+.ycov .big{font:700 clamp(38px,6vw,58px)/1 var(--rnd);letter-spacing:-.02em}
+.ycov .sub{font-size:16px;opacity:.92;margin-top:6px;display:block}
+.glass{min-height:44px;border-radius:999px;padding:10px 18px;background:rgba(255,255,255,.2);border:.5px solid rgba(255,255,255,.32);-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);color:#fff;font-weight:600;font-size:16px;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.ys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:.5px solid var(--sep)}
+.ys div{padding:14px 16px;display:grid;gap:2px}
+.ys div+div{border-left:.5px solid var(--sep)}
+.ys small{font-size:13px;color:var(--sec);font-weight:500}
+.ys b{font:700 24px/1.1 var(--rnd);white-space:nowrap}
+.yb{padding:18px 16px 20px;display:grid;gap:12px}
+.yb+.yb{border-top:.5px solid var(--sep)}
+.yb h3{font-size:20px;font-weight:700;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 10px}
+.yb h3 small{font-size:15px;font-weight:400;color:var(--sec)}
+.mz{display:grid;grid-template-columns:repeat(auto-fill,minmax(20px,1fr));gap:2px}
+.mz i{aspect-ratio:1;border-radius:4px;background:var(--fill) center/cover;display:block}
+.mz i[data-k]{cursor:pointer}
+.mz i.fut{background:transparent;box-shadow:inset 0 0 0 1px var(--fill)}
+.mz i.today{box-shadow:0 0 0 2px var(--tint)}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ba div{position:relative;aspect-ratio:4/5;border-radius:16px;background:var(--fill) center/cover;overflow:hidden;cursor:pointer}
+.ba span{position:absolute;left:10px;bottom:10px;padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.35);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);color:#fff;font-size:14px;font-weight:600}
+.mstrip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:2px}
+.mstrip button{flex:none;width:96px;scroll-snap-align:start;text-align:center;font-size:14px;color:var(--sec)}
+.mstrip span{display:block;aspect-ratio:1;border-radius:14px;background:var(--fill) center/cover;margin-bottom:6px}
+.allm h2{margin:22px 4px 10px}
+.allm h2:first-child{margin-top:0}
+.ag{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:2px;border-radius:16px;overflow:hidden}
+.ag button{position:relative;aspect-ratio:1;background:var(--fill) center/cover;overflow:hidden}
+.ag img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* wallet */
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:28px;align-items:start}
+.wallet{display:grid;max-width:560px;padding-top:4px}
+.pass{position:relative;isolation:isolate;display:grid;grid-template-rows:62px 1fr auto;width:100%;height:218px;border-radius:20px;padding:0 20px 16px;color:#fff;text-align:left;overflow:hidden;background:linear-gradient(150deg,var(--c1),var(--c2));box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 -2px 10px rgba(0,0,0,.08),0 10px 26px rgba(0,0,0,.16);transition:transform .4s cubic-bezier(.32,.72,0,1)}
+.pass+.pass{margin-top:-156px}
+.pass:hover{transform:translateY(-8px)}
+.pass .wm{position:absolute;right:-18px;bottom:-26px;width:150px;height:150px;opacity:.13;z-index:-1}
+.ph1{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.pfrom{font-size:17px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pfor{font:700 22px/1 var(--rnd);white-space:nowrap}
+.pttl{font-size:24px;font-weight:700;letter-spacing:-.02em;line-height:1.15;align-self:center}
+.pft{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end;font-size:13px;color:rgba(255,255,255,.8)}
+.pft b{display:block;font-size:16px;color:#fff;font-weight:600}
+.pft svg{width:26px;height:26px}
+.pass.ghost{background:transparent;color:var(--sec);border:2px dashed var(--ter);box-shadow:none;grid-template-rows:auto;place-items:center;text-align:center}
+.pass.ghost span{display:grid;justify-items:center;gap:8px;font-size:17px;font-weight:600}
+.tip{padding:20px}
+.tip .ic{margin-bottom:12px}
+.tip ol{margin:12px 0 0;padding-left:20px;display:grid;gap:8px;font-size:16px}
+.tip p{font-size:15px;color:var(--sec);margin-top:6px}
+/* moments */
+.stack{display:grid;gap:14px}
+.ent{padding:16px 16px 18px;display:grid;gap:12px}
+.eh{display:flex;gap:14px;align-items:center}
+.edate{width:58px;height:58px;border-radius:16px;background:color-mix(in srgb,var(--orange) 15%,transparent);color:var(--orange);display:grid;place-content:center;text-align:center;flex:none;line-height:1}
+.edate b{font:700 25px/1 var(--rnd)}
+.edate small{font-size:13px;font-weight:700;margin-top:2px}
+.et h3{font-size:20px;font-weight:700;letter-spacing:-.02em}
+.et small{font-size:15px;color:var(--sec)}
+.ent img,.ent video{border-radius:14px;display:block;width:100%;max-height:460px;object-fit:cover}
+.del{justify-self:start;color:var(--red);font-size:15px;min-height:32px}
+.txt{white-space:pre-wrap}
+.empty{padding:36px 22px;text-align:center;display:grid;gap:12px;justify-items:center;color:var(--sec)}
+.empty .ic{width:60px;height:60px;border-radius:18px}
+.empty .ic svg{width:30px;height:30px}
+.empty h3{color:var(--ink);font-size:21px;font-weight:700}
+/* carta */
+.wheel{position:relative;overflow:hidden;border-radius:26px;padding:clamp(16px,3vw,30px);display:grid;place-items:center;background:radial-gradient(90% 70% at 85% 0%,rgba(64,112,255,.42),transparent 60%),linear-gradient(180deg,#03061a,#13285f);color:#fff}
+.wheel svg{width:min(100%,480px);height:auto}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0}
+.fact{padding:14px 16px;display:grid;gap:4px}
+.fact small{font-size:14px;font-weight:600;display:flex;align-items:center;gap:6px}
+.fact small svg{width:17px;height:17px}
+.fact b{font:700 22px/1.15 var(--rnd)}
+.doc{padding:22px;white-space:pre-wrap;font-size:17px;line-height:1.6}
+/* tab bar, compact bar, sidebar */
+.tabs{position:fixed;z-index:20;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:5px;border-radius:34px;background:var(--glass);border:.5px solid var(--glassb);-webkit-backdrop-filter:blur(22px) saturate(1.8);backdrop-filter:blur(22px) saturate(1.8);box-shadow:0 10px 34px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.45)}
+.tabs a{display:grid;justify-items:center;gap:1px;padding:6px 0 5px;border-radius:28px;color:var(--ink);text-decoration:none;font-size:12px;font-weight:600}
+.tabs a[aria-current=page]{color:var(--tint);background:var(--fill)}
+.tabs a[aria-current=page] svg{fill:currentColor;--flap:var(--card)}
+.tabs svg{width:26px;height:26px}
+.cbar{position:fixed;top:0;left:0;right:0;z-index:15;padding-top:env(safe-area-inset-top,0px);height:calc(50px + env(safe-area-inset-top,0px));display:grid;place-items:center;background:var(--mat);-webkit-backdrop-filter:blur(24px) saturate(1.8);backdrop-filter:blur(24px) saturate(1.8);border-bottom:.5px solid var(--sep);opacity:0;pointer-events:none;transition:opacity .2s}
+.cbar.on{opacity:1}
+.cbar b{font-size:17px;font-weight:600}
+.prof{display:flex;align-items:center;gap:12px;padding:2px 8px 22px}
+.prof svg{width:52px;height:52px;flex:none;border-radius:12px}
+.prof b{display:block;font-size:19px;letter-spacing:-.02em}
+.prof small{font-size:14px;color:var(--sec)}
+.snav{display:grid;gap:2px}
+.snav a{display:flex;align-items:center;gap:12px;min-height:44px;padding:8px 12px;border-radius:12px;color:var(--ink);text-decoration:none;font-size:16px;font-weight:500}
+.snav a svg{color:var(--tint);width:21px;height:21px}
+.snav a:hover{background:var(--fill)}
+.snav a[aria-current=page]{background:var(--tint);color:#fff}
+.snav a[aria-current=page] svg{color:#fff}
+.sfoot{margin-top:auto;display:grid;gap:14px;padding:0 6px}
+.meter{display:grid;gap:6px;font-size:13px;color:var(--sec)}
+.meter div{height:5px;border-radius:3px;background:var(--fill);overflow:hidden}
+.meter div span{display:block;height:100%;background:var(--tint);border-radius:3px}
+/* sheet */
+.ov{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.38);display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--bg);width:100%;max-width:620px;max-height:calc(100% - env(safe-area-inset-top,0px) - 24px);border-radius:16px 16px 0 0;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 -10px 40px rgba(0,0,0,.2)}
+.grab{width:36px;height:5px;border-radius:3px;background:var(--ter);margin:6px auto 0;flex:none}
+.snb{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:8px 16px 10px;border-bottom:.5px solid var(--sep);background:var(--mat);flex:none}
+.snb h3{text-align:center;font-size:17px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:56vw}
+.snb button{color:var(--tint);font-size:17px;min-height:44px;justify-self:start}
+.snb button.ok{justify-self:end;font-weight:600}
+.snb button:disabled{color:var(--ter)}
+.sheet.bare .snb{display:none}
+.sbody{overflow:auto;padding:20px 16px calc(28px + env(safe-area-inset-bottom,0px))}
+.fg{background:var(--card);border-radius:12px;overflow:hidden;margin-bottom:8px}
+.fr{display:grid;gap:2px;padding:10px 16px;position:relative}
+.fr+.fr::before{content:"";position:absolute;top:0;left:16px;right:0;border-top:.5px solid var(--sep)}
+.fr label{font-size:13px;color:var(--sec);font-weight:500}
+.fr input,.fr select,.fr textarea{width:100%;border:0;background:transparent;font-size:17px;padding:4px 0;min-height:32px;outline:none}
+.fr textarea{min-height:96px;resize:vertical;line-height:1.45}
+.fhint{font-size:13px;color:var(--sec);margin:0 16px 22px}
+.pick{display:flex;align-items:center;gap:12px;padding:14px 16px;color:var(--tint);font-size:17px;cursor:pointer;position:relative}
+.pick input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.prev{display:block;width:100%;max-height:300px;object-fit:cover;border-radius:14px;margin-bottom:14px}
+.st{min-height:22px;font-size:15px;color:var(--sec);margin:6px 16px 0;text-align:center}
+.st.err{color:var(--red)}
+.dview{display:grid;gap:14px}
+.dview .txt{font-size:17px;line-height:1.55;padding:18px}
+.dview video,.dview img{border-radius:14px;display:block;width:100%;max-height:60vh;object-fit:contain;background:#000}
+.dview audio{width:100%}
+.lock{display:flex;gap:12px;align-items:center;padding:16px;font-size:16px}
+.lock .ic{background:var(--orange)}
+.dbtn{width:100%;min-height:50px;border-radius:12px;background:var(--card);color:var(--red);font-size:17px}
+.wn{display:grid;justify-items:center;text-align:center;gap:4px;padding:14px 8px 0}
+.wn>svg{width:72px;height:72px;margin-bottom:10px;border-radius:16px;box-shadow:0 8px 24px rgba(4,8,30,.25)}
+.wn h1{font-size:30px}
+.wnl{display:grid;gap:18px;margin:24px 0 26px;text-align:left;width:100%;max-width:440px}
+.wnr{display:flex;gap:14px;align-items:flex-start}
+.wnr>span:first-child{flex:none;width:36px;display:grid;place-items:center;padding-top:2px}
+.wnr .i{width:30px;height:30px;stroke-width:1.8}
+.wnr b{display:block;font-size:17px}
+.wnr small{display:block;font-size:15px;color:var(--sec);line-height:1.35;margin-top:2px}
+/* photo viewer */
+.lb{position:fixed;inset:0;z-index:50;background:#000;color:#fff;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto auto}
+.lb .top2{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px}
+.lb .top2 button{color:#0a84ff;font-size:17px;min-height:44px;justify-self:start}
+.lb .cap{text-align:center;font-size:16px;font-weight:600}
+.lb .cap small{display:block;font-size:13px;font-weight:400;color:rgba(235,235,245,.62)}
+.lb .pic{display:grid;place-items:center;min-height:0;padding:6px 0;container-type:size}
+.lb .pic img{max-width:100%;max-height:100%;object-fit:contain}
+.lb .nt{text-align:center;font-size:15px;color:rgba(235,235,245,.8);padding:0 20px 6px;min-height:6px}
+.lb .bar2{display:flex;justify-content:space-around;align-items:center;padding:6px 10px calc(10px + env(safe-area-inset-bottom,0px))}
+.lb .bar2 button{color:#0a84ff;min-width:52px;min-height:48px;display:grid;place-items:center}
+.lb .bar2 button:disabled{color:#3a3a3c}
+.lb .bar2 svg{width:26px;height:26px}
+/* film */
+.film{position:fixed;inset:0;z-index:60;background:#000;color:#fff;overflow:hidden;--fd:.35s;--kd:1s}
+.fbg{position:absolute;inset:-60px;background:center/cover;filter:blur(40px) brightness(.45) saturate(1.3)}
+.stage{position:absolute;inset:0}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity var(--fd) ease}
+.ftop{position:absolute;top:0;left:0;right:0;z-index:3;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 26px;background:linear-gradient(180deg,rgba(0,0,0,.55),transparent)}
+.ftop>button:first-child{color:#fff;font-size:17px;min-height:44px;justify-self:start}
+.ftop .fm{justify-self:end;display:inline-flex;align-items:center;gap:6px;font-size:15px;font-weight:600;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.18);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+.ftop .fm[aria-pressed=true]{background:#fff;color:#000}
+.ftop b{font-size:17px;font-weight:600;text-align:center}
+.finfo{position:absolute;left:20px;right:20px;bottom:calc(118px + env(safe-area-inset-bottom,0px));z-index:3;text-shadow:0 1px 12px rgba(0,0,0,.45)}
+.finfo b{display:block;font:700 clamp(40px,7vw,64px)/1 var(--rnd);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.finfo span{font-size:17px;opacity:.92}
+.fctl{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:44px 16px calc(16px + env(safe-area-inset-bottom,0px));background:linear-gradient(0deg,rgba(0,0,0,.65),transparent);display:grid;gap:10px}
+.fctl .r1{display:flex;align-items:center;gap:14px}
+.fpl{width:52px;height:52px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;flex:none}
+.fpl svg{width:24px;height:24px}
+.fctl input[type=range]{flex:1;accent-color:#fff;height:44px;margin:0}
+.fctl .r2{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;color:rgba(255,255,255,.75)}
+.fsp{display:inline-flex;background:rgba(255,255,255,.16);border-radius:9px;padding:2px;gap:2px}
+.fsp button{min-height:32px;padding:4px 12px;border-radius:7px;font-size:14px;font-weight:600;color:#fff}
+.fsp button[aria-pressed=true]{background:rgba(255,255,255,.9);color:#000}
+.fintro,.fend{position:absolute;inset:0;z-index:4;display:grid;place-items:center;text-align:center;background:rgba(0,0,0,.42);transition:opacity .9s ease}
+.fintro div,.fend div{display:grid;gap:10px;justify-items:center;padding:24px}
+.fintro b,.fend b{font:700 clamp(48px,9vw,88px)/1 var(--rnd);letter-spacing:-.03em}
+.fintro span,.fend span{font-size:19px;opacity:.9}
+.fintro.gone{opacity:0;pointer-events:none}
+/* several photos a day */
+.tbar{container-type:inline-size;display:flex;align-items:center;gap:12px;padding:12px 14px 12px 16px}
+.tbt{flex:1;display:grid;gap:1px;line-height:1.25}
+.tbt b{font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tbt small{font-size:14px;color:var(--sec)}
+.mini{display:flex;flex:none}
+.mini i{width:32px;height:32px;border-radius:50%;background:var(--fill) center/cover;border:2px solid var(--card);margin-left:-10px}
+.mini i:first-child{margin-left:0}
+.tbar .pill,.vpick{background:color-mix(in srgb,var(--tint) 12%,transparent);border:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+.dsub{color:var(--sec);font-size:15px;margin:-6px 4px 14px}
+.dme{font-size:14px;color:var(--sec);margin:-8px 4px 14px}
+.dme b{color:var(--ink);font-weight:600}
+.lnk{color:var(--tint);font-size:14px;font-weight:500;padding:4px 2px}
+.dhint{font-size:15px;line-height:1.4;margin:0 4px 14px}
+.vlist{display:grid;gap:16px}
+.vc{background:var(--card);border-radius:20px;overflow:hidden;box-shadow:var(--sh)}
+.vc.win{box-shadow:0 0 0 3px var(--pink),0 8px 24px rgba(0,0,0,.1)}
+.vimg{position:relative;aspect-ratio:4/5;max-height:62vh;width:100%;background:var(--fill) center/cover}
+.vimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vby,.vwin{position:absolute;z-index:1;top:12px;padding:6px 12px;border-radius:999px;font-size:14px;font-weight:600;color:#fff;background:rgba(0,0,0,.34);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.vby{left:12px;max-width:calc(100% - 24px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vc.win .vby{max-width:calc(100% - 172px)}
+.vwin{right:12px;display:inline-flex;align-items:center;gap:5px;background:rgba(255,45,85,.88)}
+.vwin svg{fill:currentColor;stroke:none}
+.vrow{display:flex;align-items:center;gap:10px;padding:10px 10px 10px 10px;min-height:64px}
+.heart{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:8px 16px 8px 13px;border-radius:999px;background:var(--fill);color:var(--ink);font:700 17px/1 var(--rnd);flex:none}
+.heart svg{width:22px;height:22px}
+.heart.on{background:color-mix(in srgb,var(--pink) 15%,transparent);color:var(--pink)}
+.heart.on svg{fill:currentColor}
+.heart.ro{background:transparent;padding-left:6px}
+.vwho{flex:1;font-size:14px;color:var(--sec);line-height:1.3}
+.vpick{min-height:38px;padding:6px 15px;border-radius:999px;color:var(--tint);font-size:15px;font-weight:600;flex:none}
+.vpick[aria-pressed=true]{background:var(--tint);color:#fff}
+.vrm{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:var(--red);flex:none}
+.vfoot{display:grid;gap:12px;margin-top:18px}
+.vfoot .row{background:var(--card);border-radius:14px}
+.who{background:var(--card);border-radius:16px;padding:14px;margin-bottom:14px}
+.who p{font-size:15px;margin:0 2px 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips .pill{background:var(--fill);border:0;color:var(--ink);font-weight:500;-webkit-backdrop-filter:none;backdrop-filter:none}
+.whoo{display:flex;gap:8px;margin-top:10px}
+.whoo input{flex:1;min-height:42px;border-radius:12px;border:0;background:var(--fill);padding:8px 12px;font-size:16px}
+@media (max-width:380px){.mini i:nth-child(3){display:none}.tbar{gap:10px;padding-left:14px}}
+@container (max-width:310px){.tbar .mini{display:none}}
+@media (min-width:600px){.vlist{grid-template-columns:1fr 1fr;align-items:start}.vlist .vc:only-child{grid-column:1/-1}}
+.prevs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:14px}
+.prevs img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;display:block}
+.prevs .pv{position:relative;display:block;aspect-ratio:1;border-radius:10px;overflow:hidden;background:var(--fill)}
+.prevs .pv b{position:absolute;left:4px;bottom:4px;padding:1px 7px;border-radius:999px;background:rgba(0,0,0,.58);color:#fff;font:600 12px/1.45 var(--rnd)}
+.flab{font-size:13px;color:var(--sec);margin:0 16px 7px}
+.dcard{transition:opacity .2s}
+.dcard.off{opacity:.38}
+.dseg{display:flex;width:calc(100% - 24px);margin:12px 12px 10px}
+.dseg button{flex:1;display:grid;justify-items:center;align-content:center;gap:1px;padding:5px 4px;min-height:50px;line-height:1.2}
+.dseg button small{font-size:12px;font-weight:500;color:var(--sec)}
+.dseg button[aria-pressed=true]{background:light-dark(#fff,#636366)}
+.dseg button[aria-pressed=true] small{color:var(--ink);opacity:.7}
+.drow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 16px 9px;position:relative;min-height:52px}
+.dseg+.drow::before{content:"";position:absolute;top:0;left:16px;right:0;border-top:.5px solid var(--sep)}
+.drow label{font-size:17px}
+.drow input{flex:none;width:auto;border:0;border-radius:8px;background:var(--fill);color:var(--ink);font-size:17px;padding:6px 11px;min-height:36px;outline:none}
+.drow input::-webkit-date-and-time-value{text-align:center}
+.dsum{font-size:13px;line-height:1.5;color:var(--sec);margin:0 16px 22px}
+.dsum .ok{color:var(--tint)}
+.dsum .ok svg{width:14px;height:14px;vertical-align:-2px;margin-right:4px}
+.dsum .lnk,.fhint .lnk{font-size:13px;padding:2px 0}
+.dsum .err,.fhint.err{color:var(--red)}
+.pick .chg{margin-left:auto;font-size:15px;color:var(--sec)}
+.srow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;min-height:58px;cursor:pointer;position:relative}
+.srow small{display:block;font-size:13px;color:var(--sec)}
+.swi{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.sw{flex:none;width:51px;height:31px;border-radius:999px;background:light-dark(rgba(120,120,128,.16),rgba(120,120,128,.32));position:relative;transition:background .2s}
+.sw::before{content:"";position:absolute;left:2px;top:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.15),0 1px 1px rgba(0,0,0,.16);transition:transform .2s}
+.swi:checked+.sw{background:var(--green)}
+.swi:checked+.sw::before{transform:translateX(20px)}
+.swi:focus-visible+.sw{outline:3px solid color-mix(in srgb,var(--tint) 55%,transparent);outline-offset:2px}
+.lbs{display:flex;justify-content:center;gap:6px;padding:4px 12px 2px;overflow-x:auto}
+.lbs button{position:relative;width:46px;height:46px;border-radius:9px;background:#222 center/cover;flex:none;opacity:.55;display:grid;place-items:end start}
+.lbs button[aria-current=true]{opacity:1;box-shadow:0 0 0 2px #fff}
+.lbs svg{width:15px;height:15px;fill:#ff375f;stroke:#fff;stroke-width:1.5;margin:3px}
+.nb{position:absolute;z-index:1;right:7px;top:7px;display:inline-flex;align-items:center;gap:3px;padding:3px 7px 3px 6px;border-radius:999px;background:rgba(0,0,0,.42);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;font:700 12px/1.25 var(--rnd);font-style:normal}
+.nb svg{width:13px;height:13px}
+.c.multi::before{content:attr(data-n);position:absolute;right:3px;bottom:3px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:rgba(0,0,0,.58);color:#fff;font:700 11px/16px var(--rnd);text-align:center}
+.col{position:relative;width:min(100cqw - 24px, 100cqh - 8px);aspect-ratio:1}
+.col .bg{position:absolute;inset:0;display:grid;gap:3px;border-radius:22px;overflow:hidden;grid-template:1fr 1fr/1fr 1fr}
+.col .bg.k1{grid-template:1fr/1fr}
+.col .bg.k2{grid-template:1fr/1fr 1fr}
+.col .bg.k3 button:first-child{grid-row:span 2}
+.col button{position:relative;display:block;width:100%;height:100%;background:#1c1c1e center/cover;overflow:hidden;padding:0}
+.lb .col img{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover}
+.col .fav{position:absolute;z-index:1;left:24%;top:24%;width:52%;height:52%;border:5px solid #fff;border-radius:20px;box-shadow:0 22px 60px rgba(0,0,0,.6),0 4px 14px rgba(0,0,0,.35)}
+.col .fav i{position:absolute;z-index:1;right:8px;top:8px;width:30px;height:30px;border-radius:50%;background:#ff375f;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.col .fav i svg{width:16px;height:16px;fill:#fff;stroke:#fff}
+@media(prefers-reduced-motion:no-preference){.col .fav{animation:favIn .7s cubic-bezier(.22,1,.36,1) both}.col .bg button{animation:fade .5s ease both}}
+@keyframes favIn{from{opacity:0;transform:scale(.82)}}
+.lbs [data-lbc]{background:#2c2c2e;place-items:center;opacity:.8}
+.lbs [data-lbc] svg{width:22px;height:22px;margin:0;fill:none;stroke:#fff;stroke-width:1.8}
+.moon{cursor:pointer}
+.msky{border-radius:22px;padding:22px 18px 18px;display:grid;justify-items:center;gap:6px;color:#fff;background:radial-gradient(80% 60% at 70% 0%,rgba(64,112,255,.35),transparent 60%),linear-gradient(180deg,#0a1030,#03061a)}
+.msky svg{width:min(240px,62vw);height:auto}
+.msky b{font-size:20px}
+.msky small{color:rgba(255,255,255,.65);font-size:14px}
+.mfacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 18px}
+.mfacts div{background:var(--card);border-radius:14px;padding:10px 12px;display:grid;gap:2px}
+.mfacts small{font-size:12px;color:var(--sec)}
+.mfacts b{font-size:17px}
+.mnasa{border-radius:22px;overflow:hidden;background:#000;margin-bottom:8px}
+.mnasa img{display:block;width:100%}
+.mduo{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center;background:#03061a;border-radius:22px;padding:12px}
+.mduo img,.mduo svg{display:block;width:100%;height:auto;border-radius:14px}
+.mduo small{grid-column:1/-1;text-align:center;color:rgba(255,255,255,.65);font-size:13px}
+.steps{margin:0;padding:0 0 0 22px;display:grid;gap:8px;font-size:15px;line-height:1.45}
+.sgrh{padding:22px 18px;border-radius:22px;color:#fff;margin-bottom:14px;background:radial-gradient(90% 70% at 85% 0%,rgba(255,149,0,.55),transparent 60%),linear-gradient(160deg,#3b1d6e,#0b0f2e)}
+.sgrh h2{font-size:28px}.sgrh p{color:rgba(255,255,255,.75);font-size:15px;margin-top:4px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tags span{padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.16);font-size:14px;font-weight:600}
+.txtc{padding:18px;font-size:16px;line-height:1.55;display:grid;gap:12px}
+.trait{display:flex;gap:12px;align-items:flex-start}
+.trait>span:first-child{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:18px;background:var(--fill)}
+.trait b{display:block}
+.trait small{display:block;color:var(--sec);font-size:15px;line-height:1.4}
+.fam{display:grid;gap:0}
+.fam .row{min-height:64px}
+.av{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 16px/1 var(--rnd)}
+.fgh{font-size:13px;color:var(--sec);margin:18px 16px 7px;text-transform:uppercase;letter-spacing:.02em}
+.fgh:first-child{margin-top:4px}
+.toast{position:fixed;z-index:70;left:50%;bottom:calc(98px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);padding:12px 18px;border-radius:14px;background:rgba(28,28,30,.94);color:#fff;font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+/* breakpoints */
+@media(min-width:600px){.tabs{max-width:540px;margin-inline:auto}.wg{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.tcard{width:min(100% - 32px,470px);justify-self:center;margin-inline:auto}}
+@media(min-width:900px){
+ .tabs{display:none}
+ .side{display:flex;flex-direction:column;position:fixed;top:0;bottom:0;left:0;width:280px;padding:26px 14px 20px;background:var(--mat);-webkit-backdrop-filter:blur(30px) saturate(1.8);backdrop-filter:blur(30px) saturate(1.8);border-right:.5px solid var(--sep);z-index:10}
+ .main{margin-left:280px;padding:28px 40px 60px;max-width:none}
+ .main>section{max-width:1040px;margin:0 auto}
+ .cbar{left:280px}
+ .top{margin:0;grid-template-columns:minmax(0,1fr) clamp(280px,27vw,350px)}
+ .sky{grid-area:1/1/2/3;border-radius:30px;min-height:540px;padding:18px 26px 0}
+ .bar1{display:none}
+ .tcard{grid-area:1/2;width:auto;justify-self:stretch;margin:26px 26px 26px 0;align-self:start}
+ .tempty{aspect-ratio:4/5;min-height:0}
+ .sky .txt{left:34px;right:calc(clamp(280px,27vw,350px) + 40px);bottom:38px}
+ .moon{top:34px;right:calc(clamp(280px,27vw,350px) + 34px);width:136px}
+ .const{top:64px;right:calc(clamp(280px,27vw,350px) + 196px);width:132px}
+ .num{font-size:clamp(100px,10vw,156px)}
+}
+@media(max-width:899px){.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.ys{grid-template-columns:repeat(2,minmax(0,1fr))}.ys div:nth-child(3){border-left:0}.ys div:nth-child(n+3){border-top:.5px solid var(--sep)}.ycov{aspect-ratio:4/3}.mz{grid-template-columns:repeat(auto-fill,minmax(16px,1fr))}.ag{grid-template-columns:repeat(4,minmax(0,1fr))}.fctl .r2 .fcount{display:none}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:380px){.c{font-size:12px;border-radius:7px}.wk,.cal{gap:3px}.wb{font-size:25px}.wb.sm{font-size:20px}.const{right:122px;width:100px}}
+@media(prefers-reduced-motion:no-preference){
+ .sheet{animation:up .45s cubic-bezier(.32,.72,0,1)}.ov{animation:fade .25s ease}
+ .view.in>*,.view.in .wd{animation:rise .6s cubic-bezier(.22,1,.36,1) both}
+ .view.in>.top{animation:none}
+ .view.in .sky .txt{animation:rise .9s cubic-bezier(.22,1,.36,1) .05s both}
+ .view.in .tcard{animation:rise .9s cubic-bezier(.22,1,.36,1) .18s both}
+ .view.in .moon{animation:moonIn 1.6s cubic-bezier(.22,1,.36,1) both}
+ .view.in .const{animation:fade 2s ease .3s both}
+ .view.in>*:nth-child(2){animation-delay:.05s}.view.in>*:nth-child(3){animation-delay:.1s}.view.in>*:nth-child(4){animation-delay:.14s}
+ .view.in .wd:nth-child(1){animation-delay:.24s}.view.in .wd:nth-child(2){animation-delay:.29s}.view.in .wd:nth-child(3){animation-delay:.34s}.view.in .wd:nth-child(4){animation-delay:.39s}.view.in .wd:nth-child(5){animation-delay:.44s}.view.in .wd:nth-child(6){animation-delay:.49s}.view.in .wd:nth-child(7){animation-delay:.54s}
+ .rp{animation:ringIn 1.4s cubic-bezier(.22,1,.36,1) .35s both}
+ .stage img.kb{animation:kb var(--kd) linear both}
+ @keyframes up{from{transform:translateY(100%)}to{transform:none}}
+ @keyframes fade{from{opacity:0}to{opacity:1}}
+ @keyframes rise{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+ @keyframes moonIn{from{opacity:0;transform:translate(-18px,14px) scale(.92)}to{opacity:1;transform:none}}
+ @keyframes ringIn{from{stroke-dashoffset:var(--c)}}
+ @keyframes kb{from{transform:scale(1)}to{transform:scale(1.045)}}
+}
+@media(prefers-reduced-motion:reduce){.tw,.sk{animation:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="aiG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#081034"/><stop offset=".6" stop-color="#1d3fb8"/><stop offset="1" stop-color="#5f8cff"/></linearGradient>
+    <mask id="aiM"><rect width="100" height="100" fill="#fff"/><circle cx="65" cy="22" r="12.5" fill="#000"/></mask>
+  </defs>
+  <symbol id="appicon" viewBox="0 0 100 100"><rect width="100" height="100" rx="23" fill="url(#aiG)"/><circle cx="72" cy="28" r="14" fill="#fff6d6" mask="url(#aiM)"/><circle cx="22" cy="24" r="1.6" fill="#fff"/><circle cx="38" cy="13" r="1.1" fill="#fff" opacity=".8"/><circle cx="86" cy="60" r="1.3" fill="#fff" opacity=".8"/><text x="44" y="80" text-anchor="middle" font-family="ui-rounded,SF Pro Rounded,-apple-system,Inter,sans-serif" font-weight="800" font-size="56" fill="#fff">G</text></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/></symbol>
+  <symbol id="i-env" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3.8 7l8.2 6 8.2-6" style="stroke:var(--flap,currentColor);fill:none"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/></symbol>
+  <symbol id="i-cam" viewBox="0 0 24 24"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.8l1.4-2h6.6l1.4 2h1.8A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><circle cx="12" cy="12.5" r="3.6"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol>
+  <symbol id="i-envo" viewBox="0 0 24 24"><path d="M3 10l9-6 9 6v8.5a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 18.5z"/><path d="M3.6 10.5L12 16l8.4-5.5"/></symbol>
+  <symbol id="i-l" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-r" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></symbol>
+  <symbol id="i-photo" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-9 8.5"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="M16 10.5l5-3v9l-5-3z"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M5 19h14M7 15.5L16.5 6l2 2L9 17.5H7z"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5.5l11-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></symbol>
+  <symbol id="i-rings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.6"/><circle cx="12" cy="12" r="2.2"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M11 3l1.6 4.4L17 9l-4.4 1.6L11 15l-1.6-4.4L5 9l4.4-1.6zM18 14l.9 2.1L21 17l-2.1.9L18 20l-.9-2.1L15 17l2.1-.9z"/></symbol>
+  <symbol id="i-disk" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="10" rx="2.5"/><path d="M7 12h.01M11 12h6"/></symbol>
+  <symbol id="i-col" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.6"/><rect x="7.6" y="7.6" width="8.8" height="8.8" rx="2" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+</svg>
+
+<aside class="side" aria-label="Menú">
+  <div class="prof"><svg aria-hidden="true"><use href="#appicon"/></svg><div><b>Los días de Gustavo</b><small id="sideSub">&nbsp;</small></div></div>
+  <nav class="snav">
+    <a href="#hoy" data-v="hoy"><svg class="i"><use href="#i-sun"/></svg>Hoy</a>
+    <a href="#dias" data-v="dias"><svg class="i"><use href="#i-grid"/></svg>Días</a>
+    <a href="#mensajes" data-v="mensajes"><svg class="i"><use href="#i-env"/></svg>Mensajes</a>
+    <a href="#primeras" data-v="primeras"><svg class="i"><use href="#i-star"/></svg>Momentos</a>
+    <a href="#carta" data-v="carta"><svg class="i"><use href="#i-moon"/></svg>Carta astral</a>
+  </nav>
+  <div class="sfoot">
+    <button class="btn upT" hidden><svg class="i"><use href="#i-cam"/></svg>Añadir fotos</button>
+    <div class="meter usage" hidden><span class="usageT"></span><div><span class="usageB"></span></div></div>
+    <button class="row ni" data-act="new" style="padding:6px 4px;min-height:40px;font-size:14px;color:var(--sec)"><svg class="i s" style="color:var(--tint)"><use href="#i-spark"/></svg><span class="ver"></span></button>
+  </div>
+</aside>
+
+<main class="main">
+  <section class="view" id="v-hoy">
+    <div class="top">
+      <header class="sky">
+        <svg class="stars" id="stars" viewBox="0 0 400 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+        <div class="bar1"><span class="brand"><svg aria-hidden="true"><use href="#appicon"/></svg>Los días de Gustavo</span><button class="gbtn upT" hidden aria-label="Añadir fotos"><svg class="i"><use href="#i-plus"/></svg></button></div>
+        <div class="moon" id="hMoon" role="button" tabindex="0" aria-label="Ver la luna de la noche en que nació"></div>
+        <div class="const" id="hConst"></div>
+        <div class="txt" data-title><p class="d1" id="hDate">&nbsp;</p><p class="lbl">Día</p><p class="num" id="hNum">0</p><p class="d2" id="hAge">&nbsp;</p></div>
+      </header>
+      <div class="tcard" id="tcard"><div class="tempty sk"></div></div>
+    </div>
+    <div class="wg" id="wg"></div>
+    <div id="otd"></div>
+    <div id="recent"></div>
+    <div class="list" id="info" style="margin-top:30px"></div>
+    <p class="foot"><span class="ver"></span> <span id="status"></span></p>
+  </section>
+
+  <section class="view" id="v-dias" hidden>
+    <header class="lt"><div data-title><h1>Días</h1><p id="yrCount">Una foto por cada día</p></div><button class="pill" id="play2" hidden><svg class="i s"><use href="#i-play"/></svg>Película</button></header>
+    <div class="segw"><div class="seg" id="mode" role="group" aria-label="Vista"><button data-mode="anos" aria-pressed="true">Años</button><button data-mode="meses" aria-pressed="false">Meses</button><button data-mode="todas" aria-pressed="false">Todas</button></div></div>
+    <div id="dAnos"></div>
+    <div id="dMeses" hidden><div class="segw"><div class="seg" id="years" role="group" aria-label="Año de vida"></div></div><div class="months" id="months"></div><p class="foot" style="margin-top:14px">Toca un día con foto para verlo. Si un día pasado está vacío, puedes añadir la foto que falta.</p></div>
+    <div id="dTodas" class="allm" hidden></div>
+  </section>
+
+  <section class="view" id="v-mensajes" hidden>
+    <header class="lt"><div data-title><h1>Mensajes</h1><p id="msgSum">Cartas que se abren con los años</p></div><button class="cbtn" id="newMsg" aria-label="Nuevo mensaje" hidden><svg class="i"><use href="#i-plus"/></svg></button></header>
+    <div class="cols">
+      <div id="msgs"></div>
+      <div class="card tip">
+        <span class="ic" style="background:var(--pink)"><svg class="i"><use href="#i-video"/></svg></span>
+        <h3>Qué grabar a los abuelos</h3>
+        <p>Para el abuelo Ramón, la abuela Loli y los padres de Andrea. Ratos cortos, móvil en horizontal y luz de ventana.</p>
+        <ol>
+          <li>Un mensaje para sus 1, 5, 10, 15 y 18 años.</li>
+          <li>Otro para cuando sea padre.</li>
+          <li>Quiénes son y cómo se conocieron.</li>
+          <li>Cómo era su padre o su madre de pequeño.</li>
+          <li>Lo que han aprendido de la vida.</li>
+          <li>Una canción, un dicho, una receta.</li>
+          <li>Un vídeo con Gustavo en brazos.</li>
+        </ol>
+        <p style="margin-top:12px">Hasta 20 MB por archivo, unos 1 o 2 minutos de vídeo. Guardad los originales en Google Drive o iCloud.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="v-primeras" hidden>
+    <header class="lt"><div data-title><h1>Momentos</h1><p>Sus primeras veces</p></div><button class="cbtn" id="newFirst" aria-label="Añadir momento" hidden><svg class="i"><use href="#i-plus"/></svg></button></header>
+    <div class="cols">
+      <div class="stack" id="firsts"></div>
+      <div><h2 class="gh" style="margin-top:0">Por llegar</h2><div class="list" id="pending"></div></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-carta" hidden>
+    <header class="lt"><div data-title><h1>Carta astral</h1><p>El cielo cuando nació</p></div><button class="pill" id="editCarta" hidden><svg class="i s"><use href="#i-edit"/></svg>Editar</button></header>
+    <div class="wheel" id="wheel"></div>
+    <div class="facts">
+      <div class="card fact"><small style="color:var(--tint)"><svg class="i"><use href="#i-cal"/></svg>Fecha</small><b>2 dic 2026</b></div>
+      <div class="card fact"><small style="color:var(--indigo)"><svg class="i"><use href="#i-moon"/></svg>Hora</small><b>20:54</b></div>
+      <div class="card fact"><small style="color:var(--green)"><svg class="i"><use href="#i-star"/></svg>Lugar</small><b id="place">Por añadir</b></div>
+      <div class="card fact"><small style="color:var(--orange)"><svg class="i"><use href="#i-sun"/></svg>Sol</small><b>Sagitario</b></div>
+    </div>
+    <div id="carta"></div>
+    <div id="sgr"></div>
+  </section>
+</main>
+
+<div class="cbar" id="cbar" aria-hidden="true"><b id="cbT">Hoy</b></div>
+
+<nav class="tabs" aria-label="Secciones">
+  <a href="#hoy" data-v="hoy"><svg class="i"><use href="#i-sun"/></svg>Hoy</a>
+  <a href="#dias" data-v="dias"><svg class="i"><use href="#i-grid"/></svg>Días</a>
+  <a href="#mensajes" data-v="mensajes"><svg class="i"><use href="#i-env"/></svg>Mensajes</a>
+  <a href="#primeras" data-v="primeras"><svg class="i"><use href="#i-star"/></svg>Momentos</a>
+  <a href="#carta" data-v="carta"><svg class="i"><use href="#i-moon"/></svg>Carta</a>
+</nav>
+
+<div class="film" id="film" hidden role="dialog" aria-modal="true" aria-label="Película">
+  <div class="fbg" id="fBg"></div>
+  <div class="stage" id="fStage"><img alt=""><img alt=""></div>
+  <div class="ftop"><button id="fX">Cerrar</button><b id="fT">Su vida</b><button class="fm" id="fMus" aria-pressed="false"><svg class="i s"><use href="#i-music"/></svg>Música</button></div>
+  <input type="file" id="fMusIn" accept="audio/*" hidden>
+  <audio id="fAud" loop></audio>
+  <div class="finfo"><b id="fDay">Día 1</b><span id="fDate"></span></div>
+  <div class="fctl">
+    <div class="r1"><button class="fpl" id="fPl" aria-label="Reproducir"></button><input type="range" id="fRange" min="0" max="0" value="0" aria-label="Posición"></div>
+    <div class="r2"><span class="fcount" id="fCount"></span><div class="fsp" id="fSp" role="group" aria-label="Velocidad"><button data-ms="1000" aria-pressed="false">1×</button><button data-ms="500" aria-pressed="true">2×</button><button data-ms="250" aria-pressed="false">4×</button></div></div>
+  </div>
+  <div class="fintro" id="fIntro"><div><b>Gustavo</b><span id="fIntroS"></span></div></div>
+  <div class="fend" id="fEnd" hidden><div><b>Fin</b><span id="fEndS"></span><button class="glass" id="fAgain"><svg class="i s"><use href="#i-play"/></svg>Volver a ver</button></div></div>
+</div>
+
+<div class="ov" id="ov" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="shT"><div class="grab"></div><form id="sf" novalidate style="display:contents"><div class="snb"><button type="button" data-close>Cancelar</button><h3 id="shT"></h3><button class="ok" id="sbtn">Guardar</button></div><div class="sbody" id="ovb"></div></form></div></div>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Foto del día">
+  <div class="top2"><button id="lbX">Atrás</button><div class="cap" id="lbCap"></div><span></span></div>
+  <div class="pic" id="lbPic"></div>
+  <p class="nt" id="lbNt"></p>
+  <div class="lbs" id="lbS" hidden></div>
+  <div class="bar2"><button id="lbP" aria-label="Día anterior"><svg class="i"><use href="#i-l"/></svg></button><button id="lbPl" aria-label="Ver la película desde aquí"><svg class="i"><use href="#i-play"/></svg></button><button id="lbE" aria-label="Fotos de este día y votos" hidden><svg class="i"><use href="#i-heart"/></svg></button><button id="lbN" aria-label="Día siguiente"><svg class="i"><use href="#i-r"/></svg></button></div>
+</div>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+{
+const BD = new Date(2026, 11, 2);
+const BIRTH_UTC = Date.UTC(2026, 11, 2, 19, 54);
+const VERSION = 'Versión 6.4 · 4 dic 2026';
+const MAXDAY = 5;
+const MES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const DIA = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ico = (n, c = '') => `<svg class="i ${c}"><use href="#i-${n}"/></svg>`;
+const pad = n => String(n).padStart(2, '0');
+const key = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const pk = k => { const [y,m,d] = String(k).split('-').map(Number); return new Date(y, m-1, d); };
+const today = () => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); };
+const dayNum = d => Math.round((d - BD) / 864e5) + 1;
+const longD = d => `${d.getDate()} de ${MES[d.getMonth()]} de ${d.getFullYear()}`;
+const shortD = d => `${d.getDate()} ${MES[d.getMonth()].slice(0,3)} ${d.getFullYear()}`;
+const okId = id => typeof id === 'string' && /^[A-Za-z0-9_-]{8,80}$/.test(id);
+const LOCAL = {'1ffdc80800e60cd04d77fce25a5e7d71': 'img/luna-nasa.jpg', 'c2d6643e20bfca25c0c87fdc6adc8b79': 'img/cielo.jpg'};
+const blob = id => LOCAL[id] || (okId(id) && window.fileUrl ? window.fileUrl(id) : '');
+const okThumb = t => typeof t === 'string' && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(t);
+const num = n => Number(n).toLocaleString('es-ES');
+const plural = (n, a, b) => `${num(n)} ${n === 1 ? a : b}`;
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+function age(d) {
+  const n = dayNum(d) - 1;
+  if (n <= 0) return 'recién nacido';
+  if (n < 14) return plural(n, 'día', 'días');
+  let m = (d.getFullYear() - 2026) * 12 + d.getMonth() - 11; if (d.getDate() < 2) m--;
+  if (m < 1) return `${Math.floor(n/7)} semanas`;
+  if (m < 24) return plural(m, 'mes', 'meses');
+  const y = Math.floor(m/12), r = m % 12;
+  return `${y} años` + (r ? ` y ${plural(r, 'mes', 'meses')}` : '');
+}
+const yearOf = d => d.getFullYear() - 2026 - ((d.getMonth() < 11 || d.getDate() < 2) ? 1 : 0) + 1;
+const monthsNow = d => (d.getFullYear() - 2026) * 12 + d.getMonth() - 11 - (d.getDate() < 2 ? 1 : 0);
+
+let mode = 'anos', db = null, assets = null, user = null, me = '', isOwner = false, edit = false, canVote = false, msgs = [], firsts = [], cfg = {}, yr = yearOf(today()), loaded = false, usage = null;
+let photoSets = {}, byDay = new Map(), P = new Map(), keysCache = [], days = {}, votes = {}, votesSrv = new Set(), curDay = null, whoEdit = false;
+
+const allKeys = () => keysCache;
+const dayPh = k => byDay.get(k) || [];
+const hasPh = k => byDay.has(k);
+const yRange = n => [new Date(2025 + n, 11, 2), new Date(2026 + n, 11, 1)];
+const keysOfYear = n => { const [a, b] = yRange(n), ka = key(a), kb = key(b); return allKeys().filter(k => k >= ka && k <= kb); };
+const H = sel => { const el = typeof sel === 'string' ? $(sel) : sel; return {set innerHTML(h) { if (el._h !== h) { el._h = h; el.innerHTML = h; } }}; };
+const okDay = d => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d);
+const labelOf = uid => String(votes[uid]?.label || '').slice(0, 40);
+const noteOf = k => String(days[k]?.note || '');
+const nb = k => { const n = dayPh(k).length; return n > 1 ? `<em class="nb" aria-label="${n} fotos">${ico('photo')}${n}</em>` : ''; };
+const thumbP = p => okThumb(p.thumb) ? p.thumb : blob(p.photo);
+function rebuild() {
+  byDay = new Map(); P = new Map();
+  for (const set of Object.values(photoSets)) for (const x of set) {
+    if (!x || !okId(x.photo) || !okDay(x.day)) continue;
+    const p = {id: x.id, day: x.day, photo: x.photo, thumb: x.thumb, by: typeof x.by === 'string' ? x.by.slice(0, 40) : '', u: typeof x.u === 'string' ? x.u : '', at: Number(x.at) || 0};
+    P.set(p.id, p); if (!byDay.has(p.day)) byDay.set(p.day, []); byDay.get(p.day).push(p);
+  }
+  for (const l of byDay.values()) l.sort((a, b) => a.at - b.at || (a.id < b.id ? -1 : 1));
+  keysCache = [...byDay.keys()].sort();
+}
+function tally(k) { const t = {}; for (const [uid, vd] of Object.entries(votes)) { const c = vd?.d?.[k]; if (typeof c === 'string' && c) (t[c] ||= []).push(uid); } return t; }
+function chosen(k) {
+  const ps = dayPh(k); if (!ps.length) return null;
+  const pick = days[k]?.pick; if (pick) { const x = ps.find(p => p.id === pick); if (x) return x; }
+  const t = tally(k); let best = ps[0], bn = (t[best.id] || []).length;
+  for (const p of ps.slice(1)) { const n = (t[p.id] || []).length; if (n > bn) { best = p; bn = n; } }
+  return best;
+}
+function winState(k) {
+  const ps = dayPh(k); if (ps.length < 2) return 'one';
+  if (days[k]?.pick && ps.some(p => p.id === days[k].pick)) return 'pick';
+  const t = tally(k), c = ps.map(p => (t[p.id] || []).length).sort((a, b) => b - a);
+  return !c[0] ? 'none' : c[0] === c[1] ? 'tie' : 'votes';
+}
+const phOf = k => chosen(k)?.photo || '';
+const thumbOf = k => { const c = chosen(k); return c ? thumbP(c) : ''; };
+const durTxt = n => { const s = Math.max(1, Math.round(n * 0.5)); return s < 60 ? `${s} s` : `${Math.floor(s/60)} min${s % 60 ? ' ' + (s % 60) + ' s' : ''}`; };
+function longestRun(ks) { let best = 0, run = 0, prev = null; for (const k of ks) { const d = pk(k); run = prev && Math.round((d - prev) / 864e5) === 1 ? run + 1 : 1; best = Math.max(best, run); prev = d; } return best; }
+function nextMonthsary() { const t = today(); let m = (t.getFullYear() - 2026) * 12 + t.getMonth() - 11; if (t.getDate() >= 2) m++; const d = new Date(2026, 11 + m, 2); return {m, d, in: Math.round((d - t) / 864e5)}; }
+
+/* ---------- el cielo de su nacimiento ---------- */
+function moonAt(ms) { const syn = 29.530588853, ref = Date.UTC(2000, 0, 6, 18, 14); const a = (((ms - ref) / 864e5) % syn + syn) % syn; return {age: a, k: (1 - Math.cos(2 * Math.PI * a / syn)) / 2, waning: a > syn / 2}; }
+const MOON = moonAt(BIRTH_UTC);
+const phaseName = a => a < 1.85 ? 'Luna nueva' : a < 7.38 ? 'Luna creciente' : a < 13.8 ? 'Cuarto creciente' : a < 15.8 ? 'Luna llena' : a < 29.53 - 1.85 ? 'Cuarto menguante' : 'Luna nueva';
+function moonPath(cx, cy, r, m) {
+  const rx = (r * Math.abs(1 - 2 * m.k)).toFixed(2), big = m.k > .5, L = m.waning;
+  const s1 = L ? 0 : 1, s2 = L ? (big ? 0 : 1) : (big ? 1 : 0);
+  return `M${cx},${cy - r} A${r},${r} 0 0 ${s1} ${cx},${cy + r} A${rx},${r} 0 0 ${s2} ${cx},${cy - r}Z`;
+}
+function moonSVG(id) {
+  const p = moonPath(50, 50, 40, MOON);
+  return `<svg viewBox="-10 -10 120 120" aria-hidden="true"><defs><radialGradient id="mg${id}"><stop offset=".5" stop-color="#fff4cf" stop-opacity=".3"/><stop offset="1" stop-color="#fff4cf" stop-opacity="0"/></radialGradient><linearGradient id="ml${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffdf4"/><stop offset="1" stop-color="#e2dbc3"/></linearGradient><clipPath id="mc${id}"><path d="${p}"/></clipPath></defs><circle cx="50" cy="50" r="60" fill="url(#mg${id})"/><circle cx="50" cy="50" r="40" fill="#fff" fill-opacity=".07"/><path d="${p}" fill="url(#ml${id})"/><g clip-path="url(#mc${id})" fill="#c9bd99" opacity=".45"><circle cx="30" cy="36" r="6"/><circle cx="40" cy="62" r="8"/><circle cx="22" cy="58" r="3.5"/><circle cx="46" cy="28" r="3"/><circle cx="34" cy="80" r="4"/></g></svg>`;
+}
+function starsSVG(n, seed, w, h) {
+  let s = seed; const r = () => (s = s * 16807 % 2147483647) / 2147483647; let o = '';
+  for (let i = 0; i < n; i++) { const x = r() * w, y = Math.pow(r(), 1.25) * h, z = r(), rad = (.35 + z * z * 1.25).toFixed(2), op = (.25 + z * .7).toFixed(2), tw = i % 4 === 0; o += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rad}" fill="#fff" opacity="${op}"${tw ? ` class="tw" style="animation-delay:${(r() * 4.5).toFixed(2)}s"` : ''}/>`; }
+  return o;
+}
+let skyWH = '';
+function paintSky() {
+  const b = $('.sky').getBoundingClientRect(), w = Math.round(b.width), h = Math.round(b.height);
+  if (!w || !h) { if (!skyWH) { $('#stars').innerHTML = starsSVG(110, 20261202, 400, 460); skyWH = '0'; } return; }
+  const wh = `${Math.round(w / 40)}x${Math.round(h / 40)}`; if (wh === skyWH) return; skyWH = wh;
+  const st = $('#stars'); st.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  st.innerHTML = starsSVG(Math.min(420, Math.round(w * h / 1650)), 20261202, w, h);
+}
+/* la «tetera» de Sagitario: γ δ ε λ φ σ τ ζ, proyectadas desde sus coordenadas */
+const SGR = [[148.5,55,3.0],[111.5,48.5,2.7],[104,98.6,1.8],[94.6,0,2.8],[51.5,17.3,3.2],[28.3,9.7,2.0],[0,24.8,3.3],[10.5,49,2.6]];
+const SGL = [[0,1],[0,2],[1,2],[1,3],[3,4],[1,4],[4,7],[7,2],[4,5],[5,6],[6,7]];
+const constSVG = (label = true) => `<svg viewBox="-10 -10 170 ${label ? 144 : 122}" aria-hidden="true"><g stroke="rgba(255,255,255,.42)" stroke-width="1.2">${SGL.map(([a, b]) => `<line x1="${SGR[a][0]}" y1="${SGR[a][1]}" x2="${SGR[b][0]}" y2="${SGR[b][1]}"/>`).join('')}</g>${SGR.map(([x, y, m]) => `<circle cx="${x}" cy="${y}" r="${(4.4 - m).toFixed(1)}" fill="#fff"/>`).join('')}${label ? '<text x="75" y="128" text-anchor="middle" fill="rgba(255,255,255,.62)" font-size="19" font-weight="600" font-family="-apple-system,Inter,sans-serif">Sagitario</text>' : ''}</svg>`;
+function countTo(el, n) {
+  const from = Number(el.dataset.v || 0); el.dataset.v = n;
+  if (RM || from === n) { el.textContent = num(n); return; }
+  const t0 = performance.now(), d = 1100;
+  const f = now => { const p = Math.min(1, (now - t0) / d), e = 1 - Math.pow(1 - p, 3); el.textContent = num(Math.round(from + (n - from) * e)); if (p < 1) requestAnimationFrame(f); };
+  requestAnimationFrame(f);
+}
+
+/* ---------- Hoy ---------- */
+function ringsSVG(R) {
+  const rr = [50, 36, 22];
+  return `<svg class="rg" viewBox="0 0 120 120" aria-hidden="true"><defs>${R.map((x, i) => `<linearGradient id="rg${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${x.a}"/><stop offset="1" stop-color="${x.b}"/></linearGradient>`).join('')}</defs>${R.map((x, i) => { const C = 2 * Math.PI * rr[i], p = Math.max(0, Math.min(1, x.p || 0)); return `<circle cx="60" cy="60" r="${rr[i]}" fill="none" stroke="${x.a}" stroke-opacity=".24" stroke-width="12"/>${p > 0 ? `<circle class="rp" style="--c:${C.toFixed(2)}" cx="60" cy="60" r="${rr[i]}" fill="none" stroke="url(#rg${i})" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C.toFixed(2)}" stroke-dashoffset="${(C * (1 - p)).toFixed(2)}" transform="rotate(-90 60 60)"/>` : ''}`; }).join('')}</svg>`;
+}
+function renderToday() {
+  const t = today(), tk = key(t), ks = allKeys(), has = hasPh(tk), dn = dayNum(t);
+  $('#hDate').textContent = `${DIA[t.getDay()]}, ${t.getDate()} de ${MES[t.getMonth()]}`;
+  countTo($('#hNum'), dn);
+  $('#hAge').textContent = dn <= 1 ? 'Hoy ha nacido Gustavo' : `Gustavo tiene ${age(t)}`;
+  $('#sideSub').textContent = `Día ${num(dn)} de su vida`;
+  $$('.upT').forEach(b => b.hidden = !edit);
+  $('#play2').hidden = ks.length < 2;
+  const tc = H('#tcard');
+  if (has) { const note = noteOf(tk); tc.innerHTML = `<button class="tph" data-k="${tk}" style="background-image:url('${blob(phOf(tk))}')" aria-label="Ver la foto de hoy"><span class="chip">Hoy · día ${num(dn)}</span>${note ? `<span class="tnote">${esc(note)}</span>` : ''}</button>${tbar(tk)}`; }
+  else if (!loaded) tc.innerHTML = '<div class="tempty sk"></div>';
+  else tc.innerHTML = `<div class="tempty"><span class="ci">${ico('cam')}</span><h3>${edit ? 'Añade la foto de hoy' : 'Aún no hay foto de hoy'}</h3><p>Día ${num(dn)} · ${esc(longD(t))}</p>${edit ? `<button class="btn upT">${ico('plus', 's')}Hacer o elegir fotos</button>` : ''}</div>`;
+
+  const mStart = new Date(Math.max(BD, new Date(t.getFullYear(), t.getMonth(), 1))), mEl = dayNum(t) - dayNum(mStart) + 1, mN = ks.filter(k => k.startsWith(tk.slice(0, 7))).length;
+  const cy = yearOf(t), yEl = dayNum(t) - dayNum(yRange(cy)[0]) + 1, yN = keysOfYear(cy).length;
+  const R = [{p: has ? 1 : 0, a: '#fa114f', b: '#ff5ca8', l: 'Hoy', v: `${has ? 1 : 0}/1`}, {p: mN / mEl, a: '#6fdc00', b: '#c4ff3a', l: 'Este mes', v: `${num(mN)}/${num(mEl)}`}, {p: yN / yEl, a: '#00c2f0', b: '#76f5ff', l: 'Este año', v: `${num(yN)}/${num(yEl)}`}];
+  const mn = monthsNow(t), nm = nextMonthsary(), prev = new Date(2026, 11 + nm.m - 1, 2), prog = Math.min(1, Math.max(0, (t - prev) / (nm.d - prev)));
+  const mLabel = m => m % 12 === 0 ? plural(m / 12, 'año', 'años') : plural(m, 'mes', 'meses');
+  const ageSub = t.getDate() === 2 && mn > 0 ? `¡Hoy cumple ${mLabel(mn)}!` : `Cumple ${mLabel(nm.m)} en ${plural(nm.in, 'día', 'días')}`;
+  const sealedL = msgs.filter(m => sealed(m.para)), nextM = sealedL.filter(m => openDate(m.para)).sort((a, b) => openDate(a.para) - openDate(b.para))[0];
+  const pend = PRESETS.filter(p => !firsts.some(f => f.title === p));
+  const fl = ks.length > 1, coll = ks.slice(ks.length >= 4 ? -4 : -1);
+  H('#wg').innerHTML = [
+    `<a class="wd wide" href="#dias" aria-label="Constancia: hoy, este mes y este año">${ringsSVG(R)}<span class="leg">${R.map(x => `<span><small>${x.l}</small><b style="color:${x.b}">${x.v}</b></span>`).join('')}</span></a>`,
+    `<a class="wd light" href="#dias"><span class="wl" style="color:var(--orange)">${ico('heart', 's')}Edad</span><span><span class="wb">${esc(age(t))}</span><span class="ws">${esc(ageSub)}</span><span class="bar"><i style="width:${(prog * 100).toFixed(1)}%"></i></span></span></a>`,
+    `<button class="wd fw${fl ? ' has' : ''}" id="wFilm">${fl ? `<span class="coll${coll.length < 4 ? ' one' : ''}">${coll.map(k => `<i style="background-image:url('${thumbOf(k)}')"></i>`).join('')}</span>` : ''}<span class="wl">${ico('play', 's')}Película</span><span class="pg">${ico('play')}</span><span>${fl ? `<span class="wb">${num(ks.length)}</span><span class="ws">días · ${durTxt(ks.length)}</span>` : `<span class="wb sm">Su vida en minutos</span><span class="ws">Se crea sola con las fotos</span>`}</span></button>`,
+    `<a class="wd ow" href="#primeras"><span class="wl">${ico('star', 's')}Momentos</span><span>${firsts.length ? `<span class="wb">${num(firsts.length)}</span><span class="ws">${pend[0] ? `Próximo: ${esc(pend[0].toLowerCase())}` : 'primeras veces'}</span>` : `<span class="wb sm">${esc(pend[0] || 'Primeras veces')}</span><span class="ws">está por llegar</span>`}</span></a>`,
+    `<a class="wd mw" href="#mensajes"><span class="wl">${ico('lock', 's')}Mensajes</span><span>${msgs.length ? `<span class="wb">${num(sealedL.length)}</span><span class="ws">${nextM ? `sellados · el próximo se abre en ${openDate(nextM.para).getFullYear()}` : plural(msgs.length, 'mensaje guardado', 'mensajes guardados')}</span>` : `<span class="wb sm">Para sus 18 años</span><span class="ws">Grabad hoy a los abuelos</span>`}</span></a>`,
+    `<button type="button" class="wd lw" data-sg="luna" style="text-align:left"><span class="lm">${moonSVG('w')}</span><span><span class="wb sm">${phaseName(MOON.age)}</span><span class="ws">Su luna y su cielo</span></span></button>`,
+    `<a class="wd cw" href="#carta"><span class="cm">${constSVG(false)}</span><span><span class="wb sm">Sagitario</span><span class="ws">${cfg.cartaText || cfg.carta ? 'Su carta astral, lista' : 'Su carta astral'}</span></span></a>`
+  ].join('');
+  const md = tk.slice(5), past = ks.filter(k => k.slice(5) === md && k !== tk).reverse();
+  H('#otd').innerHTML = past.length ? `<h2 class="gh">Tal día como hoy</h2><div class="strip">${past.map(k => `<button data-k="${k}"><span style="background-image:url('${thumbOf(k)}')"><img loading="lazy" src="${blob(phOf(k))}" alt="">${nb(k)}</span><b>${pk(k).getFullYear()}</b><small>${esc(age(pk(k)))}</small></button>`).join('')}</div>` : '';
+  const rec = ks.filter(k => k !== tk).slice(-14).reverse();
+  H('#recent').innerHTML = rec.length ? `<h2 class="gh">Recientes<button data-act="all">Ver todas</button></h2><div class="strip">${rec.map(k => `<button data-k="${k}"><span style="background-image:url('${thumbOf(k)}')"><img loading="lazy" src="${blob(phOf(k))}" alt="">${nb(k)}</span><b>Día ${num(dayNum(pk(k)))}</b><small>${esc(shortD(pk(k)))}</small></button>`).join('')}</div>` : '';
+  renderInfo();
+}
+function tbar(k) {
+  const ps = dayPh(k), n = ps.length;
+  if (n >= 2) {
+    const c = chosen(k), t = tally(k), cn = (t[c.id] || []).length, st = winState(k);
+    const people = Object.keys(votes).filter(labelOf), voted = people.filter(u => ps.some(p => p.id === votes[u]?.d?.[k])), missing = people.filter(u => !voted.includes(u));
+    const sub = st === 'pick' ? 'Ya está elegida' : st === 'tie' ? (edit ? 'Habéis votado distinto: elegid una' : 'Hay empate') : voted.length && missing.length === 1 ? `Falta el voto de ${esc(labelOf(missing[0]))}` : voted.length > 1 && cn === voted.length ? (voted.length === 2 ? 'Los dos habéis votado la misma' : 'Todos habéis votado la misma') : cn ? `Una va ganando con ${plural(cn, 'voto', 'votos')}` : canVote ? 'Votad la foto del día' : 'Aún sin votos';
+    return `<div class="tbar"><span class="mini">${ps.slice(0, 3).map(p => `<i style="background-image:url('${thumbP(p)}')"></i>`).join('')}</span><span class="tbt"><b>${n} fotos de hoy</b><small>${sub}</small></span><button class="pill" data-day="${k}">${canVote ? ico('heart', 's') + 'Votar' : 'Ver'}</button></div>`;
+  }
+  if (edit) return `<div class="tbar"><span class="tbt"><b>¿Hay más fotos de hoy?</b><small>Subidlas y votad la mejor</small></span><button class="pill" data-add="${k}">${ico('plus', 's')}Añadir</button></div>`;
+  return '';
+}
+function renderInfo() {
+  const rows = [`<button class="row" data-act="new"><span class="ic" style="background:var(--tint)">${ico('spark')}</span><span class="tx">Novedades<small>Lo nuevo de esta versión</small></span><span class="tr">${ico('r')}</span></button>`];
+  if (usage) { const pct = Math.max(0, Math.round(Math.max(usage.bytes / usage.maxBytes, usage.maxFiles ? (usage.files || 0) / usage.maxFiles : 0) * 100)), warn = pct >= 70; rows.push(`<div class="row"><span class="ic" style="background:${warn ? 'var(--orange)' : '#8e8e93'}">${ico('disk')}</span><span class="tx">Espacio usado<small>${num(Math.round(usage.bytes / 1048576))} MB de ${(usage.maxBytes / 1073741824).toLocaleString('es-ES', {maximumFractionDigits: 1})} GB · ${plural(usage.files || 0, 'archivo', 'archivos')}</small>${warn ? '<small style="color:var(--orange)">Se está llenando. Avisad a Claude para preparar más sitio.</small>' : ''}</span><span class="tr">${pct} %</span></div>`); }
+  const au = window.app?.user?.();
+  if (au && au.editor) rows.push(`<button class="row" data-act="share"><span class="ic" style="background:var(--green)">${ico('env')}</span><span class="tx">Compartir con la familia<small>Quien tenga el enlace podrá verla, pero no tocar nada</small></span><span class="tr">${ico('r')}</span></button>`);
+  if (window.app?.configured) rows.push(au ? `<button class="row" data-act="logout"><span class="ic" style="background:#8e8e93">${ico('lock')}</span><span class="tx">${au.editor ? 'Puedes subir y votar' : 'Esta cuenta solo puede ver'}<small>${esc(au.email)} · Salir</small></span><span class="tr">${ico('r')}</span></button>`
+    : `<button class="row" data-act="login"><span class="ic" style="background:#8e8e93">${ico('lock')}</span><span class="tx">Entrar para subir fotos<small>Solo para papá y mamá, con su cuenta de Google</small></span><span class="tr">${ico('r')}</span></button>`);
+  $('#info').innerHTML = rows.join('');
+  $$('.ver').forEach(v => v.textContent = VERSION);
+}
+
+/* ---------- Días ---------- */
+function renderDays() {
+  $$('#mode button').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === mode));
+  $('#dAnos').hidden = mode !== 'anos'; $('#dMeses').hidden = mode !== 'meses'; $('#dTodas').hidden = mode !== 'todas';
+  const ks = allKeys();
+  $('#yrCount').textContent = ks.length ? `${plural(ks.length, 'día', 'días')} con foto` : 'Una foto por cada día';
+  if (mode === 'anos') renderYears(); else if (mode === 'todas') renderAllPh(); else renderMonths();
+}
+function renderYears() {
+  const t = today(), tk = key(t), cur = yearOf(t);
+  H('#dAnos').innerHTML = Array.from({length: cur}, (_, i) => cur - i).map(n => {
+    const [a, b] = yRange(n), yk = keysOfYear(n), last = yk[yk.length - 1], first = yk[0];
+    const elapsed = Math.min(dayNum(t), dayNum(b)) - dayNum(a) + 1;
+    let mz = '';
+    for (let d = new Date(a); d <= b; d.setDate(d.getDate() + 1)) {
+      const k = key(d), fut = d > t, h = hasPh(k);
+      mz += h ? `<i data-k="${k}" title="${esc(longD(d))}" style="background-image:url('${thumbOf(k)}')"${k === tk ? ' class="today"' : ''}></i>` : `<i class="${fut ? 'fut' : ''}${k === tk ? ' today' : ''}"${!fut && edit ? ` data-k="${k}"` : ''}></i>`;
+    }
+    const perMonth = [];
+    for (let i = 0; i < 13; i++) { const y = 2025 + n + Math.floor((11 + i) / 12), m = (11 + i) % 12, mk = `${y}-${pad(m + 1)}`, f = yk.find(k => k.startsWith(mk)); if (f) perMonth.push([f, MES[m].slice(0, 3)]); }
+    const fullMonths = perMonth.filter(([f]) => { const d = pk(f), dim = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate(); return yk.filter(k => k.startsWith(f.slice(0, 7))).length === dim; }).length;
+    return `<article class="card yc">
+      <div class="ycov"${last ? ` data-k="${last}" style="background-image:url('${blob(phOf(last))}')"` : ''}><span class="ov2"><span><span class="big">Año ${n}</span><span class="sub">dic ${2025 + n} – dic ${2026 + n}${n === cur ? ' · en curso' : ''}</span></span>${yk.length > 1 ? `<button class="glass" data-film="${n}">${ico('play', 's')}Película del año</button>` : ''}</span></div>
+      <div class="ys"><div><small>Con foto</small><b>${num(yk.length)}</b></div><div><small>Días vividos</small><b>${num(elapsed)}</b></div><div><small>Racha máxima</small><b>${num(longestRun(yk))}</b></div><div><small>Meses completos</small><b>${num(fullMonths)}</b></div></div>
+      ${yk.length > 1 ? `<div class="yb"><h3>Cómo ha cambiado<small>${esc(age(pk(first)))} → ${esc(age(pk(last)))}</small></h3><div class="ba"><div data-k="${first}" style="background-image:url('${blob(phOf(first))}')"><span>Día ${num(dayNum(pk(first)))}</span></div><div data-k="${last}" style="background-image:url('${blob(phOf(last))}')"><span>Día ${num(dayNum(pk(last)))}</span></div></div></div>` : ''}
+      ${perMonth.length ? `<div class="yb"><h3>Mes a mes</h3><div class="mstrip">${perMonth.map(([k, m]) => `<button data-k="${k}"><span style="background-image:url('${thumbOf(k)}')"></span>${m}</button>`).join('')}</div></div>` : ''}
+      <div class="yb"><h3>Cada día del año<small>${num(yk.length)} de ${num(dayNum(b) - dayNum(a) + 1)}</small></h3><div class="mz">${mz}</div>${yk.length ? '' : `<p class="foot" style="margin:4px 0 0">Cada cuadrado se rellenará con la foto de ese día. Con los años será un mosaico de toda su infancia.</p>`}</div>
+    </article>`;
+  }).join('');
+}
+function renderAllPh() {
+  const ks = allKeys();
+  if (!ks.length) { H('#dTodas').innerHTML = `<div class="card empty"><span class="ic" style="background:var(--green)">${ico('photo')}</span><h3>Aún no hay fotos</h3><p>Cada foto diaria aparecerá aquí, una detrás de otra, como en una fototeca.</p></div>`; return; }
+  const g = {}; ks.forEach(k => (g[k.slice(0, 7)] ||= []).push(k));
+  H('#dTodas').innerHTML = Object.entries(g).map(([mk, list]) => { const [y, m] = mk.split('-').map(Number); return `<h2>${cap(MES[m - 1])} <span class="sec" style="font-weight:400">${y}</span></h2><div class="ag">${list.map(k => `<button data-k="${k}" aria-label="${esc(longD(pk(k)))}" style="background-image:url('${thumbOf(k)}')"><img loading="lazy" src="${blob(phOf(k))}" alt="">${nb(k)}</button>`).join('')}</div>`; }).join('');
+}
+function renderMonths() {
+  const t = today(), tk = key(t), cur = yearOf(t);
+  H('#years').innerHTML = Array.from({length: cur}, (_, i) => i + 1).map(n => `<button aria-pressed="${n === yr}" data-y="${n}">Año ${n}</button>`).join('');
+  const s = new Date(2025 + yr, 11, 2), e = new Date(2026 + yr, 11, 1);
+  let html = '';
+  for (let i = 0; i < 13; i++) {
+    const y = 2025 + yr + Math.floor((11 + i) / 12), m = (11 + i) % 12;
+    const off = (new Date(y, m, 1).getDay() + 6) % 7, dim = new Date(y, m + 1, 0).getDate();
+    let cells = '', mh = 0, md = 0;
+    for (let j = 0; j < off; j++) cells += '<span class="c out"></span>';
+    for (let d = 1; d <= dim; d++) {
+      const dt = new Date(y, m, d), k = key(dt);
+      if (dt < s || dt > e) { cells += '<span class="c out"></span>'; continue; }
+      const fut = dt > t, has = hasPh(k), nn = dayPh(k).length;
+      if (!fut) md++; if (has) mh++;
+      const cls = ['c', has && 'has', nn > 1 && 'multi', fut && 'fut', k === tk && 'today', (m === 11 && d === 2) && 'bday'].filter(Boolean).join(' ');
+      const bg = has ? ` style="background-image:url('${thumbOf(k)}')"` : '';
+      cells += `<button class="${cls}" data-k="${k}"${nn > 1 ? ` data-n="${nn}"` : ''}${bg}${fut ? ' disabled' : ''} aria-label="${longD(dt)}${nn > 1 ? `, ${nn} fotos` : has ? ', con foto' : ''}">${d}</button>`;
+    }
+    html += `<div class="card mo"><header><h2>${cap(MES[m])}${m === 0 || i === 0 ? ` <span class="sec" style="font-weight:400">${y}</span>` : ''}</h2>${md ? `<small>${mh} de ${md}</small>` : ''}</header><div class="wk">${'LMXJVSD'.split('').map(c => `<span>${c}</span>`).join('')}</div><div class="cal">${cells}</div></div>`;
+  }
+  H('#months').innerHTML = html;
+}
+
+/* ---------- Mensajes ---------- */
+const PARA = [['0','Ahora'],['1','1 año'],['3','3 años'],['5','5 años'],['7','7 años'],['10','10 años'],['12','12 años'],['14','14 años'],['16','16 años'],['18','18 años'],['21','21 años'],['30','30 años'],['padre','Cuando sea padre'],['siempre','Cuando lo necesite']];
+const paraLabel = p => { const f = PARA.find(x => x[0] === p); return !f ? 'Sin fecha' : p === '0' ? 'Para leer ya' : /^\d+$/.test(p) ? `Para sus ${f[1]}` : f[1]; };
+const paraShort = p => { const f = PARA.find(x => x[0] === p); return !f ? '' : p === '0' ? 'Ahora' : /^\d+$/.test(p) ? f[1] : p === 'padre' ? 'Al ser padre' : 'Siempre'; };
+const paraOrder = p => p === '0' ? -1 : /^\d+$/.test(p) ? Number(p) : p === 'padre' ? 500 : 600;
+const openDate = p => /^\d+$/.test(p) && p !== '0' ? new Date(2026 + Number(p), 11, 2) : null;
+const sealed = p => p === 'padre' || !!(openDate(p) && today() < openDate(p));
+const KIND = {carta: ['Carta', 'pen', 'var(--tint)'], video: ['Vídeo', 'video', 'var(--pink)'], audio: ['Audio', 'mic', 'var(--orange)'], foto: ['Foto', 'photo', 'var(--green)'], pdf: ['Documento', 'doc', 'var(--teal)']};
+const PC = [['ramón','#0b5d73','#22a6c2'],['ramon','#0b5d73','#22a6c2'],['loli','#a12752','#f06a8c'],['papá','#1747c4','#4f8cff'],['papa','#1747c4','#4f8cff'],['mamá','#b8410f','#ff8a3d'],['mama','#b8410f','#ff8a3d']];
+function passCol(from) { const f = String(from || '').toLowerCase(), hit = PC.find(p => f.includes(p[0])); if (hit) return [hit[1], hit[2]]; let h = 0; for (const ch of f) h = (h * 31 + ch.charCodeAt(0)) % 360; if (h > 250 && h < 320) h = (h + 90) % 360; return [`hsl(${h} 52% 30%)`, `hsl(${(h + 24) % 360} 62% 48%)`]; }
+function media(it) {
+  const u = blob(it.asset); if (!u) return '';
+  if (it.kind === 'video') return `<video controls preload="metadata" playsinline src="${u}"></video>`;
+  if (it.kind === 'audio') return `<div class="card" style="padding:14px"><audio controls preload="metadata" src="${u}"></audio></div>`;
+  if (it.kind === 'pdf') return `<a class="btn" href="${u}" target="_blank" rel="noopener">${ico('doc')}Abrir el documento</a>`;
+  return `<img loading="lazy" src="${u}" alt="">`;
+}
+function renderMsgs() {
+  $('#newMsg').hidden = !edit;
+  const sealedN = msgs.filter(m => sealed(m.para)).length;
+  $('#msgSum').textContent = msgs.length ? `${plural(msgs.length, 'mensaje', 'mensajes')} · ${plural(sealedN, 'sellado', 'sellados')}` : 'Cartas que se abren con los años';
+  if (!msgs.length) {
+    $('#msgs').innerHTML = `<div class="wallet">${edit ? `<button class="pass ghost" data-act="msg"><span>${ico('plus')}Añadir el primer mensaje<small class="sec" style="font-weight:400;font-size:15px">Quedará sellado hasta la edad que elijáis</small></span></button>` : `<div class="pass ghost"><span>${ico('env')}Aún no hay mensajes</span></div>`}</div>`;
+    return;
+  }
+  const list = [...msgs].sort((a, b) => paraOrder(b.para) - paraOrder(a.para) || (a.at || 0) - (b.at || 0));
+  $('#msgs').innerHTML = `<div class="wallet">${list.map(m => {
+    const [c1, c2] = passCol(m.from), od = openDate(m.para), closed = sealed(m.para), k = KIND[m.kind] || KIND.carta;
+    return `<button class="pass" data-msg="${esc(m.id)}" style="--c1:${c1};--c2:${c2}"><svg class="i wm"><use href="#i-${closed ? 'env' : 'envo'}"/></svg><span class="ph1"><span class="pfrom">De ${esc(m.from || 'la familia')}</span><span class="pfor">${esc(paraShort(m.para))}</span></span><span class="pttl">${esc(m.title || k[0])}</span><span class="pft"><span>${closed ? 'Se abre' : 'Estado'}<b>${closed ? (od ? esc(shortD(od)) : 'Cuando sea padre') : 'Abierto'}</b></span><span>Tipo<b>${k[0]}</b></span>${ico(closed ? 'lock' : 'envo')}</span></button>`;
+  }).join('')}</div>`;
+}
+function openMsg(id) {
+  const m = msgs.find(x => x.id === id); if (!m) return;
+  const closed = sealed(m.para), od = openDate(m.para), k = KIND[m.kind] || KIND.carta;
+  const body = `${media(m)}${m.text ? `<div class="card txt">${esc(m.text)}</div>` : ''}`;
+  sheet(m.title || k[0], `<div class="dview">
+    <div class="list"><div class="row ni"><span class="ic" style="background:${k[2]}">${ico(k[1])}</span><span class="tx">De ${esc(m.from || 'la familia')}<small>${esc(paraLabel(m.para))}${m.at ? ' · guardado el ' + esc(shortD(new Date(m.at))) : ''}</small></span></div></div>
+    ${closed ? `<div class="card lock"><span class="ic">${ico('lock')}</span><span>Sellado hasta ${od ? 'el ' + longD(od) : 'que sea padre'}.${edit ? ' Solo vosotros podéis verlo antes.' : ''}</span></div>` : ''}
+    ${!closed || edit ? body : ''}
+    ${edit ? `<button type="button" class="dbtn" data-del="messages/${esc(m.id)}">Borrar mensaje</button>` : ''}</div>`, null, 'OK');
+}
+
+/* ---------- Momentos ---------- */
+const PRESETS = ['Primera sonrisa','Primera carcajada','Primer baño','Primer paseo','Primera noche durmiendo del tirón','Primera Navidad','Primer diente','Primera papilla','Se sienta solo','Primera vez que gatea','Primera palabra','Primeros pasos','Primer corte de pelo','Primer día de guardería','Primer viaje','Primera vez en la playa'];
+function renderFirsts() {
+  $('#newFirst').hidden = !edit;
+  const list = [...firsts].sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  $('#firsts').innerHTML = list.length ? list.map(f => { const d = pk(f.date); return `<article class="card ent"><div class="eh"><span class="edate"><b>${d.getDate()}</b><small>${MES[d.getMonth()].slice(0, 3)}</small></span><span class="et"><h3>${esc(f.title)}</h3><small>${esc(age(d))} · ${d.getFullYear()}</small></span></div>${f.note ? `<p class="txt">${esc(f.note)}</p>` : ''}${f.asset ? media(f) : ''}${edit ? `<button class="del" data-del="firsts/${esc(f.id)}">Borrar</button>` : ''}</article>`; }).join('')
+    : `<div class="card empty"><span class="ic" style="background:var(--orange)">${ico('star')}</span><h3>Sus primeras veces están por llegar</h3><p>La primera sonrisa, el primer diente, los primeros pasos… Cada una con su fecha y la edad que tenía.</p>${edit ? `<button class="btn" data-first="Primera sonrisa">${ico('plus', 's')}Apuntar la primera</button>` : ''}</div>`;
+  const done = new Set(firsts.map(f => f.title));
+  $('#pending').innerHTML = PRESETS.filter(p => !done.has(p)).map(p => edit
+    ? `<button class="row ni" data-first="${esc(p)}"><span class="tx">${esc(p)}</span><span class="tr" style="color:var(--tint)">${ico('plus')}</span></button>`
+    : `<div class="row ni"><span class="tx">${esc(p)}</span></div>`).join('');
+}
+
+/* ---------- Carta astral ---------- */
+const SIGNS = ['Aries','Tauro','Géminis','Cáncer','Leo','Virgo','Libra','Escorpio','Sagitario','Capricornio','Acuario','Piscis'];
+function wheelSVG() {
+  const c = 200, R = 194, r1 = 148, r2 = 106, f = n => n.toFixed(1);
+  const P = (rad, lam) => { const a = (180 + lam) * Math.PI / 180; return [c + rad * Math.cos(a), c - rad * Math.sin(a)]; };
+  const sector = (a, b, ro, ri) => { const [x1, y1] = P(ro, a), [x2, y2] = P(ro, b), [x3, y3] = P(ri, b), [x4, y4] = P(ri, a); return `M${f(x1)},${f(y1)} A${ro},${ro} 0 0 0 ${f(x2)},${f(y2)} L${f(x3)},${f(y3)} A${ri},${ri} 0 0 1 ${f(x4)},${f(y4)}Z`; };
+  let h = `<circle cx="${c}" cy="${c}" r="${R}" fill="rgba(255,255,255,.03)" stroke="rgba(255,255,255,.3)"/><path d="${sector(240, 270, R, r1)}" fill="rgba(255,255,255,.17)"/><circle cx="${c}" cy="${c}" r="${r1}" fill="none" stroke="rgba(255,255,255,.24)"/><circle cx="${c}" cy="${c}" r="${r2}" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.16)"/>`;
+  for (let d = 0; d < 360; d += 5) { if (d % 30 === 0) continue; const [x1, y1] = P(r1, d), [x2, y2] = P(r1 - (d % 10 ? 5 : 9), d); h += `<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="rgba(255,255,255,.22)"/>`; }
+  for (let i = 0; i < 12; i++) {
+    const [x1, y1] = P(R, i * 30), [x2, y2] = P(r2, i * 30); h += `<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="rgba(255,255,255,.2)"/>`;
+    const lam = i * 30 + 15, phi = 180 + lam, [tx, ty] = P((R + r1) / 2, lam); let rot = -(phi - 90); if (Math.sin(phi * Math.PI / 180) < 0) rot += 180;
+    h += `<text x="${f(tx)}" y="${f(ty)}" transform="rotate(${f(rot)} ${f(tx)} ${f(ty)})" text-anchor="middle" dominant-baseline="central" font-size="${SIGNS[i].length > 9 ? 15 : 16}" font-weight="${i === 8 ? 700 : 500}" fill="${i === 8 ? '#fff' : 'rgba(255,255,255,.78)'}">${SIGNS[i]}</text>`;
+  }
+  const [sx, sy] = P(127, 250.6), [mx, my] = P(127, 160);
+  h += `<circle cx="${f(sx)}" cy="${f(sy)}" r="21" fill="#fff4cf" opacity=".16"/><circle cx="${f(sx)}" cy="${f(sy)}" r="11.5" fill="#fff4cf"/><circle cx="${f(sx)}" cy="${f(sy)}" r="3" fill="#03061a"/>`;
+  h += `<text x="200" y="180" text-anchor="middle" font-size="17" fill="rgba(255,255,255,.7)">Sol en</text><text x="200" y="214" text-anchor="middle" font-size="32" font-weight="700" fill="#fff">Sagitario</text><text x="200" y="242" text-anchor="middle" font-size="15" fill="rgba(255,255,255,.62)">2 dic 2026 · 20:54</text>`;
+  return `<svg viewBox="0 0 400 400" role="img" aria-label="Rueda del zodiaco con el Sol en Sagitario" font-family="-apple-system,Inter,sans-serif">${h}</svg>`;
+}
+function renderCarta() {
+  $('#editCarta').hidden = !edit;
+  $('#place').textContent = cfg.place || 'Por añadir';
+  const c = cfg.carta || {}, u = blob(c.asset);
+  let h = '';
+  if (u && c.kind === 'pdf') h += `<a class="btn" style="margin-bottom:14px" href="${u}" target="_blank" rel="noopener">${ico('doc')}Abrir la carta astral completa</a>`;
+  else if (u) h += `<img class="card" src="${u}" alt="Carta astral de Gustavo" style="display:block;max-width:min(100%,720px);margin-bottom:14px;border-radius:22px">`;
+  if (cfg.cartaText) h += `<div class="card doc">${esc(cfg.cartaText)}</div>`;
+  $('#carta').innerHTML = h || `<div class="card empty"><span class="ic" style="background:var(--indigo)">${ico('moon')}</span><h3>La carta completa está en camino</h3><p>La Luna, el ascendente y las casas aparecerán aquí cuando subáis la carta en PDF, imagen o texto.</p>${edit ? `<button class="btn" data-act="carta">${ico('plus', 's')}Añadir la carta</button>` : ''}</div>`;
+}
+
+/* ---------- la luna de esa noche ---------- */
+function moonBig() {
+  const p = moonPath(50, 50, 40, MOON);
+  return `<svg viewBox="-6 -6 112 112" role="img" aria-label="La luna a las 20:54 del 2 de diciembre de 2026"><defs><radialGradient id="mbG"><stop offset=".55" stop-color="#fff4cf" stop-opacity=".28"/><stop offset="1" stop-color="#fff4cf" stop-opacity="0"/></radialGradient><radialGradient id="mbL" cx=".35" cy=".35" r=".8"><stop offset="0" stop-color="#fffdf4"/><stop offset="1" stop-color="#d9d0b4"/></radialGradient><clipPath id="mbC"><path d="${p}"/></clipPath></defs><circle cx="50" cy="50" r="56" fill="url(#mbG)"/><circle cx="50" cy="50" r="40" fill="#fff" fill-opacity=".08"/><path d="${p}" fill="url(#mbL)"/><g clip-path="url(#mbC)" fill="#b9ad8a" opacity=".5"><ellipse cx="38" cy="30" rx="9" ry="7"/><ellipse cx="30" cy="48" rx="7" ry="9"/><ellipse cx="44" cy="58" rx="10" ry="7"/><circle cx="22" cy="62" r="4"/><circle cx="56" cy="38" r="5"/><circle cx="40" cy="80" r="3"/><circle cx="62" cy="70" r="2.5"/></g></svg>`;
+}
+let moonMode = 'luna';
+const NASAIMG = '1ffdc80800e60cd04d77fce25a5e7d71', SKYIMG = 'c2d6643e20bfca25c0c87fdc6adc8b79';
+function moonSheet() {
+  const tabs = [['luna', 'La luna'], ['cielo', 'El cielo']];
+  if (!tabs.some(([k]) => k === moonMode)) moonMode = 'luna';
+  const seg = `<div class="segw" style="margin:0 0 12px"><div class="seg">${tabs.map(([k, l]) => `<button type="button" data-mm="${k}" aria-pressed="${moonMode === k}">${l}</button>`).join('')}</div></div>`;
+  const big = (id, alt) => `<a class="mnasa" style="display:block" href="${blob(id)}" target="_blank" rel="noopener"><img src="${blob(id)}" alt="${alt}"></a>`;
+  const body = moonMode === 'cielo'
+    ? `${big(SKYIMG, 'El cielo sobre España el 2 de diciembre de 2026 a las 20:54')}<p class="fhint" style="margin-bottom:14px">Las estrellas tal como estaban sobre España a las 20:54, mirando hacia arriba (el este queda a la izquierda). Brillaba Saturno, alto hacia el sur. Tócala para verla en grande.</p><div class="mfacts"><div><small>Lugar</small><b>España</b></div><div><small>Planeta</small><b>Saturno</b></div><div><small>Sol en</small><b>Sagitario</b></div></div>`
+    : `${big(NASAIMG, 'La luna el 2 de diciembre de 2026, imagen de la NASA')}<p class="fhint" style="margin-bottom:14px">Imagen de la NASA, hecha con los mapas reales que la sonda LRO ha tomado de la luna: así se veía el 2 de diciembre de 2026 a las 21:00, seis minutos después de que naciera Gustavo. Tócala para verla en grande.</p><div class="mfacts"><div><small>Iluminada</small><b>34 %</b></div><div><small>Edad</small><b>22,9 días</b></div><div><small>Estaba en</small><b>Virgo</b></div></div><p class="fhint">Era una luna menguante. A las 20:54 todavía no había salido: asomó por el este a las 2:48 de la madrugada del día 3.</p>`;
+  sheet('La luna y el cielo', seg + body, null, 'Listo');
+}
+$('#hMoon').addEventListener('click', moonSheet);
+$('#hMoon').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); moonSheet(); } });
+
+/* ---------- Sagitario ---------- */
+const SG_TRAITS = [
+  ['🏹', 'Aventurero', 'Le tira lo que hay más allá: viajes, caminos nuevos, preguntas grandes.'],
+  ['☀️', 'Optimista', 'Ve el lado bueno de las cosas y contagia las ganas.'],
+  ['💬', 'Sincero', 'Dice lo que piensa, a veces sin filtro, pero sin maldad.'],
+  ['📚', 'Curioso', 'Quiere entenderlo todo: aprender, leer, preguntar «¿por qué?».'],
+  ['🕊️', 'Libre', 'Necesita aire y espacio; la rutina le aburre pronto.'],
+  ['😄', 'Divertido', 'Buen humor, risa fácil y facilidad para hacer amigos.'],
+  ['🎁', 'Generoso', 'Comparte lo que tiene y piensa a lo grande.'],
+];
+const SG_MEN = [
+  ['🧭', 'Explorador de nacimiento', 'El hombre Sagitario suele ser el que propone el plan, el viaje o la locura del fin de semana.'],
+  ['🤝', 'Amigo de todos', 'Abierto y cercano, se lleva bien con gente muy distinta.'],
+  ['🎯', 'Va a por sus metas', 'Como el arquero de su símbolo, apunta lejos y alto.'],
+  ['🧠', 'Un poco filósofo', 'Le gustan las conversaciones largas sobre la vida, el mundo y el sentido de todo.'],
+  ['⚽', 'Deportista', 'Mucha energía: deporte, aire libre y movimiento.'],
+  ['❤️', 'Leal a su manera', 'Fiel y entregado, siempre que no le corten las alas.'],
+  ['⏳', 'Su reto: la paciencia', 'Le cuesta esperar y a veces promete más de lo que le cabe en el día.'],
+];
+const SG_FAM = [
+  ['Españoles', '#ff9500', [['Alejandro Sanz', '18 dic 1968', 'Cantante y compositor'], ['Paco de Lucía', '21 dic 1947', 'El gran guitarrista flamenco'], ['Rafael Alberti', '16 dic 1902', 'Poeta de la Generación del 27'], ['Manuel de Falla', '23 nov 1876', 'Compositor de «El amor brujo»'], ['Santi Cazorla', '13 dic 1984', 'Futbolista campeón de Europa'], ['Alberto Contador', '6 dic 1982', 'Ciclista, ganador del Tour']]],
+  ['Música', '#ff2d55', [['Ludwig van Beethoven', '16 dic 1770', 'Compositor de la Novena Sinfonía'], ['Frank Sinatra', '12 dic 1915', 'La Voz'], ['Jimi Hendrix', '27 nov 1942', 'Leyenda de la guitarra eléctrica'], ['Little Richard', '5 dic 1932', 'Pionero del rock and roll'], ['Tina Turner', '26 nov 1939', 'La reina del rock'], ['Ozzy Osbourne', '3 dic 1948', 'La voz de Black Sabbath'], ['Jay-Z', '4 dic 1969', 'Rapero y empresario']]],
+  ['Cine', '#5856d6', [['Walt Disney', '5 dic 1901', 'Creador de Mickey Mouse'], ['Steven Spielberg', '18 dic 1946', 'Director de «E.T.» y «Parque Jurásico»'], ['Brad Pitt', '18 dic 1963', 'Actor y productor'], ['Bruce Lee', '27 nov 1940', 'Actor y maestro de artes marciales'], ['Kirk Douglas', '9 dic 1916', 'Actor de «Espartaco»'], ['Woody Allen', '1 dic 1935', 'Director y actor'], ['Samuel L. Jackson', '21 dic 1948', 'Actor'], ['Jeff Bridges', '4 dic 1949', 'Actor de «El gran Lebowski»']]],
+  ['Historia y letras', '#34c759', [['Winston Churchill', '30 nov 1874', 'Primer ministro británico'], ['Mark Twain', '30 nov 1835', 'Autor de «Tom Sawyer»'], ['Jane Austen', '16 dic 1775', 'Autora de «Orgullo y prejuicio»'], ['Emily Dickinson', '10 dic 1830', 'Poeta'], ['Gustave Flaubert', '12 dic 1821', 'Autor de «Madame Bovary»'], ['Jonathan Swift', '30 nov 1667', 'Autor de «Los viajes de Gulliver»'], ['Papa Francisco', '17 dic 1936', 'Papa argentino']]],
+  ['Ciencia y eminencias', '#007aff', [['Tycho Brahe', '14 dic 1546', 'Astrónomo: midió el cielo como nadie antes'], ['Werner Heisenberg', '5 dic 1901', 'Físico, Premio Nobel'], ['Ada Lovelace', '10 dic 1815', 'La primera programadora de la historia'], ['Gustave Eiffel', '15 dic 1832', 'Ingeniero de la Torre Eiffel, ¡otro Gustavo!'], ['Andrew Carnegie', '25 nov 1835', 'Empresario y gran mecenas']]],
+  ['Gente singular', '#30b0c7', [['Nostradamus', '14 dic 1503', 'Astrólogo de las famosas profecías'], ['Charles M. Schulz', '26 nov 1922', 'Dibujante de Snoopy y Carlitos'], ['Henri de Toulouse-Lautrec', '24 nov 1864', 'Pintor del Moulin Rouge']]],
+];
+const SG_2DIC = [['Georges Seurat', '1859', 'Pintor de los puntitos (puntillismo)'], ['Maria Callas', '1923', 'La gran soprano'], ['Gianni Versace', '1946', 'Diseñador de moda'], ['Lucy Liu', '1968', 'Actriz'], ['Monica Seles', '1973', 'Tenista, número uno del mundo'], ['Nelly Furtado', '1978', 'Cantante'], ['Britney Spears', '1981', 'Cantante']];
+const SG_HIST = [
+  ['Historia', '#ff9500', [['1804', 'Napoleón se corona emperador de los franceses en Notre Dame'], ['1805', 'Napoleón gana la batalla de Austerlitz, la «batalla de los tres emperadores»'], ['1823', 'El presidente Monroe proclama la Doctrina Monroe: «América para los americanos»'], ['1848', 'Francisco José I se convierte en emperador de Austria, con 18 años'], ['1852', 'Napoleón III se proclama emperador de Francia'], ['1956', 'Fidel Castro y el Che Guevara desembarcan en Cuba con el yate Granma'], ['1971', 'Nacen los Emiratos Árabes Unidos']]],
+  ['Ciencia y espacio', '#007aff', [['1942', 'Enrico Fermi logra en Chicago la primera reacción nuclear en cadena controlada'], ['1982', 'Primer corazón artificial permanente, implantado a Barney Clark'], ['1993', 'Despega el transbordador Endeavour para reparar el telescopio Hubble'], ['1995', 'Se lanza SOHO, el observatorio que vigila el Sol']]],
+  ['España', '#ff3b30', [['1982', 'Felipe González toma posesión como presidente del Gobierno']]],
+  ['Cultura, música y deporte', '#34c759', [['1409', 'Se inaugura la Universidad de Leipzig, una de las más antiguas de Alemania'], ['1697', 'Se consagra la catedral de San Pablo de Londres'], ['1983', 'Se estrena «Thriller» de Michael Jackson, considerado el mejor videoclip de la historia. Tócalo para verlo', 'https://www.youtube.com/watch?v=sOnqjkJTMaA'], ['2010', 'La FIFA elige Rusia y Catar como sedes de los Mundiales de 2018 y 2022']]],
+  ['Cada 2 de diciembre', '#af52de', [['ONU', 'Día Internacional para la Abolición de la Esclavitud']]],
+  ['Y en 2026', '#ff2d55', [['20:54', 'Nace Gustavo González Barranco']]],
+];
+const ini = n => n.replace(/^(Papa|Henri de) /, '').split(/\s+/).filter(w => /^[A-ZÁÉÍÓÚ]/.test(w)).slice(0, 2).map(w => w[0]).join('');
+const famRow = ([n, d, t], c) => `<div class="row"><span class="av" style="background:${c}">${esc(ini(n))}</span><span class="tx">${esc(n)}<small>${esc(t)} · ${esc(d)}</small></span></div>`;
+const traitList = a => `<div class="card txtc">${a.map(([e, b, t]) => `<div class="trait"><span>${e}</span><span><b>${b}</b><small>${t}</small></span></div>`).join('')}</div>`;
+const SG_INFO = {
+  signo: ['Cómo es Sagitario', () => `<div class="sgrh"><h2>Sagitario</h2><p>Del 22 de noviembre al 21 de diciembre</p><div class="tags"><span>🔥 Fuego</span><span>🪐 Júpiter</span><span>🏹 El arquero</span><span>🔄 Mutable</span></div></div><p class="fgh">Cómo dicen que es</p>${traitList(SG_TRAITS)}<p class="fhint" style="margin-top:12px">Su constelación tiene forma de tetera: es la que sale en la portada. Su signo opuesto es Géminis y se le asocian el morado y la turquesa.</p>`],
+  hombres: ['Hombres Sagitario', () => `<div class="sgrh"><h2>Hombres Sagitario</h2><p>Lo que dice la astrología, y Gustavo ya irá diciendo lo suyo.</p></div>${traitList(SG_MEN)}`],
+  famosos: ['Famosos Sagitario', () => `<div class="sgrh"><h2>Famosos Sagitario</h2><p>Gustavo comparte signo con toda esta gente.</p></div>${SG_FAM.map(([g, c, l]) => `<p class="fgh">${g}</p><div class="list fam">${l.map(x => famRow(x, c)).join('')}</div>`).join('')}`],
+  dia: ['Nacidos un 2 de diciembre', () => `<div class="sgrh"><h2>Un 2 de diciembre</h2><p>Gustavo cumple años el mismo día que…</p></div><div class="list fam">${SG_2DIC.map(([n, y, t]) => famRow([n, y, t], '#af52de')).join('')}</div><p class="fhint" style="margin-top:12px">Lo que pasó en el mundo un 2 de diciembre está en «Pasó un 2 de diciembre».</p>`],
+  hist: ['Pasó un 2 de diciembre', () => `<div class="sgrh"><h2>Pasó un 2 de diciembre</h2><p>Emperadores, ciencia, espacio, «Thriller»… y Gustavo.</p></div>${SG_HIST.map(([g, c, l]) => `<p class="fgh">${g}</p><div class="list">${l.map(([y, t, u]) => `<${u ? `a href="${esc(u)}" target="_blank" rel="noopener"` : 'div'} class="row"><span class="av" style="background:${c};font-size:${y.length > 4 ? 12 : 14}px">${esc(y)}</span><span class="tx">${esc(t)}</span>${u ? `<span class="tr" style="color:var(--tint)">${ico('play', 's')}</span>` : ''}</${u ? 'a' : 'div'}>`).join('')}</div>`).join('')}`],
+};
+function renderSgr() {
+  const rows = [['signo', 'star', 'var(--orange)', 'Elemento, planeta y carácter'], ['hombres', 'sun', 'var(--tint)', 'Cómo suelen ser'], ['famosos', 'spark', 'var(--pink)', `${SG_FAM.reduce((n, g) => n + g[2].length, 0)} famosos en ${SG_FAM.length} grupos`], ['dia', 'cal', 'var(--indigo)', 'Mismo cumpleaños que Gustavo'], ['hist', 'doc', 'var(--green)', 'Historia, ciencia y el mundo']];
+  $('#sgr').innerHTML = `<h2 class="gh">Sagitario</h2><div class="list">${rows.map(([k, i, c, t]) => `<button class="row" data-sg="${k}"><span class="ic" style="background:${c}">${ico(i)}</span><span class="tx">${SG_INFO[k][0]}<small>${t}</small></span><span class="tr">${ico('r')}</span></button>`).join('')}</div>`;
+}
+renderSgr();
+
+function renderAll() { renderToday(); renderDays(); renderMsgs(); renderFirsts(); renderCarta(); }
+
+/* ---------- vistas ---------- */
+const VIEWS = ['hoy','dias','mensajes','primeras','carta'];
+const TITLES = {hoy: 'Hoy', dias: 'Días', mensajes: 'Mensajes', primeras: 'Momentos', carta: 'Carta astral'};
+let inT = null;
+function show() {
+  const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'hoy';
+  VIEWS.forEach(x => $('#v-' + x).hidden = x !== v);
+  $$('.tabs a,.snav a').forEach(a => { if (a.dataset.v === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  const sec = $('#v-' + v); sec.classList.remove('in'); void sec.offsetWidth; sec.classList.add('in');
+  clearTimeout(inT); inT = setTimeout(() => sec.classList.remove('in'), 1600);
+  if (v === 'hoy') paintSky();
+  window.scrollTo(0, 0); onScroll();
+}
+function onScroll() { const v = VIEWS.find(x => !$('#v-' + x).hidden) || 'hoy', h = $('#v-' + v + ' [data-title]'); $('#cbT').textContent = TITLES[v]; $('#cbar').classList.toggle('on', !!h && h.getBoundingClientRect().bottom < 44); }
+window.addEventListener('hashchange', show);
+window.addEventListener('scroll', onScroll, {passive: true});
+let rzT = null;
+window.addEventListener('resize', () => { clearTimeout(rzT); rzT = setTimeout(() => { if (!$('#v-hoy').hidden) paintSky(); }, 200); });
+
+/* ---------- imágenes y subida ---------- */
+function loadImg(file) { return new Promise((res, rej) => { const u = URL.createObjectURL(file), i = new Image(); i.onload = () => res(i); i.onerror = () => rej(new Error('No se pudo leer la imagen.')); i.src = u; }); }
+function draw(img, max, square) {
+  let w = img.naturalWidth, h = img.naturalHeight, sx = 0, sy = 0, sw = w, sh = h;
+  if (square) { const m = Math.min(w, h); sx = (w - m) / 2; sy = (h - m) / 2; sw = sh = m; w = h = max; }
+  else { const k = Math.min(1, max / Math.max(w, h)); w = Math.round(w * k); h = Math.round(h * k); }
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  c.getContext('2d').drawImage(img, sx, sy, sw, sh, 0, 0, w, h);
+  return c;
+}
+const toBlob = (c, q) => new Promise((res, rej) => c.toBlob(b => b ? res(b) : rej(new Error('No se pudo preparar la imagen.')), 'image/jpeg', q));
+async function upload(file, st, img) {
+  if (!assets) throw new Error('Solo los papás pueden subir archivos.');
+  let b = file, type = file.type, kind = 'foto';
+  if (/^image\//.test(type) || /\.(heic|heif|jpe?g|png|webp)$/i.test(file.name)) {
+    st('Preparando la imagen…'); b = await toBlob(draw(img || await loadImg(file), 2048), .86); type = 'image/jpeg';
+  } else if (type === 'application/pdf') kind = 'pdf';
+  else if (/^video\/(mp4|webm)$/.test(type)) kind = 'video';
+  else if (type === 'video/quicktime' || /\.mov$/i.test(file.name)) { kind = 'video'; type = 'video/mp4'; }
+  else if (/audio\/(mp4|x-m4a|m4a|aac)/.test(type) || /\.m4a$/i.test(file.name)) { kind = 'audio'; type = 'video/mp4'; }
+  else if (type === 'audio/webm') { kind = 'audio'; type = 'video/webm'; }
+  else throw new Error('Este tipo de archivo no se puede guardar. Usa foto, vídeo MP4 o MOV, audio M4A o PDF.');
+  if (b.size > 20 * 1024 * 1024) throw new Error(`Pesa ${(b.size/1048576).toFixed(0)} MB y el máximo son 20 MB. Recórtalo y guarda el original en Drive o iCloud.`);
+  st('Subiendo…');
+  try { const r = await assets.upload(b, {type}); return {id: r.id, kind}; }
+  catch (e) { throw new Error(e?.code === 'quota_or_state' ? 'El espacio de la web está lleno. Quitad fotos que sobren o revisad el plan de Firebase.' : 'No se pudo subir. Comprueba la conexión e inténtalo otra vez.'); }
+}
+
+/* ---------- hoja inferior ---------- */
+let onSave = null;
+function sheet(title, html, save, ok = 'Guardar', opts = {}) {
+  $('#shT').textContent = title;
+  $('#ovb').innerHTML = html + (save ? '<p class="st" id="sst" role="status"></p>' : '');
+  const sb = $('#sbtn'); sb.textContent = ok; sb.disabled = false; sb.hidden = !ok; sb.style.color = '';
+  $('#sf [data-close]').style.visibility = save ? '' : 'hidden';
+  $('.sheet').classList.toggle('bare', !!opts.bare);
+  onSave = save || (async () => {});
+  $('#ov').hidden = false; document.body.style.overflow = 'hidden';
+}
+const closeSheet = () => { $('#ov').hidden = true; onSave = null; curDay = null; document.body.style.overflow = ''; $$('#ovb video,#ovb audio').forEach(m => m.pause()); };
+$('#ov').addEventListener('click', e => { if (e.target.id === 'ov' || e.target.closest('[data-close]')) closeSheet(); });
+$('#sf').addEventListener('submit', async e => {
+  e.preventDefault(); if (!onSave) return;
+  if (curDay && v('sLabel') && $('#whoOther') && !$('#whoOther').hidden) setLabel(v('sLabel'));
+  const st = (t, err) => { const p = $('#sst'); if (!p) return; p.textContent = t; p.classList.toggle('err', !!err); };
+  $('#sbtn').disabled = true;
+  try { await onSave(st); closeSheet(); }
+  catch (err) { st(err.message || 'Algo ha fallado. Inténtalo de nuevo.', true); $('#sbtn').disabled = false; }
+});
+$('#ov').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing && e.target.id === 'sLabel') { e.preventDefault(); setLabel(v('sLabel')); } });
+$('#ov').addEventListener('change', e => {
+  if (e.target.id !== 'sFile') return;
+  const fs = [...e.target.files], f = fs[0], pv = $('#sPrev'), lb = $('#sPickT'), pvs = $('#sPrevs');
+  if (lb) lb.textContent = fs.length > 1 ? `${fs.length} fotos elegidas` : f ? f.name : 'Elegir archivo';
+  if (pvs) { pvs.hidden = !fs.length; pvs.innerHTML = fs.slice(0, MAXDAY).filter(x => /^image\//.test(x.type)).map(x => `<img alt="" src="${URL.createObjectURL(x)}">`).join(''); }
+  if (pv) { pv.hidden = !(f && /^image\//.test(f.type)); if (!pv.hidden) pv.src = URL.createObjectURL(f); }
+});
+const v = id => ($('#' + id)?.value || '').trim();
+const file = () => $('#sFile')?.files[0];
+const pick = (accept, label, icon = 'photo') => `<div class="fg"><label class="pick">${ico(icon)}<span id="sPickT">${label}</span><input type="file" id="sFile" accept="${accept}"></label></div>`;
+
+const toast = t => { const el = $('#toast'); el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => { el.hidden = true; }, 3200); };
+let wq = Promise.resolve();
+const qw = f => (wq = wq.then(f, f));
+
+const MAXADD = MAXDAY * 3;
+const inRange = d => okDay(d) && key(pk(d)) === d && d >= '2026-12-02' && d <= key(today());
+const dm = k => { const d = pk(k); return `${d.getDate()} de ${MES[d.getMonth()]}${d.getFullYear() !== today().getFullYear() ? ' de ' + d.getFullYear() : ''}`; };
+const dShort = k => { const d = pk(k); return `${d.getDate()} ${MES[d.getMonth()].slice(0, 3)}`; };
+const andJoin = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' y ' + a[a.length - 1] : a.join('');
+
+/* el día en que se hizo una foto: EXIF de la cámara, XMP o el nombre del archivo */
+function exifDate(dv) {
+  const n = dv.byteLength, ymd = x => { const m = /^(\d{4})[:-](\d{2})[:-](\d{2})/.exec(x || ''); return m ? `${m[1]}-${m[2]}-${m[3]}` : ''; };
+  for (let i = 0; i + 16 < n; i++) {
+    if (dv.getUint32(i) !== 0x45786966 || dv.getUint16(i + 4) !== 0) continue;
+    const t = i + 6, bo = dv.getUint16(t), le = bo === 0x4949;
+    if ((bo !== 0x4949 && bo !== 0x4d4d) || dv.getUint16(t + 2, le) !== 42) continue;
+    const u16 = o => dv.getUint16(t + o, le), u32 = o => dv.getUint32(t + o, le);
+    const ifd = (o, tags) => {
+      const r = {};
+      if (!o || t + o + 2 > n) return r;
+      for (let j = 0, c = Math.min(u16(o), 400); j < c; j++) { const e = o + 2 + j * 12; if (t + e + 12 > n) break; const g = u16(e); if (tags.includes(g)) r[g] = e; }
+      return r;
+    };
+    const str = e => {
+      if (!e || u16(e + 2) !== 2 || u32(e + 4) < 10) return '';
+      const len = u32(e + 4), o = len > 4 ? u32(e + 8) : e + 8;
+      if (t + o + 10 > n) return '';
+      let r = ''; for (let k = 0; k < 10; k++) r += String.fromCharCode(dv.getUint8(t + o + k));
+      return r;
+    };
+    const d0 = ifd(u32(4), [0x8769, 0x0132]), d1 = d0[0x8769] ? ifd(u32(d0[0x8769] + 8), [0x9003, 0x9004]) : {};
+    const r = ymd(str(d1[0x9003])) || ymd(str(d1[0x9004])) || ymd(str(d0[0x0132]));
+    if (r) return r;
+    break;
+  }
+  try { const m = /(?:DateTimeOriginal|CreateDate|DateCreated)["'>=\s]+(\d{4}-\d{2}-\d{2})/.exec(new TextDecoder('latin1').decode(dv)); if (m) return m[1]; } catch {}
+  return '';
+}
+const fdC = new WeakMap(), thC = new WeakMap();
+function fileDay(f) {
+  if (!fdC.has(f)) fdC.set(f, (async () => {
+    let d = '';
+    try { d = exifDate(new DataView(await f.slice(0, 262144).arrayBuffer())); } catch {}
+    if (!inRange(d)) { const m = /(?:^|\D)(20\d\d)(\d\d)(\d\d)[_-]\d{6}/.exec(f.name || ''); d = m ? `${m[1]}-${m[2]}-${m[3]}` : ''; }
+    return inRange(d) ? d : '';
+  })());
+  return fdC.get(f);
+}
+function prevThumb(f) {
+  if (!thC.has(f)) thC.set(f, new Promise(res => {
+    const u = URL.createObjectURL(f), i = new Image();
+    i.onload = () => { let r = ''; try { r = draw(i, 240, true).toDataURL('image/jpeg', .75); } catch {} URL.revokeObjectURL(u); res(r); };
+    i.onerror = () => { URL.revokeObjectURL(u); res(''); };
+    i.src = u;
+  }));
+  return thC.get(f);
+}
+
+/* hoja «Añadir fotos»: primero el día, luego las fotos */
+let A = null;
+function addSheet(k) {
+  const tk = key(today()), done = new Set();
+  if (!inRange(k)) k = tk;
+  A = {files: [], fd: new Map(), th: new Map(), scanP: null, explicit: k !== tk, auto: false, own: true, noteDirty: false, done};
+  const chips = [['Hoy', 0], ['Ayer', 1], ['Anteayer', 2]].map(([l, n]) => { const d = today(); d.setDate(d.getDate() - n); return [l, key(d)]; }).filter(([, d]) => d >= '2026-12-02');
+  sheet('Añadir fotos', `<div id="addF">
+    <p class="flab">¿De qué día son?</p>
+    <div class="fg dcard" id="aDC">${chips.length > 1 ? `<div class="seg dseg" role="group" aria-label="Día">${chips.map(([l, d]) => `<button type="button" data-dset="${d}" aria-pressed="${d === k}">${l}<small>${dShort(d)}</small></button>`).join('')}</div>` : ''}<div class="drow"><label for="aDate">${chips.length > 1 ? 'Otro día' : 'Día'}</label><input type="date" id="aDate" value="${esc(k)}" min="2026-12-02" max="${tk}"></div></div>
+    <p class="dsum" id="aDayT" aria-live="polite"></p>
+    <div class="prevs" id="aPrevs" hidden></div>
+    <div class="fg"><label class="pick">${ico('cam')}<span id="aPickT">Hacer foto o elegir de la galería</span><small class="chg" id="aChg" hidden>Cambiar</small><input type="file" id="aFile" accept="image/*" multiple></label></div>
+    <div class="fg" id="aOwnG" hidden><label class="srow"><span>Cada foto en su día<small id="aOwnT"></small></span><input type="checkbox" class="swi" id="aOwn" role="switch" checked><span class="sw" aria-hidden="true"></span></label></div>
+    <p class="fhint" id="aHint"></p>
+    <div class="fg" id="aNoteG"><div class="fr"><label for="aNote">Nota del día</label><textarea id="aNote" maxlength="600" placeholder="Algo de ese día que no queráis olvidar">${esc(noteOf(k))}</textarea></div></div>
+  </div>`,
+  async st => {
+    if (A.scanP) { st('Mirando la fecha de las fotos…'); await A.scanP; }
+    const p = addPlan(), {d, fs} = p, ok = inRange(d);
+    if (fs.length > MAXADD) throw new Error(`Elige ${MAXADD} fotos como mucho de una vez.`);
+    if (!ok && (!fs.length || p.tg.includes(d))) throw new Error('Elige un día entre su nacimiento y hoy.');
+    if (!fs.length && !dayPh(d).length) throw new Error('Elige al menos una foto.');
+    const over = addOver(p); if (over.length) throw new Error(over[0]);
+    const note = $('#aNoteG').hidden ? null : v('aNote'), ts = [...p.groups.keys()].sort(), t0 = ts[0] || d, have0 = dayPh(t0).length;
+    for (const [i, f] of fs.entries()) {
+      const lab = fs.length > 1 ? ` (${i + 1} de ${fs.length})` : '';
+      st('Preparando la imagen…' + lab);
+      const img = await loadImg(f);
+      const thumb = draw(img, 96, true).toDataURL('image/jpeg', .6);
+      const up = await upload(f, x => st(x + lab), img);
+      st('Guardando…' + lab);
+      await db.collection('photos').add({day: p.tg[i], photo: up.id, thumb, u: me || '', at: Date.now()});
+      done.add(f);
+    }
+    if (note !== null && ok && note !== noteOf(d)) { st('Guardando la nota…'); await qw(() => saveDay(d, {note})); }
+    yr = yearOf(pk(ts.length ? ts[ts.length - 1] : d));
+    refreshUsage();
+    if (ts.length > 1) toast(`Fotos guardadas en ${ts.length} días: ${andJoin(ts.map(dShort))}`);
+    else if (have0 + fs.length > 1 || done.size > 1) setTimeout(() => daySheet(t0), 420);
+  });
+  addRender();
+}
+function addPlan() {
+  const d = $('#aDate')?.value || '', fs = A.files.filter(f => !A.done.has(f)), fd = fs.map(f => A.fd.get(f));
+  const ready = fd.every(x => x !== undefined), dated = fd.filter(Boolean), set = [...new Set(dated)].sort();
+  const multi = ready && set.length > 1, own = multi && A.own, tg = fs.map((f, i) => (own && fd[i]) || d), groups = new Map();
+  tg.forEach(t => groups.set(t, (groups.get(t) || 0) + 1));
+  return {d, fs, fd, ready, dated, set, multi, own, tg, groups, undated: ready ? fd.length - dated.length : 0};
+}
+function addOver(p) {
+  const many = p.groups.size > 1;
+  return [...p.groups].filter(([t]) => inRange(t)).sort().map(([t, n]) => {
+    const have = dayPh(t).length, que = many ? `El ${dm(t)}` : 'Este día';
+    if (have + n <= MAXDAY) return '';
+    return have >= MAXDAY ? `${que} ya tiene ${MAXDAY} fotos, el máximo. Quitad una para añadir otra${many ? '' : ' o elegid otro día'}.`
+      : have ? `${que} ya tiene ${plural(have, 'foto', 'fotos')} y caben ${MAXDAY}: elige solo ${plural(MAXDAY - have, 'foto', 'fotos')} ${many ? 'de ese día' : 'más'}.`
+      : `Caben ${MAXDAY} fotos por día y ${many ? `del ${dm(t)} has elegido` : 'has elegido'} ${n}.`;
+  }).filter(Boolean);
+}
+function addRender() {
+  if (!A || !$('#addF')) return;
+  const p = addPlan(), {d, fs} = p, ok = inRange(d), dc = $('#aDC'), off = p.own && !p.undated;
+  $$('#aDC [data-dset]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.dset === d)));
+  dc.classList.toggle('off', off); dc.inert = off;
+  let s;
+  if (off) s = 'Cada foto irá al día en que se hizo.';
+  else if (!ok) s = '<span class="err">Elige un día entre el 2 de diciembre de 2026 y hoy.</span>';
+  else {
+    const dd = pk(d), have = dayPh(d).length, one = fs.length === 1;
+    s = `${cap(DIA[dd.getDay()])}, ${esc(dm(d))} · día ${num(dayNum(dd))} · ${have ? `ya tiene ${plural(have, 'foto', 'fotos')}` : 'aún sin fotos'}`;
+    if (p.own) s += '<br>Aquí irán las fotos que no tienen fecha.';
+    else if (A.auto && p.set.length === 1 && p.set[0] === d) s += `<br><span class="ok">${ico('cam', 's')}Es el día en que se ${one ? 'hizo la foto' : 'hicieron las fotos'}.</span>`;
+    else if (p.ready && p.set.length === 1 && p.set[0] !== d) s += `<br>${p.undated ? 'Alguna foto es' : one ? 'La foto es' : 'Las fotos son'} del ${esc(dm(p.set[0]))}. <button type="button" class="lnk" data-dset="${p.set[0]}">${one ? 'Ponerla' : 'Ponerlas'} en ese día</button>`;
+  }
+  H('#aDayT').innerHTML = s;
+  const pv = $('#aPrevs'), badges = p.groups.size > 1;
+  pv.hidden = !fs.length;
+  H(pv).innerHTML = fs.slice(0, 20).map((f, i) => { const th = A.th.get(f), t = p.tg[i]; return `<span class="pv">${th ? `<img alt="" src="${th}">` : ''}${badges && inRange(t) ? `<b>${dShort(t)}</b>` : ''}</span>`; }).join('');
+  $('#aPickT').textContent = fs.length ? plural(fs.length, 'foto elegida', 'fotos elegidas') : 'Hacer foto o elegir de la galería';
+  $('#aChg').hidden = !fs.length;
+  $('#aOwnG').hidden = !p.multi;
+  if (p.multi) { $('#aOwn').checked = A.own; $('#aOwnT').textContent = `Son de ${p.set.length} días distintos`; }
+  let h = '', err = false;
+  if (!fs.length) {
+    const have = ok ? dayPh(d).length : 0;
+    h = have >= MAXDAY ? `Este día ya tiene ${MAXDAY} fotos, el máximo. Quitad una para añadir otra o elegid otro día.` : have ? `Caben ${plural(MAXDAY - have, 'foto más', 'fotos más')} en este día. Luego votáis cuál es la foto del día.` : `Puedes elegir hasta ${MAXDAY} a la vez. Si hay más de una, votáis cuál es la foto del día.`;
+  } else if (fs.length > MAXADD) { h = `Elige ${MAXADD} fotos como mucho de una vez.`; err = true; }
+  else if (!p.ready) h = 'Mirando la fecha de las fotos…';
+  else {
+    const over = addOver(p);
+    if (over.length) { h = over.join(' '); err = true; }
+    else if (p.groups.size > 1) h = `Irán ${andJoin([...p.groups].filter(([t]) => inRange(t)).sort().map(([t, n]) => `${n} al ${dm(t)}`))}.`;
+    else if (p.multi && ok) h = `Irán todas al ${dm(d)}.`;
+    else if (dayPh(p.tg[0]).length + fs.length > 1) h = 'Luego votáis cuál es la foto del día.';
+  }
+  H('#aHint').innerHTML = esc(h);
+  $('#aHint').classList.toggle('err', err);
+  $('#aNoteG').hidden = p.groups.size > 1;
+}
+function addDate(val, how) {
+  const i = $('#aDate'); if (!A || !i) return;
+  if (i.value !== val) i.value = val;
+  if (how === 'user') { A.explicit = true; A.auto = false; }
+  const n = $('#aNote'); if (n && !A.noteDirty && inRange(val)) n.value = noteOf(val);
+  addRender();
+}
+async function addFiles() {
+  if (!A) return;
+  const st = A, fs = [...($('#aFile')?.files || [])];
+  st.files = fs; st.own = !st.explicit; st.auto = false;
+  addRender();
+  st.scanP = (async () => { for (const f of fs) if (!st.fd.has(f)) st.fd.set(f, await fileDay(f)); })();
+  await st.scanP; st.scanP = null;
+  if (A !== st || st.files !== fs) return;
+  const p = addPlan();
+  if (p.set.length === 1 && !p.undated && !st.explicit) { if (p.set[0] !== p.d) addDate(p.set[0], 'auto'); st.auto = true; }
+  addRender();
+  for (const f of fs) {
+    if (A !== st || st.files !== fs) return;
+    if (!st.th.has(f)) { st.th.set(f, await prevThumb(f)); addRender(); }
+  }
+}
+$('#ov').addEventListener('change', e => {
+  const id = e.target.id; if (!A) return;
+  if (id === 'aFile') addFiles();
+  else if (id === 'aOwn') { A.own = e.target.checked; addRender(); }
+  else if (id === 'aDate') addDate(e.target.value, 'user');
+});
+$('#ov').addEventListener('input', e => {
+  if (!A) return;
+  if (e.target.id === 'aNote') A.noteDirty = true;
+  else if (e.target.id === 'aDate') addDate(e.target.value, 'user');
+});
+async function saveDay(k, patch) {
+  const ref = db.doc('days/' + k), s = await ref.get();
+  if (s.exists) await ref.update(patch); else await ref.set({note: '', pick: '', pu: '', ...patch});
+}
+function noteSheet(k) {
+  sheet('Nota del día', `<div class="fg"><div class="fr"><label for="sNote">${esc(longD(pk(k)))}</label><textarea id="sNote" maxlength="600" placeholder="Algo de ese día que no queráis olvidar">${esc(noteOf(k))}</textarea></div></div>`, async st => {
+    const note = v('sNote');
+    if (note !== noteOf(k)) { st('Guardando…'); await qw(() => saveDay(k, {note})); }
+    if (hasPh(k)) setTimeout(() => daySheet(k), 380);
+  });
+}
+
+const WHO = ['Papá', 'Mamá'];
+function daySheet(k) {
+  if (!okDay(k)) return;
+  const d = pk(k);
+  sheet(k === key(today()) ? 'Fotos de hoy' : `${d.getDate()} de ${MES[d.getMonth()]}`, '<div id="dayBody"></div>', null, 'Listo');
+  curDay = k; whoEdit = false; renderDaySheet();
+}
+function renderDaySheet() {
+  const b = $('#dayBody'); if (!b || !curDay || $('#ov').hidden) return;
+  const k = curDay, ps = dayPh(k), c = chosen(k), t = tally(k), st = winState(k), mine = votes[me]?.d?.[k] || '', d = pk(k);
+  let h = `<p class="dsub">Día ${num(dayNum(d))} · ${esc(longD(d))}${ps.length ? ' · ' + plural(ps.length, 'foto', 'fotos') : ''}</p>`;
+  if (canVote && ps.length > 1 && labelOf(me) && !whoEdit) h += `<p class="dme">Votas como <b>${esc(labelOf(me))}</b> · <button type="button" class="lnk" data-who="1">Cambiar</button></p>`;
+  else if (canVote && ps.length > 1) h += `<div class="who"><p>¿Quién eres? Así se verá qué foto ha votado cada uno.</p><div class="chips">${WHO.map(w => `<button type="button" class="pill" data-label="${esc(w)}">${esc(w)}</button>`).join('')}</div><div class="whoo" id="whoOther" hidden><input id="sLabel" maxlength="40" placeholder="Tu nombre" autocomplete="off"><button type="button" class="pill" id="labelSave">Guardar</button></div></div>`;
+  if (ps.length > 1) {
+    const pu = days[k]?.pu, pl = pu ? labelOf(pu) : '';
+    h += `<p class="dhint">${st === 'pick' ? `La foto del día está elegida${pl ? ' por ' + esc(pl) : ''}. Las demás se guardan como otras fotos de ese día.` : st === 'tie' ? `Hay empate. Por ahora gana la primera que se subió${edit ? '; desempatad con un corazón o tocad «Elegir».' : '.'}` : canVote ? 'Dad un corazón a la que más os guste. La más votada será la foto del día y las demás se guardan también.' : 'Cada corazón es un voto de la familia. La más votada es la foto del día y las demás se guardan también.'}</p>`;
+  }
+  h += ps.length ? `<div class="vlist">${ps.map(p => voteCard(k, p, c, t, mine, ps.length)).join('')}</div>` : `<div class="card empty"><h3>No hay fotos de este día</h3></div>`;
+  if (edit) h += `<div class="vfoot">${ps.length < MAXDAY ? `<button type="button" class="btn full" data-add="${k}">${ico('plus', 's')}Añadir ${ps.length ? 'otra foto' : 'una foto'}</button>` : `<p class="dme" style="margin:0 4px">Ya hay ${MAXDAY} fotos, el máximo por día. Para añadir otra, quitad una.</p>`}<button type="button" class="row" data-note="${k}"><span class="ic" style="background:var(--orange)">${ico('pen')}</span><span class="tx">Nota del día<small>${esc(noteOf(k)) || 'Algo que no queráis olvidar'}</small></span><span class="tr">${ico('r')}</span></button></div>`;
+  const li = $('#sLabel'), keep = li && !$('#whoOther').hidden ? {v: li.value, f: document.activeElement === li, c: li.selectionStart} : null;
+  if (b._h === h) return; b._h = h; b.innerHTML = h;
+  const w = $('#whoOther'), i = $('#sLabel');
+  if (keep && w && i) { w.hidden = false; i.value = keep.v; if (keep.f) { i.focus(); try { i.setSelectionRange(keep.c, keep.c); } catch {} } }
+}
+function voteCard(k, p, c, t, mine, n) {
+  const vs = t[p.id] || [], win = n > 1 && c && c.id === p.id, my = mine === p.id, picked = days[k]?.pick === p.id;
+  const names = vs.map(labelOf), who = names.every(Boolean) && names.length ? names.join(', ') : vs.length ? plural(vs.length, 'voto', 'votos') : n > 1 ? 'Sin votos todavía' : 'La única foto de este día';
+  const canRm = edit && (isOwner || (p.u && p.u === me));
+  return `<article class="vc${win ? ' win' : ''}"><div class="vimg" style="background-image:url('${okThumb(p.thumb) ? p.thumb : ''}')"><img loading="lazy" src="${blob(p.photo)}" alt="">${win ? `<span class="vwin">${ico('star', 's')}Foto del día</span>` : ''}</div>
+    <div class="vrow">${n > 1 ? (canVote ? `<button type="button" class="heart${my ? ' on' : ''}" data-vote="${esc(p.id)}" aria-pressed="${my}" aria-label="${my ? 'Quitar mi voto' : 'Votar esta foto'}">${ico('heart')}<b>${vs.length}</b></button>` : `<span class="heart ro">${ico('heart')}<b>${vs.length}</b></span>`) : ''}<span class="vwho">${esc(who)}</span>${edit && n > 1 ? `<button type="button" class="vpick" data-pick="${esc(p.id)}" aria-pressed="${picked}">${picked ? 'Elegida' : 'Elegir'}</button>` : ''}${canRm ? `<button type="button" class="vrm" data-rm="${esc(p.id)}" aria-label="Quitar esta foto">${ico('trash')}</button>` : ''}</div></article>`;
+}
+async function vote(k, pid) {
+  if (!canVote || !me || !okDay(k)) return;
+  const cur = votes[me]?.d?.[k] || '', val = cur === pid ? '' : pid;
+  votes = {...votes, [me]: {...(votes[me] || {}), d: {...(votes[me]?.d || {}), [k]: val}}};
+  renderDaySheet(); renderToday();
+  try { await qw(() => saveVotes({d: {[k]: val}})); }
+  catch { toast('No se pudo guardar el voto. Comprueba la conexión.'); }
+}
+async function saveVotes(patch) {
+  const ref = db.doc('votes/' + me);
+  if (votesSrv.has(me)) {
+    try { await ref.update(patch); return; }
+    catch (e) { if (e?.code !== 'invalid_argument' && e?.code !== 'not_found') throw e; }
+  }
+  const c = votes[me] || {};
+  await ref.set({label: String(patch.label ?? c.label ?? '').slice(0, 40), d: {...(c.d || {}), ...(patch.d || {})}});
+  votesSrv.add(me);
+}
+async function setLabel(l) {
+  l = String(l || '').trim().slice(0, 40); if (!l || !me || !canVote) return;
+  votes = {...votes, [me]: {...(votes[me] || {}), label: l}}; whoEdit = false;
+  renderDaySheet();
+  try { await qw(() => saveVotes({label: l})); }
+  catch { toast('No se pudo guardar tu nombre.'); }
+}
+async function pickPh(k, pid) {
+  if (!edit || !okDay(k)) return;
+  const val = days[k]?.pick === pid ? '' : pid;
+  days = {...days, [k]: {...(days[k] || {}), pick: val, pu: me}};
+  renderDaySheet(); renderToday(); renderDays();
+  try { await qw(() => saveDay(k, {pick: val, pu: me})); }
+  catch { toast('No se pudo guardar. Inténtalo otra vez.'); }
+}
+function rmSheet(k, pid) {
+  const p = P.get(pid); if (!p) return;
+  sheet('Quitar foto', `<div class="card" style="padding:18px;text-align:center"><img src="${blob(p.photo)}" alt="" style="width:120px;height:150px;object-fit:cover;border-radius:12px;margin:0 auto 12px;display:block"><h3 style="margin-bottom:6px">¿Quitar esta foto?</h3><p class="sec">Se borrará para todos y dejará espacio libre. No se puede deshacer.</p></div>`, async st => {
+    st('Quitando…');
+    await db.doc('photos/' + pid).delete();
+    if (days[k]?.pick === pid) { try { await qw(() => saveDay(k, {pick: ''})); } catch {} }
+    if (assets) assets.delete(p.photo).then(refreshUsage, () => {});
+    if (dayPh(k).some(x => x.id !== pid)) setTimeout(() => daySheet(k), 380);
+  }, 'Quitar');
+  $('#sbtn').style.color = 'var(--red)';
+}
+
+function msgSheet() {
+  sheet('Nuevo mensaje', `
+    <div class="fg"><div class="fr"><label for="sFrom">De parte de</label><input id="sFrom" list="who" placeholder="Abuelo Ramón"><datalist id="who"><option>Papá</option><option>Mamá</option><option>Abuelo Ramón</option><option>Abuela Loli</option></datalist></div>
+    <div class="fr"><label for="sPara">Se abre</label><select id="sPara">${PARA.map(p => `<option value="${p[0]}"${p[0] === '18' ? ' selected' : ''}>${p[0] === '0' ? 'Ya' : /^\d+$/.test(p[0]) ? 'A los ' + p[1] : p[1]}</option>`).join('')}</select></div>
+    <div class="fr"><label for="sTitle">Título</label><input id="sTitle" maxlength="120" placeholder="Para tus 18 años"></div></div>
+    <p class="fhint">Quedará sellado hasta esa edad.</p>
+    ${pick('video/*,audio/*,image/*,.m4a,.mov', 'Adjuntar vídeo, audio o foto', 'video')}
+    <img class="prev" id="sPrev" alt="" hidden>
+    <p class="fhint">Hasta 20 MB. Notas de voz del iPhone (M4A) y vídeos MP4 o MOV.</p>
+    <div class="fg"><div class="fr"><label for="sText">Carta</label><textarea id="sText" maxlength="20000" style="min-height:180px" placeholder="Querido Gustavo:"></textarea></div></div>`,
+  async st => {
+    const f = file(), text = v('sText');
+    if (!f && !text) throw new Error('Escribe una carta o adjunta un archivo.');
+    const up = f ? await upload(f, st) : null;
+    st('Guardando…');
+    await db.collection('messages').add({from: v('sFrom'), para: v('sPara'), title: v('sTitle'), text, asset: up?.id || '', kind: up ? up.kind : 'carta', at: Date.now()});
+  });
+}
+
+function firstSheet(title = '') {
+  sheet('Nuevo momento', `
+    <div class="fg"><div class="fr"><label for="sTitle">Qué ha pasado</label><input id="sTitle" list="pre" maxlength="120" value="${esc(title)}" placeholder="Primera sonrisa"><datalist id="pre">${PRESETS.map(p => `<option>${esc(p)}</option>`).join('')}</datalist></div>
+    <div class="fr"><label for="sDate">Cuándo</label><input type="date" id="sDate" value="${key(today())}" min="2026-12-02" max="${key(today())}"></div>
+    <div class="fr"><label for="sNote">Cómo fue</label><textarea id="sNote" maxlength="4000"></textarea></div></div>
+    <p class="fhint"></p>
+    ${pick('image/*,video/*,.mov', 'Añadir foto o vídeo')}
+    <img class="prev" id="sPrev" alt="" hidden>`,
+  async st => {
+    if (!v('sTitle')) throw new Error('Escribe qué ha pasado.');
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(v('sDate'))) throw new Error('Elige la fecha.');
+    const f = file(), up = f ? await upload(f, st) : null;
+    st('Guardando…');
+    await db.collection('firsts').add({title: v('sTitle'), date: v('sDate'), note: v('sNote'), asset: up?.id || '', kind: up?.kind || '', at: Date.now()});
+  });
+}
+
+function cartaSheet() {
+  sheet('Carta astral', `
+    <div class="fg"><div class="fr"><label for="sPlace">Lugar de nacimiento</label><input id="sPlace" maxlength="120" value="${esc(cfg.place || '')}" placeholder="Ciudad, provincia"></div></div>
+    <p class="fhint"></p>
+    ${pick('application/pdf,image/*', cfg.carta?.asset ? 'Cambiar el archivo de la carta' : 'Adjuntar la carta (PDF o imagen)', 'doc')}
+    <p class="fhint">${cfg.carta?.asset ? 'Si no eliges otro, se mantiene el actual.' : 'Opcional.'}</p>
+    <div class="fg"><div class="fr"><label for="sText">Texto de la carta</label><textarea id="sText" style="min-height:240px" maxlength="60000" placeholder="Pega aquí la interpretación">${esc(cfg.cartaText || '')}</textarea></div></div>`,
+  async st => {
+    const f = file(), up = f ? await upload(f, st) : null;
+    st('Guardando…');
+    const next = {...cfg, place: v('sPlace'), cartaText: v('sText')};
+    if (up) next.carta = {asset: up.id, kind: up.kind === 'pdf' ? 'pdf' : 'img'};
+    await db.doc('config/main').set(next);
+  });
+}
+
+function confirmDel(path) {
+  sheet('Borrar', `<div class="card" style="padding:18px;text-align:center"><h3 style="margin-bottom:6px">¿Borrar este recuerdo?</h3><p class="sec">Se quitará para todos y no se puede deshacer.</p></div>`, async () => { await db.doc(path).delete(); }, 'Borrar');
+  $('#sbtn').style.color = 'var(--red)';
+}
+
+const NEWS = [
+  ['moon', 'var(--indigo)', 'La luna y el cielo', 'Tocad la luna de la portada: la imagen real de la NASA de la luna y el cielo de estrellas de esa noche.'],
+  ['star', 'var(--orange)', 'Sagitario y su día', 'En Carta astral: el signo, los hombres Sagitario, famosos, quién nació un 2 de diciembre y lo que pasó en el mundo ese día.'],
+  ['cal', 'var(--orange)', 'Fotos de otros días', 'Al añadir fotos, elegid arriba de qué día son: hoy, ayer, anteayer u otro. Las de la cámara se ponen solas en su día.'],
+  ['heart', 'var(--pink)', 'Cinco fotos, una favorita', 'Hasta cinco fotos por día, también las que os mande la familia. Votad con un corazón: la más votada es la favorita.'],
+  ['col', 'var(--tint)', 'El día en un cuadro', 'Al abrir un día con varias fotos, la favorita sale en el centro y las demás en las cuatro esquinas.'],
+  ['moon', 'var(--indigo)', 'La noche en que nació', 'La portada es el cielo del 2 de diciembre: estrellas, la luna en cuarto menguante y Sagitario.'],
+  ['rings', 'var(--green)', 'Anillos de constancia', 'Hoy, este mes y este año. Se van cerrando con la foto de cada día.'],
+  ['play', 'var(--orange)', 'La película de su vida', 'Todas sus fotos seguidas, con fundidos, música y tres velocidades. También una por cada año.'],
+  ['grid', 'var(--tint)', 'Su vida por años', 'Un mosaico con los 365 días, cómo ha cambiado del primer al último día y una foto por mes.']
+];
+function whatsNew() {
+  sheet('Novedades', `<div class="wn"><svg aria-hidden="true"><use href="#appicon"/></svg><h1>Novedades</h1><p class="sec">${VERSION}</p><div class="wnl">${NEWS.map(([i, c, t, d]) => `<div class="wnr"><span style="color:${c}">${ico(i)}</span><span><b>${t}</b><small>${d}</small></span></div>`).join('')}</div><button type="button" class="btn full" data-close>Continuar</button></div>`, null, '', {bare: true});
+}
+
+/* ---------- visor de fotos ---------- */
+let lbK = null, lbId = null;
+function lbShow(k, id) {
+  const ps = dayPh(k); if (!ps.length) return;
+  const c = chosen(k), p = ps.find(x => x.id === id) || c, col = !id && ps.length > 1;
+  lbK = k; lbId = col ? null : p.id; const d = pk(k), ks = allKeys(), i = ks.indexOf(k);
+  if (col) {
+    const others = ps.filter(x => x.id !== c.id).slice(0, 4);
+    $('#lbPic').innerHTML = `<div class="col"><div class="bg k${others.length}">${others.map(x => `<button data-lbp="${esc(x.id)}" style="background-image:url('${thumbP(x)}')" aria-label="Ver esta foto"><img src="${blob(x.photo)}" alt=""></button>`).join('')}</div><button class="fav" data-lbp="${esc(c.id)}" style="background-image:url('${thumbP(c)}')" aria-label="Ver la favorita"><img src="${blob(c.photo)}" alt="Gustavo el ${esc(longD(d))}"><i>${ico('heart', 's')}</i></button></div>`;
+  } else $('#lbPic').innerHTML = `<img src="${blob(p.photo)}" alt="Gustavo el ${esc(longD(d))}">`;
+  $('#lbCap').innerHTML = `${esc(longD(d))}<small>Día ${num(dayNum(d))} · ${esc(age(d))}</small>`;
+  $('#lbNt').textContent = [col ? `${ps.length} fotos · en el centro, la favorita` : '', noteOf(k)].filter(Boolean).join(' · ');
+  $('#lbS').innerHTML = ps.length > 1 && !col ? `<button data-lbc="1" aria-label="Ver todas juntas">${ico('col')}</button>` + ps.map((x, j) => `<button data-lbp="${esc(x.id)}" aria-label="Foto ${j + 1} de ${ps.length}${x.id === c.id ? ', la foto del día' : ''}"${x.id === p.id ? ' aria-current="true"' : ''} style="background-image:url('${thumbP(x)}')">${x.id === c.id ? ico('heart', 's') : ''}</button>`).join('') : '';
+  $('#lbS').hidden = ps.length < 2 || col;
+  $('#lbE').hidden = !(edit || ps.length > 1);
+  $('#lbP').disabled = i <= 0; $('#lbN').disabled = i >= ks.length - 1; $('#lbPl').disabled = ks.length < 2;
+  if (ks[i + 1]) new Image().src = blob(phOf(ks[i + 1]));
+  $('#lb').hidden = false; document.body.style.overflow = 'hidden';
+}
+function step(dir) { const ks = allKeys(), i = ks.indexOf(lbK) + dir; if (i >= 0 && i < ks.length) { lbShow(ks[i]); return true; } return false; }
+function closeLb() { $('#lb').hidden = true; $('#lbPic').innerHTML = ''; document.body.style.overflow = ''; }
+function playFrom(k) { const ks = allKeys(); closeLb(); film(ks, 'Su vida', Math.max(0, ks.indexOf(k))); }
+$('#lbX').onclick = closeLb;
+$('#lbP').onclick = () => step(-1);
+$('#lbN').onclick = () => step(1);
+$('#lbPl').onclick = () => playFrom(lbK);
+$('#lbE').onclick = () => { const k = lbK; closeLb(); daySheet(k); };
+$('#lbS').addEventListener('click', e => { const b = e.target.closest('[data-lbp],[data-lbc]'); if (b) lbShow(lbK, b.dataset.lbp); });
+$('#lbPic').addEventListener('click', e => { const b = e.target.closest('[data-lbp]'); if (b) lbShow(lbK, b.dataset.lbp); });
+let tx0 = null;
+$('#lb').addEventListener('touchstart', e => { tx0 = e.touches[0].clientX; }, {passive: true});
+$('#lb').addEventListener('touchend', e => { if (tx0 === null) return; const dx = e.changedTouches[0].clientX - tx0; tx0 = null; if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1); });
+
+/* ---------- película ---------- */
+const F = {keys: [], i: 0, t: null, on: false, ms: 500, layer: 0};
+const fPlBtn = () => { $('#fPl').innerHTML = ico(F.on ? 'pause' : 'play'); $('#fPl').setAttribute('aria-label', F.on ? 'Pausa' : 'Reproducir'); };
+function setSpeed(ms) { F.ms = ms; const fm = $('#film'); fm.style.setProperty('--fd', Math.min(ms * .55, 420) + 'ms'); fm.style.setProperty('--kd', (ms + 400) + 'ms'); $$('#fSp button').forEach(b => b.setAttribute('aria-pressed', Number(b.dataset.ms) === ms)); }
+async function frame(i) {
+  F.i = i; const k = F.keys[i], url = blob(phOf(k)), L = $$('#fStage img'), nx = L[1 - F.layer];
+  if (!url) return;
+  nx.src = url;
+  try { await Promise.race([nx.decode(), new Promise(r => setTimeout(r, 1500))]); } catch {}
+  nx.classList.remove('kb'); void nx.offsetWidth; nx.classList.add('kb');
+  nx.style.opacity = 1; L[F.layer].style.opacity = 0; F.layer = 1 - F.layer;
+  $('#fBg').style.backgroundImage = `url("${thumbOf(k)}")`;
+  const d = pk(k);
+  $('#fDay').textContent = `Día ${num(dayNum(d))}`;
+  $('#fDate').textContent = `${longD(d)} · ${age(d)}`;
+  $('#fRange').value = i;
+  $('#fCount').textContent = `${num(i + 1)} de ${num(F.keys.length)}`;
+  for (let j = 1; j <= 3; j++) { const n = F.keys[i + j]; if (n) new Image().src = blob(phOf(n)); }
+}
+function fTick() { clearTimeout(F.t); if (!F.on) return; if (F.i >= F.keys.length - 1) { fEnd(); return; } F.t = setTimeout(async () => { if (!F.on) return; await frame(F.i + 1); fTick(); }, F.ms); }
+function fPlay() { if (F.i >= F.keys.length - 1) frame(0); $('#fEnd').hidden = true; F.on = true; fPlBtn(); fTick(); const a = $('#fAud'); if (a.src) a.play().catch(() => {}); }
+function fPause() { F.on = false; clearTimeout(F.t); fPlBtn(); $('#fAud').pause(); }
+function fEnd() { fPause(); $('#fEndS').textContent = `${plural(F.keys.length, 'día', 'días')} de su vida`; $('#fEnd').hidden = false; }
+function film(keys, title, start = 0) {
+  if (!keys.length) return;
+  F.keys = keys; F.layer = 0; $$('#fStage img').forEach(im => { im.style.opacity = 0; im.removeAttribute('src'); });
+  $('#fT').textContent = title; $('#fRange').max = keys.length - 1; $('#fEnd').hidden = true;
+  $('#fIntroS').textContent = `${title} · ${plural(keys.length, 'día', 'días')}`;
+  const intro = $('#fIntro'); intro.classList.remove('gone'); intro.hidden = start > 0;
+  $('#film').hidden = false; document.body.style.overflow = 'hidden';
+  setSpeed(F.ms); fPause(); frame(start);
+  F.on = true; fPlBtn();
+  F.t = setTimeout(() => { intro.classList.add('gone'); fTick(); }, start > 0 ? 300 : 1700);
+}
+function closeFilm() { fPause(); $('#film').hidden = true; document.body.style.overflow = ''; }
+$('#fX').onclick = closeFilm;
+$('#fPl').onclick = () => { $('#fIntro').classList.add('gone'); F.on ? fPause() : fPlay(); };
+$('#fAgain').onclick = () => { frame(0).then(fPlay); };
+$('#fRange').addEventListener('input', e => { fPause(); $('#fIntro').classList.add('gone'); $('#fEnd').hidden = true; frame(Number(e.target.value)); });
+$('#fSp').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setSpeed(Number(b.dataset.ms)); });
+$('#fMus').onclick = () => { const a = $('#fAud'); if (a.src) { a.pause(); URL.revokeObjectURL(a.src); a.removeAttribute('src'); a.load(); $('#fMus').setAttribute('aria-pressed', 'false'); } else $('#fMusIn').click(); };
+$('#fMusIn').addEventListener('change', e => { const f = e.target.files[0]; if (!f) return; const a = $('#fAud'); a.src = URL.createObjectURL(f); $('#fMus').setAttribute('aria-pressed', 'true'); if (F.on) a.play().catch(() => {}); e.target.value = ''; });
+document.addEventListener('keydown', e => {
+  if (!$('#film').hidden) { if (e.key === 'Escape') closeFilm(); if (e.key === ' ') { e.preventDefault(); F.on ? fPause() : fPlay(); } return; }
+  if (!$('#lb').hidden) { if (e.key === 'Escape') closeLb(); if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); }
+  else if (!$('#ov').hidden && e.key === 'Escape') closeSheet();
+});
+
+/* ---------- toques ---------- */
+const upToday = () => addSheet(key(today()));
+const playAll = () => film(allKeys(), 'Su vida');
+document.addEventListener('click', e => {
+  const t = e.target.closest('button,[data-k]'); if (!t || t.closest('.lb,.film')) return;
+  if (t.dataset.film) { const n = Number(t.dataset.film); film(keysOfYear(n), `Año ${n}`); return; }
+  if (t.dataset.mode) { mode = t.dataset.mode; renderDays(); return; }
+  if (t.dataset.y) { yr = Number(t.dataset.y); renderMonths(); return; }
+  if (t.dataset.del) { const p = t.dataset.del; closeSheet(); confirmDel(p); return; }
+  if (t.dataset.day) { daySheet(t.dataset.day); return; }
+  if (t.dataset.add) { addSheet(t.dataset.add); return; }
+  if (t.dataset.dset) { addDate(t.dataset.dset, 'user'); return; }
+  if (t.dataset.sg) { if (t.dataset.sg === 'luna') moonSheet(); else { const [ti, f] = SG_INFO[t.dataset.sg]; sheet(ti, f(), null, 'Listo'); } return; }
+  if (t.dataset.mm) { moonMode = t.dataset.mm; moonSheet(); return; }
+  if (t.dataset.vote) { vote(curDay, t.dataset.vote); return; }
+  if (t.dataset.pick) { pickPh(curDay, t.dataset.pick); return; }
+  if (t.dataset.rm) { rmSheet(curDay, t.dataset.rm); return; }
+  if (t.dataset.note) { noteSheet(t.dataset.note); return; }
+  if (t.dataset.who) { whoEdit = true; renderDaySheet(); return; }
+  if (t.dataset.label !== undefined) { if (t.dataset.label) setLabel(t.dataset.label); else { const w = $('#whoOther'); if (w) { w.hidden = false; $('#sLabel')?.focus(); } } return; }
+  if (t.id === 'labelSave') { setLabel(v('sLabel')); return; }
+  if (t.dataset.msg) { openMsg(t.dataset.msg); return; }
+  if (t.dataset.act === 'msg') { msgSheet(); return; }
+  if (t.dataset.act === 'carta') { cartaSheet(); return; }
+  if (t.dataset.act === 'new') { whatsNew(); return; }
+  if (t.dataset.act === 'login') { window.app.signIn().catch(() => toast('No se pudo entrar. Inténtalo otra vez.')); return; }
+  if (t.dataset.act === 'logout') { window.app.signOut(); return; }
+  if (t.dataset.act === 'share') { const u = location.origin + location.pathname + '?a=' + window.app.album(); if (navigator.share) navigator.share({title: 'Los días de Gustavo', text: 'Las fotos de Gustavo, día a día', url: u}).catch(() => {}); else navigator.clipboard?.writeText(u).then(() => toast('Enlace copiado')); return; }
+  if (t.dataset.act === 'all') { mode = 'todas'; if (location.hash === '#dias') renderDays(); else location.hash = 'dias'; renderDays(); return; }
+  if (t.dataset.first) { if (edit) firstSheet(t.dataset.first); return; }
+  if (t.classList.contains('upT')) { upToday(); return; }
+  if (t.id === 'wFilm') { if (allKeys().length > 1) playAll(); else if (edit && loaded) upToday(); else location.hash = 'dias'; return; }
+  if (t.dataset.k) { const k = t.dataset.k; if (hasPh(k)) lbShow(k); else if (edit && k <= key(today())) addSheet(k); }
+});
+$('#play2').onclick = playAll;
+$('#newMsg').onclick = msgSheet;
+$('#newFirst').onclick = () => firstSheet();
+$('#editCarta').onclick = cartaSheet;
+
+/* ---------- arranque ---------- */
+$('#hMoon').innerHTML = moonSVG('h');
+$('#hConst').innerHTML = constSVG(true);
+$('#wheel').innerHTML = wheelSVG();
+fPlBtn();
+show(); renderAll();
+try { if (localStorage.getItem('gustavo-novedades-v64') !== '1') { localStorage.setItem('gustavo-novedades-v64', '1'); setTimeout(() => { if ($('#ov').hidden && $('#lb').hidden && $('#film').hidden) whatsNew(); }, 1400); } } catch {}
+
+/* ---------- datos ---------- */
+const setStatus = t => { $('#status').textContent = t; };
+(async () => {
+  if (!window.claude?.use || !window.app?.configured) { loaded = true; setStatus('La app aún no está conectada a Firebase.'); renderAll(); return; }
+  if (!window.app.album()) { loaded = true; setStatus('Abre el enlace que os han mandado para ver los recuerdos.'); renderAll(); return; }
+  const to = setTimeout(() => { if (!loaded) { loaded = true; setStatus('No se pueden cargar los recuerdos ahora mismo. Comprueba la conexión.'); renderAll(); } }, 10000);
+  try { [db, assets, user] = await Promise.all([claude.use('db'), claude.use('assets'), claude.use('user')]); } catch { db = null; }
+  edit = !!assets && !!db;
+  if (!db) { clearTimeout(to); loaded = true; setStatus('No se pueden cargar los recuerdos ahora mismo.'); renderAll(); return; }
+  if (user) {
+    try { me = String((await user.id()) || ''); } catch {}
+    try { isOwner = !!(await user.isOwner()); } catch {}
+    let cw = null; try { cw = await user.can('data.write'); } catch {}
+    canVote = !!me && (edit || cw === true);
+  }
+  const fail = () => setStatus('Se ha perdido la conexión. Recarga la página.');
+  const cur = yearOf(today()); let pend = cur + 1;
+  for (let n = 1; n <= cur + 1; n++) {
+    const [a, b] = yRange(n); let first = true;
+    db.collection('photos').where('day', '>=', key(a)).where('day', '<=', key(b)).onSnapshot(s => {
+      photoSets[n] = s.docs.map(d => ({...d.data(), id: d.id}));
+      if (first && !s.metadata.fromCache) { first = false; if (--pend <= 0) { loaded = true; clearTimeout(to); setStatus(''); } }
+      rebuild(); renderToday(); renderDays(); renderDaySheet();
+    }, fail);
+  }
+  db.collection('days').onSnapshot(s => { const o = {}; s.docs.forEach(d => { o[d.id] = d.data(); }); days = o; renderToday(); renderDays(); renderDaySheet(); }, fail);
+  db.collection('votes').onSnapshot(s => { const o = {}, ids = new Set(); s.docs.forEach(d => { o[d.id] = d.data(); ids.add(d.id); }); votes = o; if (votesSrv.has(me)) ids.add(me); votesSrv = ids; renderToday(); renderDays(); renderDaySheet(); }, fail);
+  db.collection('messages').onSnapshot(s => { msgs = s.docs.map(d => ({...d.data(), id: d.id})).sort((a, b) => (a.at || 0) - (b.at || 0)); renderMsgs(); renderToday(); }, fail);
+  db.collection('firsts').onSnapshot(s => { firsts = s.docs.map(d => ({...d.data(), id: d.id})); renderFirsts(); renderToday(); }, fail);
+  db.doc('config/main').onSnapshot(s => { cfg = s.exists ? {...s.data()} : {}; renderCarta(); renderToday(); }, fail);
+  renderAll();
+  refreshUsage();
+})();
+function refreshUsage() {
+  if (assets) assets.list().then(r => { const u = r.usage; if (!u?.maxBytes) return; usage = u; $$('.usageT').forEach(x => x.textContent = `${num(Math.round(u.bytes/1048576))} MB de ${(u.maxBytes/1073741824).toLocaleString('es-ES', {maximumFractionDigits: 1})} GB usados`); $$('.usageB').forEach(x => x.style.width = Math.max(1, Math.round(u.bytes / u.maxBytes * 100)) + '%'); $$('.usage').forEach(x => x.hidden = false); renderInfo(); }).catch(() => {});
+}
+}
+</script>
+<script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
+</body>
+</html>

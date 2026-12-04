@@ -368,6 +368,8 @@ svg.rg{width:clamp(112px,30vw,132px);height:auto;flex:none}
 .lb .bar2 button{color:#0a84ff;min-width:52px;min-height:48px;display:grid;place-items:center}
 .lb .bar2 button:disabled{color:#3a3a3c}
 .lb .bar2 svg{width:26px;height:26px}
+.lb .bar2 #lbE.txt{display:inline-flex;gap:6px;padding:0 16px;border-radius:999px;background:rgba(10,132,255,.18);font-weight:600;font-size:16px}
+.lb .bar2 #lbE.txt svg{width:20px;height:20px}
 /* film */
 .film{position:fixed;inset:0;z-index:60;background:#000;color:#fff;overflow:hidden;--fd:.35s;--kd:1s}
 .fbg{position:absolute;inset:-60px;background:center/cover;filter:blur(40px) brightness(.45) saturate(1.3)}
@@ -416,7 +418,7 @@ svg.rg{width:clamp(112px,30vw,132px);height:auto;flex:none}
 .vlist{display:grid;gap:16px}
 .vc{background:var(--card);border-radius:20px;overflow:hidden;box-shadow:var(--sh)}
 .vc.win{box-shadow:0 0 0 3px var(--pink),0 8px 24px rgba(0,0,0,.1)}
-.vimg{position:relative;aspect-ratio:4/5;max-height:62vh;width:100%;background:var(--fill) center/cover}
+.vimg{position:relative;aspect-ratio:1/1;max-height:52vh;width:100%;background:var(--fill) center/cover}
 .vimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .vby,.vwin{position:absolute;z-index:1;top:12px;padding:6px 12px;border-radius:999px;font-size:14px;font-weight:600;color:#fff;background:rgba(0,0,0,.34);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
 .vby{left:12px;max-width:calc(100% - 24px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -438,6 +440,48 @@ svg.rg{width:clamp(112px,30vw,132px);height:auto;flex:none}
 .mvp{display:flex;gap:14px;align-items:center;padding:14px;margin-bottom:14px}
 .mvp img{width:76px;height:96px;object-fit:cover;border-radius:12px;flex:none}
 .vfoot{display:grid;gap:12px;margin-top:18px}
+.dnav{display:flex;align-items:center;gap:8px;margin:-4px 0 14px}
+.dnb{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--fill);color:var(--tint);flex:none}
+.dnb:disabled{opacity:.3}
+.dnb svg{width:22px;height:22px}
+.dnt{flex:1;text-align:center;display:grid;gap:2px;line-height:1.2}
+.dnt b{font:700 22px/1.15 var(--rnd)}
+.dnt small{color:var(--sec);font-size:14px}
+.slots{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:6px}
+.slot{aspect-ratio:1/1;border-radius:12px;background:var(--fill) center/cover no-repeat;position:relative;overflow:hidden}
+.slot.add{background:transparent;border:2px dashed color-mix(in srgb,var(--tint) 55%,transparent);color:var(--tint);display:grid;place-items:center}
+.slot.add svg{width:24px;height:24px}
+.slot.win::after{content:'';position:absolute;inset:0;border-radius:12px;box-shadow:inset 0 0 0 3px var(--pink)}
+.dcount{text-align:center;color:var(--sec);font-size:14px;margin:4px 0 16px}
+.vc.busy{opacity:.45;pointer-events:none}
+.vask{display:flex;align-items:center;gap:8px;padding:10px 10px 10px 14px;min-height:64px;background:color-mix(in srgb,var(--red) 10%,transparent)}
+.vask span{flex:1;font-size:15px;line-height:1.3}
+.vask button{min-height:42px;padding:8px 14px;border-radius:999px;font-size:15px;font-weight:600;flex:none;background:var(--fill);color:var(--ink)}
+.vask .vyes{background:var(--red);color:#fff}
+.vmvp{padding:4px 12px 14px;border-top:1px solid var(--sep)}
+.vmvp p{font-size:15px;font-weight:600;margin:10px 2px 10px}
+.vmvc{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.vmvc button{flex:none;min-width:74px;padding:8px 10px;border-radius:14px;background:var(--fill);color:var(--ink);display:grid;gap:2px;text-align:center;scroll-snap-align:start}
+.vmvc button b{font-size:16px}
+.vmvc button small{font-size:12px;color:var(--sec)}
+.vmvc button:disabled{opacity:.4}
+.vmvp .vno{margin-top:4px;min-height:40px;padding:6px 14px;border-radius:999px;color:var(--tint);font-weight:600;font-size:15px}
+.dswipe{text-align:center;color:var(--sec);font-size:13px;margin:18px 0 0}
+.dstrip{position:sticky;bottom:calc(-28px - env(safe-area-inset-bottom,0px));margin:16px -16px calc(-28px - env(safe-area-inset-bottom,0px));padding:10px 12px calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;overflow-x:auto;background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-top:1px solid var(--sep);z-index:2;scrollbar-width:none}
+.dstrip::-webkit-scrollbar{display:none}
+.dstrip button{flex:none;min-width:66px;padding:7px 8px 8px;border-radius:14px;display:grid;gap:3px;justify-items:center;color:var(--ink);background:var(--card)}
+.dstrip button b{font-size:15px;line-height:1.1}
+.dstrip button small{font-size:11px;color:var(--sec)}
+.dstrip button[aria-current=true]{background:var(--tint);color:#fff}
+.dstrip button[aria-current=true] small{color:rgba(255,255,255,.85)}
+.dstrip i{display:flex;gap:2px}
+.dstrip u{width:6px;height:6px;border-radius:50%;background:color-mix(in srgb,currentColor 22%,transparent)}
+.dstrip u.f{background:currentColor}
+#dayBody{transition:transform .2s ease,opacity .2s ease}
+#dayBody.sl{animation:dsl .3s cubic-bezier(.2,.8,.2,1)}
+#dayBody.sr{animation:dsr .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes dsl{from{transform:translateX(48px);opacity:0}}
+@keyframes dsr{from{transform:translateX(-48px);opacity:0}}
 .vfoot .row{background:var(--card);border-radius:14px}
 .who{background:var(--card);border-radius:16px;padding:14px;margin-bottom:14px}
 .who p{font-size:15px;margin:0 2px 10px}
@@ -753,7 +797,7 @@ svg.rg{width:clamp(112px,30vw,132px);height:auto;flex:none}
 {
 const BD = new Date(2026, 11, 2);
 const BIRTH_UTC = Date.UTC(2026, 11, 2, 19, 54);
-const VERSION = 'Versión 6.7 · 4 dic 2026';
+const VERSION = 'Versión 6.8 · 4 dic 2026';
 const MAXDAY = 5;
 const MES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const DIA = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
@@ -926,7 +970,7 @@ function tbar(k) {
 }
 function tact(k, n) {
   if (!edit) return '';
-  return `<div class="tact">${n < MAXDAY ? `<button type="button" class="add" data-add="${k}">${ico('plus', 's')}Añadir fotos</button>` : ''}<button type="button" data-day="${k}">${ico('cal', 's')}Cambiar día o borrar</button></div>`;
+  return `<div class="tact">${n < MAXDAY ? `<button type="button" class="add" data-add="${k}">${ico('plus', 's')}Añadir fotos</button>` : ''}<button type="button" data-day="${k}">${ico('cal', 's')}Mover o borrar</button></div>`;
 }
 function renderInfo() {
   const rows = [`<button class="row" data-act="new"><span class="ic" style="background:var(--tint)">${ico('spark')}</span><span class="tx">Novedades<small>Lo nuevo de esta versión</small></span><span class="tr">${ico('r')}</span></button>`];
@@ -1288,7 +1332,9 @@ function sheet(title, html, save, ok = 'Guardar', opts = {}) {
   onSave = save || (async () => {});
   $('#ov').hidden = false; document.body.style.overflow = 'hidden';
 }
-const closeSheet = () => { $('#ov').hidden = true; onSave = null; curDay = null; document.body.style.overflow = ''; $$('#ovb video,#ovb audio').forEach(m => m.pause()); };
+let retDay = null;
+const fromDay = () => { retDay = curDay && $('#dayBody') ? curDay : null; curDay = null; };
+const closeSheet = () => { $('#ov').hidden = true; onSave = null; curDay = null; document.body.style.overflow = ''; $$('#ovb video,#ovb audio').forEach(m => m.pause()); const r = retDay; retDay = null; if (r) setTimeout(() => daySheet(r), 60); };
 $('#ov').addEventListener('click', e => { if (e.target.id === 'ov' || e.target.closest('[data-close]')) closeSheet(); });
 $('#sf').addEventListener('submit', async e => {
   e.preventDefault(); if (!onSave) return;
@@ -1372,6 +1418,7 @@ function prevThumb(f) {
 /* hoja «Añadir fotos»: primero el día, luego las fotos */
 let A = null;
 function addSheet(k) {
+  fromDay();
   const tk = key(today()), done = new Set();
   if (!inRange(k)) k = tk;
   A = {files: [], fd: new Map(), th: new Map(), scanP: null, explicit: k !== tk, auto: false, own: true, noteDirty: false, done};
@@ -1408,6 +1455,7 @@ function addSheet(k) {
     yr = yearOf(pk(ts.length ? ts[ts.length - 1] : d));
     refreshUsage();
     if (ts.length > 1) toast(`Fotos guardadas en ${ts.length} días: ${andJoin(ts.map(dShort))}`);
+    else if (retDay) { retDay = t0; toast(plural(done.size, 'foto guardada', 'fotos guardadas')); }
     else if (have0 + fs.length > 1 || done.size > 1) setTimeout(() => daySheet(t0), 420);
   });
   addRender();
@@ -1509,43 +1557,91 @@ async function saveDay(k, patch) {
   if (s.exists) await ref.update(patch); else await ref.set({note: '', pick: '', pu: '', ...patch});
 }
 function noteSheet(k) {
+  fromDay();
   sheet('Nota del día', `<div class="fg"><div class="fr"><label for="sNote">${esc(longD(pk(k)))}</label><textarea id="sNote" maxlength="600" placeholder="Algo de ese día que no queráis olvidar">${esc(noteOf(k))}</textarea></div></div>`, async st => {
     const note = v('sNote');
     if (note !== noteOf(k)) { st('Guardando…'); await qw(() => saveDay(k, {note})); }
-    if (hasPh(k)) setTimeout(() => daySheet(k), 380);
+    if (!retDay && hasPh(k)) setTimeout(() => daySheet(k), 380);
   });
 }
 
 const WHO = ['Papá', 'Mamá'];
-function daySheet(k) {
+let rmAsk = '', mvAsk = '', busyPh = '';
+const allDays = () => { const o = [], e = today(); for (let d = new Date(BD); d <= e; d.setDate(d.getDate() + 1)) o.push(key(d)); return o; };
+const dTitle = k => k === key(today()) ? 'Fotos de hoy' : (d => `${d.getDate()} de ${MES[d.getMonth()]}`)(pk(k));
+function daySheet(k, dir) {
   if (!okDay(k)) return;
-  const d = pk(k);
-  sheet(k === key(today()) ? 'Fotos de hoy' : `${d.getDate()} de ${MES[d.getMonth()]}`, '<div id="dayBody"></div>', null, 'Listo');
-  curDay = k; whoEdit = false; renderDaySheet();
+  const b0 = !$('#ov').hidden && $('#dayBody');
+  if (!b0) sheet(dTitle(k), '<div id="dayBody"></div><nav class="dstrip" id="dStrip" aria-label="Días"></nav>', null, 'Listo');
+  else $('#shT').textContent = dTitle(k);
+  curDay = k; whoEdit = false; rmAsk = mvAsk = '';
+  const b = $('#dayBody'); b._h = ''; b.style.transform = ''; b.style.opacity = '';
+  renderDaySheet();
+  if (b0) $('#ovb').scrollTop = 0;
+  if (dir) { b.classList.remove('sl', 'sr'); void b.offsetWidth; b.classList.add(dir > 0 ? 'sl' : 'sr'); }
+}
+const goDay = d => { if (!d || !curDay || d === curDay) return; daySheet(d, d > curDay ? 1 : -1); };
+function renderStrip() {
+  const s = $('#dStrip'); if (!s || !curDay) return;
+  const tk = key(today()), h = allDays().map(d => { const n = Math.min(dayPh(d).length, MAXDAY), x = pk(d); return `<button type="button" data-dgo="${d}" aria-current="${d === curDay}"><b>${x.getDate()} ${MES[x.getMonth()].slice(0, 3)}</b><small>${d === tk ? 'Hoy' : 'Día ' + num(dayNum(x))}</small><i>${Array.from({length: MAXDAY}, (_, j) => `<u${j < n ? ' class="f"' : ''}></u>`).join('')}</i></button>`; }).join('');
+  if (s._h !== h) { s._h = h; s.innerHTML = h; }
+  if (s._c !== curDay) { s._c = curDay; const c = s.querySelector('[aria-current=true]'); if (c) s.scrollLeft = c.offsetLeft - (s.clientWidth - c.offsetWidth) / 2; }
 }
 function renderDaySheet() {
   const b = $('#dayBody'); if (!b || !curDay || $('#ov').hidden) return;
   const k = curDay, ps = dayPh(k), c = chosen(k), t = tally(k), st = winState(k), mine = votes[me]?.d?.[k] || '', d = pk(k);
-  let h = `<p class="dsub">Día ${num(dayNum(d))} · ${esc(longD(d))}${ps.length ? ' · ' + plural(ps.length, 'foto', 'fotos') : ''}</p>`;
+  const ds = allDays(), i = ds.indexOf(k), prev = i > 0 ? ds[i - 1] : '', next = i >= 0 && i < ds.length - 1 ? ds[i + 1] : '', tk = key(today());
+  let h = `<div class="dnav"><button type="button" class="dnb" data-dgo="${prev}"${prev ? '' : ' disabled'} aria-label="Día anterior">${ico('l')}</button><div class="dnt"><b>${k === tk ? 'Hoy · ' : ''}Día ${num(dayNum(d))}</b><small>${cap(DIA[d.getDay()])}, ${esc(longD(d))}</small></div><button type="button" class="dnb" data-dgo="${next}"${next ? '' : ' disabled'} aria-label="Día siguiente">${ico('r')}</button></div>`;
+  if (edit || ps.length > 1) {
+    h += `<div class="slots">${ps.slice(0, MAXDAY).map((p, j) => `<button type="button" class="slot${ps.length > 1 && c && c.id === p.id ? ' win' : ''}" data-jump="${esc(p.id)}" style="background-image:url('${thumbP(p)}')" aria-label="Ver foto ${j + 1}"></button>`).join('')}${edit ? Array.from({length: Math.max(0, MAXDAY - ps.length)}, () => `<button type="button" class="slot add" data-add="${k}" aria-label="Añadir una foto a este día">${ico('plus')}</button>`).join('') : ''}</div>`;
+    h += `<p class="dcount">${edit ? (ps.length >= MAXDAY ? `Día completo · ${MAXDAY} de ${MAXDAY} fotos` : ps.length ? `${ps.length} de ${MAXDAY} fotos · toca un hueco para añadir` : `Sin fotos · toca un hueco para añadir`) : plural(ps.length, 'foto', 'fotos')}</p>`;
+  }
   if (canVote && ps.length > 1 && labelOf(me) && !whoEdit) h += `<p class="dme">Votas como <b>${esc(labelOf(me))}</b> · <button type="button" class="lnk" data-who="1">Cambiar</button></p>`;
   else if (canVote && ps.length > 1) h += `<div class="who"><p>¿Quién eres? Así se verá qué foto ha votado cada uno.</p><div class="chips">${WHO.map(w => `<button type="button" class="pill" data-label="${esc(w)}">${esc(w)}</button>`).join('')}</div><div class="whoo" id="whoOther" hidden><input id="sLabel" maxlength="40" placeholder="Tu nombre" autocomplete="off"><button type="button" class="pill" id="labelSave">Guardar</button></div></div>`;
   if (ps.length > 1) {
     const pu = days[k]?.pu, pl = pu ? labelOf(pu) : '';
     h += `<p class="dhint">${st === 'pick' ? `La foto del día está elegida${pl ? ' por ' + esc(pl) : ''}. Las demás se guardan como otras fotos de ese día.` : st === 'tie' ? `Hay empate. Por ahora gana la primera que se subió${edit ? '; desempatad con un corazón o tocad «Elegir».' : '.'}` : canVote ? 'Dad un corazón a la que más os guste. La más votada será la foto del día y las demás se guardan también.' : 'Cada corazón es un voto de la familia. La más votada es la foto del día y las demás se guardan también.'}</p>`;
   }
-  h += ps.length ? `<div class="vlist">${ps.map(p => voteCard(k, p, c, t, mine, ps.length)).join('')}</div>` : `<div class="card empty"><h3>No hay fotos de este día</h3></div>`;
-  if (edit) h += `<div class="vfoot">${ps.length < MAXDAY ? `<button type="button" class="btn full" data-add="${k}">${ico('plus', 's')}Añadir ${ps.length ? 'otra foto' : 'una foto'}</button>` : `<p class="dme" style="margin:0 4px">Ya hay ${MAXDAY} fotos, el máximo por día. Para añadir otra, quitad una.</p>`}<button type="button" class="row" data-note="${k}"><span class="ic" style="background:var(--orange)">${ico('pen')}</span><span class="tx">Nota del día<small>${esc(noteOf(k)) || 'Algo que no queráis olvidar'}</small></span><span class="tr">${ico('r')}</span></button></div>`;
+  h += ps.length ? `<div class="vlist">${ps.map(p => voteCard(k, p, c, t, mine, ps.length)).join('')}</div>` : `<div class="card empty"><h3>Aún no hay fotos de este día</h3>${edit ? '' : '<p class="sec">Desliza para ver otros días.</p>'}</div>`;
+  if (edit) h += `<div class="vfoot">${ps.length < MAXDAY ? `<button type="button" class="btn full" data-add="${k}">${ico('plus', 's')}Añadir fotos a este día</button>` : ''}<button type="button" class="row" data-note="${k}"><span class="ic" style="background:var(--orange)">${ico('pen')}</span><span class="tx">Nota del día<small>${esc(noteOf(k)) || 'Algo que no queráis olvidar'}</small></span><span class="tr">${ico('r')}</span></button></div>`;
+  if (ds.length > 1) h += `<p class="dswipe">Desliza a los lados o toca un día abajo para cambiar de día</p>`;
   const li = $('#sLabel'), keep = li && !$('#whoOther').hidden ? {v: li.value, f: document.activeElement === li, c: li.selectionStart} : null;
+  renderStrip();
   if (b._h === h) return; b._h = h; b.innerHTML = h;
-  const w = $('#whoOther'), i = $('#sLabel');
-  if (keep && w && i) { w.hidden = false; i.value = keep.v; if (keep.f) { i.focus(); try { i.setSelectionRange(keep.c, keep.c); } catch {} } }
+  const w = $('#whoOther'), inp = $('#sLabel');
+  if (keep && w && inp) { w.hidden = false; inp.value = keep.v; if (keep.f) { inp.focus(); try { inp.setSelectionRange(keep.c, keep.c); } catch {} } }
+  $$('#dayBody .vmvc').forEach(x => { const n = [...x.children].find(y => y.dataset.mvto > k) || x.lastElementChild; if (n) x.scrollLeft = Math.max(0, n.offsetLeft - x.clientWidth / 2); });
+}
+async function mvTo(k, pid, t) {
+  if (!edit || !inRange(t) || t === k || !P.get(pid)) return;
+  if (dayPh(t).length >= MAXDAY) { toast(`El ${dm(t)} ya tiene ${MAXDAY} fotos. Quitad una de ese día antes.`); return; }
+  mvAsk = ''; busyPh = pid; renderDaySheet();
+  try {
+    await qw(() => db.doc('photos/' + pid).update({day: t}));
+    if (days[k]?.pick === pid) { try { await qw(() => saveDay(k, {pick: ''})); } catch {} }
+    toast(`Foto pasada al ${dm(t)} · día ${num(dayNum(pk(t)))}`);
+  } catch { toast('No se pudo mover. Comprueba la conexión.'); }
+  busyPh = ''; renderDaySheet(); renderToday(); renderDays();
+}
+async function rmNow(k, pid) {
+  const p = P.get(pid); if (!edit || !p) return;
+  rmAsk = ''; busyPh = pid; renderDaySheet();
+  try {
+    await qw(() => db.doc('photos/' + pid).delete());
+    if (days[k]?.pick === pid) { try { await qw(() => saveDay(k, {pick: ''})); } catch {} }
+    if (assets) assets.delete(p.photo).then(refreshUsage, () => {});
+    toast('Foto borrada');
+  } catch { toast('No se pudo borrar. Comprueba la conexión.'); }
+  busyPh = ''; renderDaySheet(); renderToday(); renderDays();
 }
 function voteCard(k, p, c, t, mine, n) {
   const vs = t[p.id] || [], win = n > 1 && c && c.id === p.id, my = mine === p.id, picked = days[k]?.pick === p.id;
-  const names = vs.map(labelOf), who = names.every(Boolean) && names.length ? names.join(', ') : vs.length ? plural(vs.length, 'voto', 'votos') : n > 1 ? 'Sin votos todavía' : 'La única foto de este día';
-  const canRm = edit && (isOwner || (p.u && p.u === me));
-  return `<article class="vc${win ? ' win' : ''}"><div class="vimg" style="background-image:url('${okThumb(p.thumb) ? p.thumb : ''}')"><img loading="lazy" src="${blob(p.photo)}" alt="">${win ? `<span class="vwin">${ico('star', 's')}Foto del día</span>` : ''}</div>
-    <div class="vrow">${n > 1 ? (canVote ? `<button type="button" class="heart${my ? ' on' : ''}" data-vote="${esc(p.id)}" aria-pressed="${my}" aria-label="${my ? 'Quitar mi voto' : 'Votar esta foto'}">${ico('heart')}<b>${vs.length}</b></button>` : `<span class="heart ro">${ico('heart')}<b>${vs.length}</b></span>`) : ''}<span class="vwho">${esc(who)}</span>${edit && n > 1 ? `<button type="button" class="vpick" data-pick="${esc(p.id)}" aria-pressed="${picked}">${picked ? 'Elegida' : 'Elegir'}</button>` : ''}${canRm ? `<button type="button" class="vmv" data-mv="${esc(p.id)}" aria-label="Cambiar de día">${ico('cal')}<span>Día</span></button><button type="button" class="vrm" data-rm="${esc(p.id)}" aria-label="Quitar esta foto">${ico('trash')}</button>` : ''}</div></article>`;
+  const names = vs.map(labelOf), who = names.every(Boolean) && names.length ? names.join(', ') : vs.length ? plural(vs.length, 'voto', 'votos') : n > 1 ? 'Sin votos' : 'La única foto de este día';
+  const canRm = edit && (isOwner || (p.u && p.u === me)), id = esc(p.id);
+  if (canRm && rmAsk === p.id) return `<article class="vc" id="vc-${id}"><div class="vimg" style="background-image:url('${thumbP(p)}')"><img loading="lazy" src="${blob(p.photo)}" alt=""></div><div class="vask"><span><b>¿Borrar esta foto?</b><br><small class="sec">Se quita para todos.</small></span><button type="button" data-ask="">Cancelar</button><button type="button" class="vyes" data-rmok="${id}">Borrar</button></div></article>`;
+  const mvp = canRm && mvAsk === p.id ? `<div class="vmvp"><p>¿A qué día la pasamos?</p><div class="vmvc">${allDays().filter(d => d !== k).map(d => { const x = pk(d), full = dayPh(d).length >= MAXDAY; return `<button type="button" data-mvto="${d}" data-pid="${id}"${full ? ' disabled' : ''}><b>${x.getDate()} ${MES[x.getMonth()].slice(0, 3)}</b><small>${full ? 'Completo' : d === key(today()) ? 'Hoy' : 'Día ' + num(dayNum(x))}</small></button>`; }).join('') || '<small class="sec">Aún no hay otros días.</small>'}</div><button type="button" class="vno" data-ask="">Cancelar</button></div>` : '';
+  return `<article class="vc${win ? ' win' : ''}${busyPh === p.id ? ' busy' : ''}" id="vc-${id}"><div class="vimg" style="background-image:url('${okThumb(p.thumb) ? p.thumb : ''}')"><img loading="lazy" src="${blob(p.photo)}" alt="">${win ? `<span class="vwin">${ico('star', 's')}Foto del día</span>` : ''}</div>
+    <div class="vrow">${n > 1 ? (canVote ? `<button type="button" class="heart${my ? ' on' : ''}" data-vote="${esc(p.id)}" aria-pressed="${my}" aria-label="${my ? 'Quitar mi voto' : 'Votar esta foto'}">${ico('heart')}<b>${vs.length}</b></button>` : `<span class="heart ro">${ico('heart')}<b>${vs.length}</b></span>`) : ''}<span class="vwho">${esc(who)}</span>${edit && n > 1 ? `<button type="button" class="vpick" data-pick="${esc(p.id)}" aria-pressed="${picked}">${picked ? 'Elegida' : 'Elegir'}</button>` : ''}${canRm ? `<button type="button" class="vmv" data-mv="${esc(p.id)}" aria-pressed="${mvAsk === p.id}" aria-label="Cambiar de día">${ico('cal')}<span>Día</span></button><button type="button" class="vrm" data-rm="${esc(p.id)}" aria-label="Borrar esta foto">${ico('trash')}</button>` : ''}</div>${mvp}</article>`;
 }
 async function vote(k, pid) {
   if (!canVote || !me || !okDay(k)) return;
@@ -1580,47 +1676,6 @@ async function pickPh(k, pid) {
   try { await qw(() => saveDay(k, {pick: val, pu: me})); }
   catch { toast('No se pudo guardar. Inténtalo otra vez.'); }
 }
-function mvSheet(k, pid) {
-  const p = P.get(pid); if (!p) return;
-  const chips = [['Hoy', 0], ['Ayer', 1], ['Anteayer', 2]].map(([l, n]) => { const d = today(); d.setDate(d.getDate() - n); return [l, key(d)]; }).filter(([, d]) => d >= '2026-12-02');
-  const info = () => {
-    const t = $('#mvD')?.value || '', o = $('#mvI'); if (!o) return;
-    $$('#mvC [data-mvd]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mvd === t)));
-    if (!inRange(t)) { o.innerHTML = '<span class="err">Elige un día entre el 2 de diciembre de 2026 y hoy.</span>'; return; }
-    if (t === k) { o.textContent = 'Es el día en el que está ahora.'; return; }
-    const have = dayPh(t).length, dd = pk(t);
-    o.innerHTML = `${cap(DIA[dd.getDay()])}, ${esc(dm(t))} · día ${num(dayNum(dd))} · ` + (have >= MAXDAY ? `<span class="err">ya tiene ${MAXDAY} fotos, el máximo</span>` : have ? `ya tiene ${plural(have, 'foto', 'fotos')}` : 'aún sin fotos');
-  };
-  sheet('Cambiar de día', `<div class="card mvp"><img src="${blob(p.photo)}" alt=""><div><b>¿De qué día es esta foto?</b><p class="sec" style="font-size:14px;margin-top:4px">Ahora está en el ${esc(dm(k))}. Elige el día correcto y se moverá allí.</p></div></div>
-    <div class="fg dcard" id="mvC">${chips.length > 1 ? `<div class="seg dseg" role="group" aria-label="Día">${chips.map(([l, d]) => `<button type="button" data-mvd="${d}" aria-pressed="false">${l}<small>${dShort(d)}</small></button>`).join('')}</div>` : ''}<div class="drow"><label for="mvD">${chips.length > 1 ? 'Otro día' : 'Día'}</label><input type="date" id="mvD" min="2026-12-02" max="${key(today())}" value="${k}"></div></div>
-    <p class="dsum" id="mvI" aria-live="polite"></p>`, async st => {
-    const t = $('#mvD').value;
-    if (!inRange(t)) throw new Error('Elige un día entre el 2 de diciembre de 2026 y hoy.');
-    if (t === k) return;
-    if (dayPh(t).length >= MAXDAY) throw new Error(`El ${dm(t)} ya tiene ${MAXDAY} fotos. Quitad una de ese día antes.`);
-    st('Moviendo la foto…');
-    await qw(() => db.doc('photos/' + pid).update({day: t}));
-    if (days[k]?.pick === pid) { try { await qw(() => saveDay(k, {pick: ''})); } catch {} }
-    toast(`Foto movida al ${dm(t)}`);
-    setTimeout(() => daySheet(t), 420);
-  }, 'Mover');
-  $('#mvC').addEventListener('click', e => { const b = e.target.closest('[data-mvd]'); if (!b) return; e.stopPropagation(); $('#mvD').value = b.dataset.mvd; info(); });
-  $('#mvD').addEventListener('input', info);
-  $('#mvD').addEventListener('change', info);
-  info();
-}
-function rmSheet(k, pid) {
-  const p = P.get(pid); if (!p) return;
-  sheet('Quitar foto', `<div class="card" style="padding:18px;text-align:center"><img src="${blob(p.photo)}" alt="" style="width:120px;height:150px;object-fit:cover;border-radius:12px;margin:0 auto 12px;display:block"><h3 style="margin-bottom:6px">¿Quitar esta foto?</h3><p class="sec">Se borrará para todos y dejará espacio libre. No se puede deshacer.</p></div>`, async st => {
-    st('Quitando…');
-    await db.doc('photos/' + pid).delete();
-    if (days[k]?.pick === pid) { try { await qw(() => saveDay(k, {pick: ''})); } catch {} }
-    if (assets) assets.delete(p.photo).then(refreshUsage, () => {});
-    if (dayPh(k).some(x => x.id !== pid)) setTimeout(() => daySheet(k), 380);
-  }, 'Quitar');
-  $('#sbtn').style.color = 'var(--red)';
-}
-
 function msgSheet() {
   sheet('Nuevo mensaje', `
     <div class="fg"><div class="fr"><label for="sFrom">De parte de</label><input id="sFrom" list="who" placeholder="Abuelo Ramón"><datalist id="who"><option>Papá</option><option>Mamá</option><option>Abuelo Ramón</option><option>Abuela Loli</option></datalist></div>
@@ -1679,6 +1734,7 @@ function confirmDel(path) {
 }
 
 const NEWS = [
+  ['grid', 'var(--tint)', 'Cada día, más fácil', 'Al abrir un día veis sus 5 huecos: tocad uno libre para añadir. Mover de día o borrar se hace ahí mismo, sin salir. Deslizad a los lados para pasar de un día a otro.'],
   ['moon', 'var(--indigo)', 'La luna y el cielo', 'Tocad la luna de la portada: la imagen real de la NASA de la luna y el cielo de estrellas de esa noche.'],
   ['star', 'var(--orange)', 'Sagitario y su día', 'En Carta astral: el signo, los hombres Sagitario, famosos, quién nació un 2 de diciembre y lo que pasó en el mundo ese día.'],
   ['cal', 'var(--orange)', 'Fotos de otros días', 'Al añadir fotos, elegid arriba de qué día son: hoy, ayer, anteayer u otro. Las de la cámara se ponen solas en su día.'],
@@ -1708,6 +1764,7 @@ function lbShow(k, id) {
   $('#lbS').innerHTML = ps.length > 1 && !col ? `<button data-lbc="1" aria-label="Ver todas juntas">${ico('col')}</button>` + ps.map((x, j) => `<button data-lbp="${esc(x.id)}" aria-label="Foto ${j + 1} de ${ps.length}${x.id === c.id ? ', la foto del día' : ''}"${x.id === p.id ? ' aria-current="true"' : ''} style="background-image:url('${thumbP(x)}')">${x.id === c.id ? ico('heart', 's') : ''}</button>`).join('') : '';
   $('#lbS').hidden = ps.length < 2 || col;
   $('#lbE').hidden = !(edit || ps.length > 1);
+  $('#lbE').classList.toggle('txt', !!edit); $('#lbE').innerHTML = edit ? ico('edit') + 'Editar día' : ico('heart');
   $('#lbP').disabled = i <= 0; $('#lbN').disabled = i >= ks.length - 1; $('#lbPl').disabled = ks.length < 2;
   if (ks[i + 1]) new Image().src = blob(phOf(ks[i + 1]));
   $('#lb').hidden = false; document.body.style.overflow = 'hidden';
@@ -1774,6 +1831,30 @@ document.addEventListener('keydown', e => {
   else if (!$('#ov').hidden && e.key === 'Escape') closeSheet();
 });
 
+/* ---------- deslizar entre días ---------- */
+(() => {
+  const ov = $('#ovb'); let x0 = 0, y0 = 0, t0 = 0, on = false, hz = null;
+  const body = () => $('#dayBody');
+  ov.addEventListener('touchstart', e => {
+    on = !!(curDay && body() && e.touches.length === 1 && !e.target.closest('.dstrip,.vmvc,input,textarea,.lb'));
+    if (!on) return; x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; t0 = Date.now(); hz = null;
+  }, {passive: true});
+  ov.addEventListener('touchmove', e => {
+    if (!on) return; const dx = e.touches[0].clientX - x0, dy = e.touches[0].clientY - y0;
+    if (hz === null && (Math.abs(dx) > 10 || Math.abs(dy) > 10)) hz = Math.abs(dx) > Math.abs(dy) * 1.3;
+    if (hz) { const b = body(); if (b) { b.style.transition = 'none'; b.style.transform = `translateX(${dx * .45}px)`; b.style.opacity = String(1 - Math.min(Math.abs(dx) / 700, .35)); } }
+  }, {passive: true});
+  const end = e => {
+    if (!on) return; on = false; const b = body(); if (b) { b.style.transition = ''; b.style.transform = ''; b.style.opacity = ''; }
+    const c = e.changedTouches?.[0]; if (!c || !hz) return;
+    const dx = c.clientX - x0; if (Math.abs(dx) < 55 || Date.now() - t0 > 1200) return;
+    const ds = allDays(), i = ds.indexOf(curDay), n = ds[i + (dx < 0 ? 1 : -1)];
+    if (n && i >= 0) goDay(n); else toast(dx < 0 ? 'Ya estás en el último día' : 'Es el primer día: nació el 2 de diciembre');
+  };
+  ov.addEventListener('touchend', end, {passive: true});
+  ov.addEventListener('touchcancel', end, {passive: true});
+})();
+
 /* ---------- toques ---------- */
 const upToday = () => addSheet(key(today()));
 const playAll = () => film(allKeys(), 'Su vida');
@@ -1791,8 +1872,13 @@ document.addEventListener('click', e => {
   if (t.dataset.cj) { document.getElementById(t.dataset.cj)?.scrollIntoView({behavior: 'smooth', block: 'start'}); return; }
   if (t.dataset.vote) { vote(curDay, t.dataset.vote); return; }
   if (t.dataset.pick) { pickPh(curDay, t.dataset.pick); return; }
-  if (t.dataset.rm) { rmSheet(curDay, t.dataset.rm); return; }
-  if (t.dataset.mv) { mvSheet(curDay, t.dataset.mv); return; }
+  if (t.dataset.rm) { rmAsk = t.dataset.rm; mvAsk = ''; renderDaySheet(); return; }
+  if (t.dataset.mv) { mvAsk = mvAsk === t.dataset.mv ? '' : t.dataset.mv; rmAsk = ''; renderDaySheet(); return; }
+  if (t.dataset.rmok) { rmNow(curDay, t.dataset.rmok); return; }
+  if (t.dataset.mvto) { mvTo(curDay, t.dataset.pid, t.dataset.mvto); return; }
+  if (t.dataset.ask !== undefined) { rmAsk = mvAsk = ''; renderDaySheet(); return; }
+  if (t.dataset.dgo !== undefined) { goDay(t.dataset.dgo); return; }
+  if (t.dataset.jump) { document.getElementById('vc-' + t.dataset.jump)?.scrollIntoView({behavior: 'smooth', block: 'start'}); return; }
   if (t.dataset.note) { noteSheet(t.dataset.note); return; }
   if (t.dataset.who) { whoEdit = true; renderDaySheet(); return; }
   if (t.dataset.label !== undefined) { if (t.dataset.label) setLabel(t.dataset.label); else { const w = $('#whoOther'); if (w) { w.hidden = false; $('#sLabel')?.focus(); } } return; }
@@ -1808,7 +1894,7 @@ document.addEventListener('click', e => {
   if (t.dataset.first) { if (edit) firstSheet(t.dataset.first); return; }
   if (t.classList.contains('upT')) { upToday(); return; }
   if (t.id === 'wFilm') { if (allKeys().length > 1) playAll(); else if (edit && loaded) upToday(); else location.hash = 'dias'; return; }
-  if (t.dataset.k) { const k = t.dataset.k; if (hasPh(k)) lbShow(k); else if (edit && k <= key(today())) addSheet(k); }
+  if (t.dataset.k) { const k = t.dataset.k; if (hasPh(k)) lbShow(k); else if (edit && k <= key(today())) daySheet(k); }
 });
 $('#play2').onclick = playAll;
 $('#newMsg').onclick = msgSheet;
@@ -1821,7 +1907,7 @@ $('#hConst').innerHTML = constSVG(true);
 $('#wheel').innerHTML = wheelSVG();
 fPlBtn();
 show(); renderAll();
-try { if (localStorage.getItem('gustavo-novedades-v64') !== '1') { localStorage.setItem('gustavo-novedades-v64', '1'); setTimeout(() => { if ($('#ov').hidden && $('#lb').hidden && $('#film').hidden) whatsNew(); }, 1400); } } catch {}
+try { if (localStorage.getItem('gustavo-novedades-v68') !== '1') { localStorage.setItem('gustavo-novedades-v68', '1'); setTimeout(() => { if ($('#ov').hidden && $('#lb').hidden && $('#film').hidden) whatsNew(); }, 1400); } } catch {}
 
 /* ---------- datos ---------- */
 const setStatus = t => { $('#status').textContent = t; };

@@ -1,5 +1,5 @@
 // Guarda la app en el móvil para que abra rápido. Las fotos y los datos vienen de Firebase.
-const V = 'gustavo-v12', SHELL = ['./', 'index.html', 'fb.js', 'config.js', 'manifest.webmanifest', 'icons/icon-192.png', 'img/luna-nasa.jpg', 'img/cielo.jpg'];
+const V = 'gustavo-v13', SHELL = ['./', 'index.html', 'fb.js', 'config.js', 'manifest.webmanifest', 'icons/icon-192.png', 'img/luna-nasa.jpg', 'img/cielo.jpg'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {

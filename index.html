@@ -459,6 +459,8 @@ svg.rg{width:clamp(112px,30vw,132px);height:auto;flex:none}
 .vrm{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:var(--red);flex:none}
 .vmv{min-height:38px;padding:6px 12px;border-radius:999px;display:inline-flex;align-items:center;gap:5px;color:var(--tint);background:var(--fill);font-size:14px;font-weight:600;flex:none}
 .vmv svg{width:17px;height:17px}
+.vwho{min-width:0}
+@media (max-width:370px){.vmv span{display:none}.vmv{padding:6px 10px}.vrow{gap:6px}.heart{padding:8px 12px 8px 10px}.hcal small,.dnt small{font-size:13px}.hnav{gap:4px;padding-left:8px;padding-right:8px}}
 .mvp{display:flex;gap:14px;align-items:center;padding:14px;margin-bottom:14px}
 .mvp img{width:76px;height:96px;object-fit:cover;border-radius:12px;flex:none}
 .vfoot{display:grid;gap:12px;margin-top:18px}
@@ -819,7 +821,7 @@ svg.rg{width:clamp(112px,30vw,132px);height:auto;flex:none}
 {
 const BD = new Date(2026, 11, 2);
 const BIRTH_UTC = Date.UTC(2026, 11, 2, 19, 54);
-const VERSION = 'Versión 7.3 · 4 dic 2026';
+const VERSION = 'Versión 7.4 · 4 dic 2026';
 const MAXDAY = 5;
 const MES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const DIA = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
@@ -1499,7 +1501,7 @@ function addSheet(k) {
     refreshUsage();
     if (ts.length > 1) toast(`Fotos guardadas en ${ts.length} días: ${andJoin(ts.map(dShort))}`);
     else if (retDay) { retDay = t0; toast(plural(done.size, 'foto guardada', 'fotos guardadas')); }
-    else if (have0 + fs.length > 1 || done.size > 1) setTimeout(() => daySheet(t0), 420);
+    else if (done.size) { if (inRange(t0)) homeDay = t0; toast(plural(done.size, 'foto guardada', 'fotos guardadas') + ` en el ${dm(t0)}`); renderToday(); }
   });
   addRender();
 }

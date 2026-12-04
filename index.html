@@ -415,6 +415,7 @@ svg.rg{width:clamp(112px,30vw,132px);height:auto;flex:none}
 .fsp button[aria-pressed=true]{background:rgba(255,255,255,.9);color:#000}
 .fintro,.fend{position:absolute;inset:0;z-index:4;display:grid;place-items:center;text-align:center;background:rgba(0,0,0,.42);transition:opacity .9s ease}
 .fintro div,.fend div{display:grid;gap:10px;justify-items:center;padding:24px}
+.fend{z-index:2}.fintro{pointer-events:none}
 .fintro b,.fend b{font:700 clamp(48px,9vw,88px)/1 var(--rnd);letter-spacing:-.03em}
 .fintro span,.fend span{font-size:19px;opacity:.9}
 .fintro.gone{opacity:0;pointer-events:none}
@@ -818,7 +819,7 @@ svg.rg{width:clamp(112px,30vw,132px);height:auto;flex:none}
 {
 const BD = new Date(2026, 11, 2);
 const BIRTH_UTC = Date.UTC(2026, 11, 2, 19, 54);
-const VERSION = 'Versión 7.0 · 4 dic 2026';
+const VERSION = 'Versión 7.1 · 4 dic 2026';
 const MAXDAY = 5;
 const MES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const DIA = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
@@ -948,7 +949,7 @@ function renderToday() {
   $('#hAge').textContent = dn <= 1 ? 'Hoy ha nacido Gustavo' : `Gustavo tiene ${age(t)}`;
   $('#sideSub').textContent = `Día ${num(dn)} de su vida`;
   $$('.upT').forEach(b => b.hidden = !edit);
-  $('#play2').hidden = ks.length < 2;
+  $('#play2').hidden = ks.length < 1;
   const tc = H('#tcard');
   if (!loaded) tc.innerHTML = '<div class="tempty sk"></div>';
   else tc.innerHTML = homeCard();
@@ -961,11 +962,11 @@ function renderToday() {
   const ageSub = t.getDate() === 2 && mn > 0 ? `¡Hoy cumple ${mLabel(mn)}!` : `Cumple ${mLabel(nm.m)} en ${plural(nm.in, 'día', 'días')}`;
   const sealedL = msgs.filter(m => sealed(m.para)), nextM = sealedL.filter(m => openDate(m.para)).sort((a, b) => openDate(a.para) - openDate(b.para))[0];
   const pend = PRESETS.filter(p => !firsts.some(f => f.title === p));
-  const fl = ks.length > 1, coll = ks.slice(ks.length >= 4 ? -4 : -1);
+  const fl = ks.length > 0, coll = ks.slice(ks.length >= 4 ? -4 : -1);
   H('#wg').innerHTML = [
     `<a class="wd wide" href="#dias" aria-label="Constancia: hoy, este mes y este año">${ringsSVG(R)}<span class="leg">${R.map(x => `<span><small>${x.l}</small><b style="color:${x.b}">${x.v}</b></span>`).join('')}</span></a>`,
     `<a class="wd light" href="#dias"><span class="wl" style="color:var(--orange)">${ico('heart', 's')}Edad</span><span><span class="wb">${esc(age(t))}</span><span class="ws">${esc(ageSub)}</span><span class="bar"><i style="width:${(prog * 100).toFixed(1)}%"></i></span></span></a>`,
-    `<button class="wd fw${fl ? ' has' : ''}" id="wFilm">${fl ? `<span class="coll${coll.length < 4 ? ' one' : ''}">${coll.map(k => `<i style="background-image:url('${thumbOf(k)}')"></i>`).join('')}</span>` : ''}<span class="wl">${ico('play', 's')}Película</span><span class="pg">${ico('play')}</span><span>${fl ? `<span class="wb">${num(ks.length)}</span><span class="ws">días · ${durTxt(ks.length)}</span>` : `<span class="wb sm">Su vida en minutos</span><span class="ws">Se crea sola con las fotos</span>`}</span></button>`,
+    `<button class="wd fw${fl ? ' has' : ''}" id="wFilm">${fl ? `<span class="coll${coll.length < 4 ? ' one' : ''}">${coll.map(k => `<i style="background-image:url('${thumbOf(k)}')"></i>`).join('')}</span>` : ''}<span class="wl">${ico('play', 's')}Película</span><span class="pg">${ico('play')}</span><span>${fl ? `<span class="wb">${num(ks.length)}</span><span class="ws">${ks.length === 1 ? 'día · crece con cada foto' : 'días · ' + durTxt(ks.length)}</span>` : `<span class="wb sm">Su vida en minutos</span><span class="ws">Se crea sola con las fotos</span>`}</span></button>`,
     `<a class="wd ow" href="#primeras"><span class="wl">${ico('star', 's')}Momentos</span><span>${firsts.length ? `<span class="wb">${num(firsts.length)}</span><span class="ws">${pend[0] ? `Próximo: ${esc(pend[0].toLowerCase())}` : 'primeras veces'}</span>` : `<span class="wb sm">${esc(pend[0] || 'Primeras veces')}</span><span class="ws">está por llegar</span>`}</span></a>`,
     `<a class="wd mw" href="#mensajes"><span class="wl">${ico('lock', 's')}Mensajes</span><span>${msgs.length ? `<span class="wb">${num(sealedL.length)}</span><span class="ws">${nextM ? `sellados · el próximo se abre en ${openDate(nextM.para).getFullYear()}` : plural(msgs.length, 'mensaje guardado', 'mensajes guardados')}</span>` : `<span class="wb sm">Para sus 18 años</span><span class="ws">Grabad hoy a los abuelos</span>`}</span></a>`,
     `<button type="button" class="wd lw" data-sg="luna" style="text-align:left"><span class="lm">${moonSVG('w')}</span><span><span class="wb sm">${phaseName(MOON.age)}</span><span class="ws">Su luna y su cielo</span></span></button>`,
@@ -1976,7 +1977,7 @@ document.addEventListener('click', e => {
   if (t.dataset.act === 'all') { mode = 'todas'; if (location.hash === '#dias') renderDays(); else location.hash = 'dias'; renderDays(); return; }
   if (t.dataset.first) { if (edit) firstSheet(t.dataset.first); return; }
   if (t.classList.contains('upT')) { upToday(); return; }
-  if (t.id === 'wFilm') { if (allKeys().length > 1) playAll(); else if (edit && loaded) upToday(); else location.hash = 'dias'; return; }
+  if (t.id === 'wFilm') { if (allKeys().length) playAll(); else if (edit && loaded) upToday(); else location.hash = 'dias'; return; }
   if (t.dataset.k) { const k = t.dataset.k; if (hasPh(k)) lbShow(k); else if (edit && k <= key(today())) daySheet(k); }
 });
 $('#play2').onclick = playAll;

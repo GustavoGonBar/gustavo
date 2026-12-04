@@ -382,6 +382,13 @@ svg.rg{width:clamp(112px,30vw,132px);height:auto;flex:none}
 .lb .bar2 button{color:#0a84ff;min-width:52px;min-height:48px;display:grid;place-items:center}
 .lb .bar2 button:disabled{color:#3a3a3c}
 .lb .bar2 svg{width:26px;height:26px}
+.lbempty{display:grid;justify-items:center;gap:12px;text-align:center;color:#fff;padding:20px}
+.lbempty span{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:rgba(10,132,255,.2);color:#0a84ff}
+.lbempty span svg{width:34px;height:34px}
+.lbempty h3{font-size:22px}
+.lbempty p{color:rgba(235,235,245,.6)}
+#lbPic.sl{animation:dsl .3s cubic-bezier(.2,.8,.2,1)}
+#lbPic.sr{animation:dsr .3s cubic-bezier(.2,.8,.2,1)}
 .lb .bar2 #lbE.txt{display:inline-flex;gap:6px;padding:0 16px;border-radius:999px;background:rgba(10,132,255,.18);font-weight:600;font-size:16px}
 .lb .bar2 #lbE.txt svg{width:20px;height:20px}
 /* film */
@@ -811,7 +818,7 @@ svg.rg{width:clamp(112px,30vw,132px);height:auto;flex:none}
 {
 const BD = new Date(2026, 11, 2);
 const BIRTH_UTC = Date.UTC(2026, 11, 2, 19, 54);
-const VERSION = 'Versión 6.9 · 4 dic 2026';
+const VERSION = 'Versión 7.0 · 4 dic 2026';
 const MAXDAY = 5;
 const MES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const DIA = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
@@ -1785,10 +1792,20 @@ function whatsNew() {
 
 /* ---------- visor de fotos ---------- */
 let lbK = null, lbId = null;
-function lbShow(k, id) {
-  const ps = dayPh(k); if (!ps.length) return;
+function lbShow(k, id, dir) {
+  const ps = dayPh(k), d = pk(k), ks = allDays(), i = ks.indexOf(k);
+  if (dir) { const pc = $('#lbPic'); pc.classList.remove('sl', 'sr'); void pc.offsetWidth; pc.classList.add(dir > 0 ? 'sl' : 'sr'); }
+  if (!ps.length) {
+    lbK = k; lbId = null;
+    $('#lbPic').innerHTML = `<div class="lbempty"><span>${ico('cam')}</span><h3>No hay fotos de este día</h3>${edit ? `<button type="button" class="btn" data-lbadd="${k}">${ico('plus', 's')}Añadir fotos</button>` : '<p>Desliza para ver otros días</p>'}</div>`;
+    $('#lbCap').innerHTML = `${esc(longD(d))}<small>Día ${num(dayNum(d))} · ${esc(age(d))}</small>`;
+    $('#lbNt').textContent = noteOf(k) || ''; $('#lbS').innerHTML = ''; $('#lbS').hidden = true;
+    $('#lbE').hidden = !edit; $('#lbE').classList.toggle('txt', !!edit); $('#lbE').innerHTML = edit ? ico('edit') + 'Editar día' : ico('heart');
+    $('#lbP').disabled = i <= 0; $('#lbN').disabled = i < 0 || i >= ks.length - 1; $('#lbPl').disabled = allKeys().length < 2;
+    $('#lb').hidden = false; document.body.style.overflow = 'hidden'; return;
+  }
   const c = chosen(k), p = ps.find(x => x.id === id) || c, col = !id && ps.length > 1;
-  lbK = k; lbId = col ? null : p.id; const d = pk(k), ks = allKeys(), i = ks.indexOf(k);
+  lbK = k; lbId = col ? null : p.id;
   if (col) {
     const others = ps.filter(x => x.id !== c.id).slice(0, 4);
     $('#lbPic').innerHTML = `<div class="col"><div class="bg k${others.length}">${others.map(x => `<button data-lbp="${esc(x.id)}" style="background-image:url('${thumbP(x)}')" aria-label="Ver esta foto"><img src="${blob(x.photo)}" alt=""></button>`).join('')}</div><button class="fav" data-lbp="${esc(c.id)}" style="background-image:url('${thumbP(c)}')" aria-label="Ver la favorita"><img src="${blob(c.photo)}" alt="Gustavo el ${esc(longD(d))}"><i>${ico('heart', 's')}</i></button></div>`;
@@ -1799,11 +1816,11 @@ function lbShow(k, id) {
   $('#lbS').hidden = ps.length < 2 || col;
   $('#lbE').hidden = !(edit || ps.length > 1);
   $('#lbE').classList.toggle('txt', !!edit); $('#lbE').innerHTML = edit ? ico('edit') + 'Editar día' : ico('heart');
-  $('#lbP').disabled = i <= 0; $('#lbN').disabled = i >= ks.length - 1; $('#lbPl').disabled = ks.length < 2;
-  if (ks[i + 1]) new Image().src = blob(phOf(ks[i + 1]));
+  $('#lbP').disabled = i <= 0; $('#lbN').disabled = i < 0 || i >= ks.length - 1; $('#lbPl').disabled = allKeys().length < 2;
+  if (ks[i + 1] && hasPh(ks[i + 1])) new Image().src = blob(phOf(ks[i + 1]));
   $('#lb').hidden = false; document.body.style.overflow = 'hidden';
 }
-function step(dir) { const ks = allKeys(), i = ks.indexOf(lbK) + dir; if (i >= 0 && i < ks.length) { lbShow(ks[i]); return true; } return false; }
+function step(dir) { const ks = allDays(), i = ks.indexOf(lbK) + dir; if (ks.indexOf(lbK) >= 0 && i >= 0 && i < ks.length) { lbShow(ks[i], undefined, dir); return true; } toast(dir > 0 ? 'Ya estás en hoy' : 'Es el primer día: nació el 2 de diciembre'); return false; }
 function closeLb() { $('#lb').hidden = true; $('#lbPic').innerHTML = ''; document.body.style.overflow = ''; }
 function playFrom(k) { const ks = allKeys(); closeLb(); film(ks, 'Su vida', Math.max(0, ks.indexOf(k))); }
 $('#lbX').onclick = closeLb;
@@ -1812,10 +1829,11 @@ $('#lbN').onclick = () => step(1);
 $('#lbPl').onclick = () => playFrom(lbK);
 $('#lbE').onclick = () => { const k = lbK; closeLb(); daySheet(k); };
 $('#lbS').addEventListener('click', e => { const b = e.target.closest('[data-lbp],[data-lbc]'); if (b) lbShow(lbK, b.dataset.lbp); });
-$('#lbPic').addEventListener('click', e => { const b = e.target.closest('[data-lbp]'); if (b) lbShow(lbK, b.dataset.lbp); });
+$('#lbPic').addEventListener('click', e => { const a = e.target.closest('[data-lbadd]'); if (a) { closeLb(); addSheet(a.dataset.lbadd); return; } const b = e.target.closest('[data-lbp]'); if (b) lbShow(lbK, b.dataset.lbp); });
 let tx0 = null;
-$('#lb').addEventListener('touchstart', e => { tx0 = e.touches[0].clientX; }, {passive: true});
-$('#lb').addEventListener('touchend', e => { if (tx0 === null) return; const dx = e.changedTouches[0].clientX - tx0; tx0 = null; if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1); });
+let ty0 = 0;
+$('#lb').addEventListener('touchstart', e => { tx0 = e.target.closest('#lbS') ? null : e.touches[0].clientX; ty0 = e.touches[0].clientY; }, {passive: true});
+$('#lb').addEventListener('touchend', e => { if (tx0 === null) return; const dx = e.changedTouches[0].clientX - tx0, dy = e.changedTouches[0].clientY - ty0; tx0 = null; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.3) step(dx < 0 ? 1 : -1); });
 
 /* ---------- película ---------- */
 const F = {keys: [], i: 0, t: null, on: false, ms: 500, layer: 0};

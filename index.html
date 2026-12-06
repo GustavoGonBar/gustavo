@@ -317,7 +317,7 @@ svg.rg{width:clamp(112px,30vw,132px);height:auto;flex:none}
 .cjf{text-align:center;color:var(--ter);font-size:13px;padding:8px 0 4px}
 
 /* tab bar, compact bar, sidebar */
-.tabs{position:fixed;z-index:20;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding:5px;border-radius:34px;background:var(--glass);border:.5px solid var(--glassb);-webkit-backdrop-filter:blur(22px) saturate(1.8);backdrop-filter:blur(22px) saturate(1.8);box-shadow:0 10px 34px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.45)}
+.tabs{position:fixed;z-index:20;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);padding:5px;border-radius:34px;background:var(--glass);border:.5px solid var(--glassb);-webkit-backdrop-filter:blur(22px) saturate(1.8);backdrop-filter:blur(22px) saturate(1.8);box-shadow:0 10px 34px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.45)}
 .tabs a{display:grid;justify-items:center;gap:1px;padding:6px 0 5px;border-radius:28px;color:var(--ink);text-decoration:none;font-size:12px;font-weight:600}
 .tabs a[aria-current=page]{color:var(--tint);background:var(--fill)}
 .tabs a[aria-current=page] svg{fill:currentColor;--flap:var(--card)}
@@ -855,7 +855,7 @@ svg.rg{width:clamp(112px,30vw,132px);height:auto;flex:none}
 {
 const BD = new Date(2026, 11, 2);
 const BIRTH_UTC = Date.UTC(2026, 11, 2, 19, 54);
-const VERSION = 'Versión 8.0 · 6 dic 2026';
+const VERSION = 'Versión 8.1 · 6 dic 2026';
 const MAXDAY = 5;
 const MES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const DIA = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
@@ -1167,17 +1167,22 @@ function openMsg(id) {
 /* ---------- Momentos ---------- */
 const PRESETS = ['Primera sonrisa','Primera carcajada','Primer baño','Primer paseo','Primera noche durmiendo del tirón','Primera Navidad','Primer diente','Primera papilla','Se sienta solo','Primera vez que gatea','Primera palabra','Primeros pasos','Primer corte de pelo','Primer día de guardería','Primer viaje','Primera vez en la playa'];
 let album = [];
+const psrc = x => x.priv && window.privUrl ? `data-priv="${esc(x.photo)}"` : `src="${blob(x.photo)}"`;
+function privFill() { $$('img[data-priv]').forEach(im => { const id = im.dataset.priv; im.removeAttribute('data-priv'); window.privUrl(id).then(u => { im.src = u; }, () => {}); }); }
 const albDay = x => okDay(x.day) ? x.day : key(new Date(x.at || Date.now()));
 const albList = () => [...album].filter(x => okId(x.photo)).sort((a, b) => albDay(b).localeCompare(albDay(a)) || (b.at || 0) - (a.at || 0));
 const MAXALB = 30;
 function renderAlbum() {
   const nb = $('#newAlb'); if (!nb) return; nb.hidden = !edit;
+  $$('a[data-v=album]').forEach(a => { a.hidden = !edit; });
+  if (!edit) { H('#albG').innerHTML = `<div class="card empty"><span class="ic" style="background:var(--orange)">${ico('lock')}</span><h3>Álbum privado</h3><p>Solo lo ven papá y mamá.</p></div>`; $('#albCount').textContent = 'Solo para papá y mamá'; return; }
   const five = [...P.values()].filter(x => okId(x.photo) && okDay(x.day)).map(x => ({...x, five: true}));
   const l = [...albList(), ...five].sort((a, b) => albDay(b).localeCompare(albDay(a)) || (b.at || 0) - (a.at || 0));
-  $('#albCount').textContent = l.length ? `${plural(l.length, 'foto', 'fotos')} · todas juntas` : 'Todas sus fotos juntas';
-  if (!l.length) { H('#albG').innerHTML = `<div class="card empty"><span class="ic" style="background:var(--orange)">${ico('photo')}</span><h3>Todas sus fotos, juntas</h3><p>Aquí se ven todas seguidas, sin entrar día por día: las 5 de cada día y todas las demás que queráis guardar, sin límite.</p>${edit ? `<button class="btn" data-act="albadd">${ico('plus', 's')}Añadir fotos al álbum</button>` : ''}</div>`; return; }
+  $('#albCount').textContent = l.length ? `${plural(l.length, 'foto', 'fotos')} · solo lo veis vosotros` : 'Todas sus fotos juntas';
+  if (!l.length) { H('#albG').innerHTML = `<div class="card empty"><span class="ic" style="background:var(--orange)">${ico('photo')}</span><h3>Todas sus fotos, juntas</h3><p>Vuestra carpeta privada: subid todo lo que queráis guardar, sin límite. Solo lo veis papá y mamá; quien tenga el enlace no lo ve.</p>${edit ? `<button class="btn" data-act="albadd">${ico('plus', 's')}Añadir fotos al álbum</button>` : ''}</div>`; return; }
   const g = {}; l.forEach(x => (g[albDay(x).slice(0, 7)] ||= []).push(x));
-  H('#albG').innerHTML = Object.entries(g).map(([mk, list]) => { const [y, m] = mk.split('-').map(Number); return `<h2>${cap(MES[m - 1])} <span class="sec" style="font-weight:400">${y}</span></h2><div class="ag">${list.map(x => x.five ? `<button data-lbk="${x.day}" data-lbid="${esc(x.id)}" aria-label="Foto del ${esc(longD(pk(x.day)))}, una de las 5 del día" style="background-image:url('${okThumb(x.thumb) ? x.thumb : ''}')"><img loading="lazy" src="${blob(x.photo)}" alt=""><span class="nb">${ico('star', 's')}</span></button>` : `<button data-alb="${esc(x.id)}" aria-label="Foto del ${esc(longD(pk(albDay(x))))}" style="background-image:url('${okThumb(x.thumb) ? x.thumb : ''}')"><img loading="lazy" src="${blob(x.photo)}" alt=""></button>`).join('')}</div>`; }).join('');
+  H('#albG').innerHTML = Object.entries(g).map(([mk, list]) => { const [y, m] = mk.split('-').map(Number); return `<h2>${cap(MES[m - 1])} <span class="sec" style="font-weight:400">${y}</span></h2><div class="ag">${list.map(x => x.five ? `<button data-lbk="${x.day}" data-lbid="${esc(x.id)}" aria-label="Foto del ${esc(longD(pk(x.day)))}, una de las 5 del día" style="background-image:url('${okThumb(x.thumb) ? x.thumb : ''}')"><img loading="lazy" src="${blob(x.photo)}" alt=""><span class="nb">${ico('star', 's')}</span></button>` : `<button data-alb="${esc(x.id)}" aria-label="Foto del ${esc(longD(pk(albDay(x))))}" style="background-image:url('${okThumb(x.thumb) ? x.thumb : ''}')"><img loading="lazy" ${psrc(x)} alt=""></button>`).join('')}</div>`; }).join('');
+  privFill();
 }
 function albShow(id, dir, keep) {
   const l = albList(), i = l.findIndex(x => x.id === id);
@@ -1185,11 +1190,12 @@ function albShow(id, dir, keep) {
   const x = l[i], k = albDay(x), d = pk(k), prev = l[i - 1], next = l[i + 1], canE = edit && (isOwner || (x.u && x.u === me)), room = inRange(k) && dayPh(k).length < MAXDAY;
   const h = `<div class="albv" id="albV" data-id="${esc(x.id)}">
     <div class="albn"><button type="button" class="dnb" data-alb="${prev ? esc(prev.id) : ''}" data-dir="-1"${prev ? '' : ' disabled'} aria-label="Foto anterior">${ico('l')}</button><div class="dnt"><b>${d.getDate()} de ${MES[d.getMonth()]} de ${d.getFullYear()}</b><small>Día ${num(dayNum(d))} · ${esc(age(d))} · ${i + 1} de ${l.length}</small></div><button type="button" class="dnb" data-alb="${next ? esc(next.id) : ''}" data-dir="1"${next ? '' : ' disabled'} aria-label="Foto siguiente">${ico('r')}</button></div>
-    <div class="albi" style="background:#000 center/contain no-repeat url('${okThumb(x.thumb) ? x.thumb : ''}')"><img src="${blob(x.photo)}" alt="Gustavo el ${esc(longD(d))}"></div>
-    ${canE ? `<div class="albb">${room ? `<button type="button" class="btn full go" data-alb5="${esc(x.id)}">${ico('star', 's')}Pasar a las 5 de ese día</button>` : ''}<span class="rel"><button type="button" class="btn full" tabindex="-1">${ico('cal', 's')}Cambiar la fecha</button><input type="date" class="calin" data-calfor="alb" data-pid="${esc(x.id)}" value="${k}" min="2026-12-02" max="${key(today())}" aria-label="Cambiar la fecha de esta foto"></span><button type="button" class="btn full red" data-albdel="${esc(x.id)}">${ico('trash', 's')}Borrar del álbum</button></div>` : ''}
+    <div class="albi" style="background:#000 center/contain no-repeat url('${okThumb(x.thumb) ? x.thumb : ''}')"><img ${psrc(x)} alt="Gustavo el ${esc(longD(d))}"></div>
+    ${canE ? `<div class="albb"><span class="rel"><button type="button" class="btn full" tabindex="-1">${ico('cal', 's')}Cambiar la fecha</button><input type="date" class="calin" data-calfor="alb" data-pid="${esc(x.id)}" value="${k}" min="2026-12-02" max="${key(today())}" aria-label="Cambiar la fecha de esta foto"></span><button type="button" class="btn full red" data-albdel="${esc(x.id)}">${ico('trash', 's')}Borrar del álbum</button></div>` : ''}
   </div>`;
   if (keep && !$('#ov').hidden && $('#albV')) { $('#ovb').innerHTML = h; }
   else sheet('Álbum', h, null, 'Listo');
+  privFill();
   if (dir) { const b = $('#albV .albi'); b.classList.add(dir > 0 ? 'sl' : 'sr'); }
 }
 function albAdd() {
@@ -1208,9 +1214,9 @@ function albAdd() {
       const lab = fs.length > 1 ? ` (${i + 1} de ${fs.length})` : '';
       st('Preparando la imagen…' + lab);
       const img = await loadImg(f), thumb = draw(img, 96, true).toDataURL('image/jpeg', .6), day = (await fileDay(f)) || fb;
-      const up = await upload(f, x => st(x + lab), img);
+      const up = await upload(f, x => st(x + lab), img, true);
       st('Guardando…' + lab);
-      await db.collection('album').add({day, photo: up.id, thumb, u: me || '', at: Date.now()});
+      await db.collection('album').add({day, photo: up.id, thumb, priv: true, u: me || '', at: Date.now()});
       n++;
     }
     refreshUsage(); toast(plural(n, 'foto guardada en el álbum', 'fotos guardadas en el álbum'));
@@ -1240,7 +1246,7 @@ async function albDel(id, btn) {
   if (albDelAsk !== id) { albDelAsk = id; btn.innerHTML = '¿Seguro? Toca otra vez para borrarla'; setTimeout(() => { albDelAsk = ''; }, 4000); return; }
   albDelAsk = '';
   const l = albList(), i = l.findIndex(a => a.id === id), nx = l[i + 1] || l[i - 1];
-  try { await qw(() => db.doc('album/' + id).delete()); if (assets) assets.delete(x.photo).then(refreshUsage, () => {}); toast('Foto borrada'); if (nx) albShow(nx.id, 0, true); else closeSheet(); }
+  try { await qw(() => db.doc('album/' + id).delete()); if (assets) assets.delete(x.photo, !!x.priv).then(refreshUsage, () => {}); toast('Foto borrada'); if (nx) albShow(nx.id, 0, true); else closeSheet(); }
   catch { toast('No se pudo borrar. Comprueba la conexión.'); }
 }
 function renderFirsts() {
@@ -1462,7 +1468,7 @@ function draw(img, max, square) {
   return c;
 }
 const toBlob = (c, q) => new Promise((res, rej) => c.toBlob(b => b ? res(b) : rej(new Error('No se pudo preparar la imagen.')), 'image/jpeg', q));
-async function upload(file, st, img) {
+async function upload(file, st, img, priv) {
   if (!assets) throw new Error('Solo los papás pueden subir archivos.');
   let b = file, type = file.type, kind = 'foto';
   if (/^image\//.test(type) || /\.(heic|heif|jpe?g|png|webp)$/i.test(file.name)) {
@@ -1475,7 +1481,7 @@ async function upload(file, st, img) {
   else throw new Error('Este tipo de archivo no se puede guardar. Usa foto, vídeo MP4 o MOV, audio M4A o PDF.');
   if (b.size > 20 * 1024 * 1024) throw new Error(`Pesa ${(b.size/1048576).toFixed(0)} MB y el máximo son 20 MB. Recórtalo y guarda el original en Drive o iCloud.`);
   st('Subiendo…');
-  try { const r = await assets.upload(b, {type}); return {id: r.id, kind}; }
+  try { const r = await assets.upload(b, {type, priv: !!priv}); return {id: r.id, kind}; }
   catch (e) { throw new Error(e?.code === 'quota_or_state' ? 'El espacio de la web está lleno. Quitad fotos que sobren o revisad el plan de Firebase.' : 'No se pudo subir. Comprueba la conexión e inténtalo otra vez.'); }
 }
 
@@ -1800,7 +1806,7 @@ function voteCard(k, p, c, t, mine, n) {
   const names = vs.map(labelOf), who = names.every(Boolean) && names.length ? names.join(', ') : vs.length ? plural(vs.length, 'voto', 'votos') : n > 1 ? 'Sin votos' : 'La única foto de este día';
   const canRm = edit && (isOwner || (p.u && p.u === me)), id = esc(p.id);
   if (canRm && rmAsk === p.id) return `<article class="vc" id="vc-${id}"><div class="vimg" style="background-image:url('${thumbP(p)}')"><img loading="lazy" src="${blob(p.photo)}" alt=""></div><div class="vask"><span><b>¿Borrar esta foto?</b><br><small class="sec">Se quita para todos.</small></span><button type="button" data-ask="">Cancelar</button><button type="button" class="vyes" data-rmok="${id}">Borrar</button></div></article>`;
-  const mvp = canRm && mvAsk === p.id ? `<div class="vmvp"><p>¿A qué día la pasamos?</p><div class="vmvc">${nearDays(k).map(d => { const x = pk(d), full = dayPh(d).length >= MAXDAY; return `<button type="button" data-mvto="${d}" data-pid="${id}"${full ? ' disabled' : ''}><b>${x.getDate()} ${MES[x.getMonth()].slice(0, 3)}</b><small>${full ? 'Completo' : d === key(today()) ? 'Hoy' : 'Día ' + num(dayNum(x))}</small></button>`; }).join('') }<button type="button" class="vcal alb" data-toalb="${id}" style="min-width:74px"><b>${ico('photo')}</b><small>Al Álbum</small></button><span class="vcal"><b>${ico('cal')}</b><small>Calendario</small><input type="date" class="calin" data-calfor="mv" data-pid="${id}" value="${k}" min="2026-12-02" max="${key(today())}" aria-label="Elegir otro día en el calendario"></span></div><button type="button" class="vno" data-ask="">Cancelar</button></div>` : '';
+  const mvp = canRm && mvAsk === p.id ? `<div class="vmvp"><p>¿A qué día la pasamos?</p><div class="vmvc">${nearDays(k).map(d => { const x = pk(d), full = dayPh(d).length >= MAXDAY; return `<button type="button" data-mvto="${d}" data-pid="${id}"${full ? ' disabled' : ''}><b>${x.getDate()} ${MES[x.getMonth()].slice(0, 3)}</b><small>${full ? 'Completo' : d === key(today()) ? 'Hoy' : 'Día ' + num(dayNum(x))}</small></button>`; }).join('') }<span class="vcal"><b>${ico('cal')}</b><small>Calendario</small><input type="date" class="calin" data-calfor="mv" data-pid="${id}" value="${k}" min="2026-12-02" max="${key(today())}" aria-label="Elegir otro día en el calendario"></span></div><button type="button" class="vno" data-ask="">Cancelar</button></div>` : '';
   return `<article class="vc${win ? ' win' : ''}${busyPh === p.id ? ' busy' : ''}" id="vc-${id}"><div class="vimg" style="background-image:url('${okThumb(p.thumb) ? p.thumb : ''}')"><img loading="lazy" src="${blob(p.photo)}" alt="">${win ? `<span class="vwin">${ico('star', 's')}Foto del día</span>` : ''}</div>
     <div class="vrow">${n > 1 ? (canVote ? `<button type="button" class="heart${my ? ' on' : ''}" data-vote="${esc(p.id)}" aria-pressed="${my}" aria-label="${my ? 'Quitar mi voto' : 'Votar esta foto'}">${ico('heart')}<b>${vs.length}</b></button>` : `<span class="heart ro">${ico('heart')}<b>${vs.length}</b></span>`) : ''}<span class="vwho">${esc(who)}</span>${edit && n > 1 ? `<button type="button" class="vpick" data-pick="${esc(p.id)}" aria-pressed="${picked}">${picked ? 'Elegida' : 'Elegir'}</button>` : ''}${canRm ? `<button type="button" class="vmv" data-mv="${esc(p.id)}" aria-pressed="${mvAsk === p.id}" aria-label="Cambiar de día">${ico('cal')}<span>Día</span></button><button type="button" class="vrm" data-rm="${esc(p.id)}" aria-label="Borrar esta foto">${ico('trash')}</button>` : ''}</div>${mvp}</article>`;
 }
@@ -1895,7 +1901,7 @@ function confirmDel(path) {
 }
 
 const NEWS = [
-  ['photo', 'var(--orange)', 'Álbum: todas las demás fotos', 'Nueva pestaña «Álbum»: todas las fotos juntas, sin entrar día por día. Cada día sigue teniendo sus 5 (con estrella), y con el + añadís todas las demás, sin límite. Desde un día, «Día» → «Al Álbum» pasa una foto allí; y desde el álbum se puede subir a las 5.'],
+  ['lock', 'var(--orange)', 'Álbum privado', 'Nueva pestaña «Álbum»: vuestra carpeta para guardar todas las fotos que queráis, sin límite. Solo la veis papá y mamá con vuestra cuenta; los invitados no ven ni la pestaña.'],
   ['cal', 'var(--red)', 'Aviso diario', 'Abajo en Hoy, «Aviso diario»: activad los avisos y la app os manda una notificación el día que falte la foto. Y al mover una foto, ahora podéis elegir el día en un calendario.'],
   ['cal', 'var(--tint)', 'La portada, día a día', 'Deslizad la foto de la portada a los lados para pasar de un día a otro, o tocad la fecha para abrir el calendario. Debajo, sus 5 huecos: tocad uno libre para añadir.'],
   ['grid', 'var(--tint)', 'Cada día, más fácil', 'Al abrir un día veis sus 5 huecos: tocad uno libre para añadir. Mover de día o borrar se hace ahí mismo, sin salir. Deslizad a los lados para pasar de un día a otro.'],
@@ -2195,7 +2201,7 @@ $('#hConst').innerHTML = constSVG(true);
 $('#wheel').innerHTML = wheelSVG();
 fPlBtn();
 show(); renderAll();
-try { if (localStorage.getItem('gustavo-novedades-v80') !== '1') { localStorage.setItem('gustavo-novedades-v80', '1'); setTimeout(() => { if ($('#ov').hidden && $('#lb').hidden && $('#film').hidden) whatsNew(); }, 1400); } } catch {}
+try { if (localStorage.getItem('gustavo-novedades-v81') !== '1') { localStorage.setItem('gustavo-novedades-v81', '1'); setTimeout(() => { if ($('#ov').hidden && $('#lb').hidden && $('#film').hidden) whatsNew(); }, 1400); } } catch {}
 
 /* ---------- datos ---------- */
 const setStatus = t => { $('#status').textContent = t; };
@@ -2225,7 +2231,7 @@ const setStatus = t => { $('#status').textContent = t; };
   db.collection('days').onSnapshot(s => { const o = {}; s.docs.forEach(d => { o[d.id] = d.data(); }); days = o; renderToday(); renderDays(); renderDaySheet(); }, fail);
   db.collection('votes').onSnapshot(s => { const o = {}, ids = new Set(); s.docs.forEach(d => { o[d.id] = d.data(); ids.add(d.id); }); votes = o; if (votesSrv.has(me)) ids.add(me); votesSrv = ids; renderToday(); renderDays(); renderDaySheet(); }, fail);
   db.collection('messages').onSnapshot(s => { msgs = s.docs.map(d => ({...d.data(), id: d.id})).sort((a, b) => (a.at || 0) - (b.at || 0)); renderMsgs(); renderToday(); }, fail);
-  db.collection('album').onSnapshot(s => { album = s.docs.map(d => ({...d.data(), id: d.id})); renderAlbum(); if ($('#albV')) albShow($('#albV').dataset.id, 0, true); }, fail);
+  if (edit) db.collection('album').onSnapshot(s => { album = s.docs.map(d => ({...d.data(), id: d.id})); renderAlbum(); if ($('#albV')) albShow($('#albV').dataset.id, 0, true); }, fail);
   db.collection('firsts').onSnapshot(s => { firsts = s.docs.map(d => ({...d.data(), id: d.id})); renderFirsts(); renderToday(); }, fail);
   db.doc('config/main').onSnapshot(s => { cfg = s.exists ? {...s.data()} : {}; renderCarta(); renderToday(); }, fail);
   renderAll();

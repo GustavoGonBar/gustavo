@@ -855,7 +855,7 @@ svg.rg{width:clamp(112px,30vw,132px);height:auto;flex:none}
 {
 const BD = new Date(2026, 11, 2);
 const BIRTH_UTC = Date.UTC(2026, 11, 2, 19, 54);
-const VERSION = 'Versión 8.1 · 6 dic 2026';
+const VERSION = 'Versión 8.2 · 6 dic 2026';
 const MAXDAY = 5;
 const MES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const DIA = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
@@ -1978,7 +1978,7 @@ function lbShow(k, id, dir) {
     $('#lbPic').innerHTML = `<div class="col"><div class="bg k${others.length}">${others.map(x => `<button data-lbp="${esc(x.id)}" style="background-image:url('${thumbP(x)}')" aria-label="Ver esta foto"><img src="${blob(x.photo)}" alt=""></button>`).join('')}</div><button class="fav" data-lbp="${esc(c.id)}" style="background-image:url('${thumbP(c)}')" aria-label="Ver la favorita"><img src="${blob(c.photo)}" alt="Gustavo el ${esc(longD(d))}"><i>${ico('heart', 's')}</i></button></div>`;
   } else $('#lbPic').innerHTML = `<img src="${blob(p.photo)}" alt="Gustavo el ${esc(longD(d))}">`;
   $('#lbCap').innerHTML = `${esc(longD(d))}<small>Día ${num(dayNum(d))} · ${esc(age(d))}</small>`;
-  $('#lbNt').textContent = [col ? `${ps.length} fotos · en el centro, la favorita` : '', noteOf(k)].filter(Boolean).join(' · ');
+  $('#lbNt').textContent = [col ? `${ps.length} fotos · desliza para verlas una a una` : ps.length > 1 ? `Foto ${ps.findIndex(x => x.id === p.id) + 1} de ${ps.length}` : '', noteOf(k)].filter(Boolean).join(' · ');
   $('#lbS').innerHTML = ps.length > 1 && !col ? `<button data-lbc="1" aria-label="Ver todas juntas">${ico('col')}</button>` + ps.map((x, j) => `<button data-lbp="${esc(x.id)}" aria-label="Foto ${j + 1} de ${ps.length}${x.id === c.id ? ', la foto del día' : ''}"${x.id === p.id ? ' aria-current="true"' : ''} style="background-image:url('${thumbP(x)}')">${x.id === c.id ? ico('heart', 's') : ''}</button>`).join('') : '';
   $('#lbS').hidden = ps.length < 2 || col;
   $('#lbE').hidden = !(edit || ps.length > 1);
@@ -1988,6 +1988,18 @@ function lbShow(k, id, dir) {
   $('#lb').hidden = false; document.body.style.overflow = 'hidden';
 }
 function step(dir) { const ks = allDays(), i = ks.indexOf(lbK) + dir; if (ks.indexOf(lbK) >= 0 && i >= 0 && i < ks.length) { lbShow(ks[i], undefined, dir); return true; } toast(dir > 0 ? 'Ya estás en hoy' : 'Es el primer día: nació el 2 de diciembre'); return false; }
+/* deslizar: primero las fotos de ese día, una a una, y después el día siguiente */
+function slide(dir) {
+  const ps = dayPh(lbK);
+  if (ps.length > 1) {
+    const seq = [null, ...ps.map(x => x.id)], i = seq.indexOf(lbId), j = (i < 0 ? 0 : i) + dir;
+    if (j >= 0 && j < seq.length) { lbShow(lbK, seq[j] || undefined, dir); return; }
+  }
+  const ks = allDays(), n = ks[ks.indexOf(lbK) + dir];
+  if (!n || ks.indexOf(lbK) < 0) { toast(dir > 0 ? 'Ya estás en hoy' : 'Es el primer día: nació el 2 de diciembre'); return; }
+  const np = dayPh(n);
+  lbShow(n, dir < 0 && np.length > 1 ? np[np.length - 1].id : undefined, dir);
+}
 function closeLb() { $('#lb').hidden = true; $('#lbPic').innerHTML = ''; document.body.style.overflow = ''; }
 function playFrom(k) { const ks = allKeys(); closeLb(); film(ks, 'Su vida', Math.max(0, ks.indexOf(k))); }
 $('#lbX').onclick = closeLb;
@@ -2000,7 +2012,7 @@ $('#lbPic').addEventListener('click', e => { const a = e.target.closest('[data-l
 let tx0 = null;
 let ty0 = 0;
 $('#lb').addEventListener('touchstart', e => { tx0 = e.target.closest('#lbS') ? null : e.touches[0].clientX; ty0 = e.touches[0].clientY; }, {passive: true});
-$('#lb').addEventListener('touchend', e => { if (tx0 === null) return; const dx = e.changedTouches[0].clientX - tx0, dy = e.changedTouches[0].clientY - ty0; tx0 = null; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.3) step(dx < 0 ? 1 : -1); });
+$('#lb').addEventListener('touchend', e => { if (tx0 === null) return; const dx = e.changedTouches[0].clientX - tx0, dy = e.changedTouches[0].clientY - ty0; tx0 = null; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.3) slide(dx < 0 ? 1 : -1); });
 
 /* ---------- película ---------- */
 const F = {keys: [], i: 0, t: null, on: false, ms: 500, layer: 0};
@@ -2046,7 +2058,7 @@ $('#fMus').onclick = () => { const a = $('#fAud'); if (a.src) { a.pause(); URL.r
 $('#fMusIn').addEventListener('change', e => { const f = e.target.files[0]; if (!f) return; const a = $('#fAud'); a.src = URL.createObjectURL(f); $('#fMus').setAttribute('aria-pressed', 'true'); if (F.on) a.play().catch(() => {}); e.target.value = ''; });
 document.addEventListener('keydown', e => {
   if (!$('#film').hidden) { if (e.key === 'Escape') closeFilm(); if (e.key === ' ') { e.preventDefault(); F.on ? fPause() : fPlay(); } return; }
-  if (!$('#lb').hidden) { if (e.key === 'Escape') closeLb(); if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); }
+  if (!$('#lb').hidden) { if (e.key === 'Escape') closeLb(); if (e.key === 'ArrowLeft') slide(-1); if (e.key === 'ArrowRight') slide(1); }
   else if (!$('#ov').hidden && e.key === 'Escape') closeSheet();
 });
 
